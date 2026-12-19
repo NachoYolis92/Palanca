@@ -871,8 +871,95 @@ HERRAMIENTAS.push(
   { t: 'Meta Business Suite', u: 'https://business.facebook.com', p: 'Tu página de Facebook, Instagram y anuncios.' }
 );
 
+// ============ RUTA: CLAUDE CODE DE NOVATO A LEYENDA (curso integrado, reiniciado al lunes 21 dic 2026) ============
+const CC_START = '2026-12-21';
+const CC_D = 'https://code.claude.com/docs/en/';
+const CC_BLOQUES = 'Teoría 45 min (documentación en inglés) · Práctica con Remate 2–3 h · Inglés 30 min · Negocio 30–45 min · Bitácora 15 min';
+const CC_DAYS = [
+ {t:'Instala y da tu primer saque',f:'Dejar todo instalado y tener tu primera conversación con Claude Code dentro de Remate.',s:['Completa el Arranque (Nivel 0 de esta ruta)','Abre Remate en la pestaña Code de la app de escritorio','Abre Remate también desde la terminal: cd a la carpeta y escribe claude','Pide el mapa del proyecto y compáralo con lo que recuerdas','Escribe en la bitácora qué te sorprendió'],p:'Explícame la estructura de este proyecto: qué hace cada archivo, cómo se conecta con Supabase y qué partes ves frágiles. No cambies nada.',en:'codebase, prompt, session',doc:['Quickstart','quickstart']},
+ {t:'Cómo piensa Claude Code',f:'Entender el ciclo agente (contexto, acción, verificación) y los modos de permiso.',s:['Lee How Claude Code works','Prueba Shift+Tab: Manual, Aceptar ediciones, Plan','Haz un cambio pequeño en modo Plan, revisa el plan y apruébalo','Revisa el cambio con /diff antes de aceptarlo','Anota en la bitácora cuándo usarías cada modo'],p:'/plan Agrega un filtro por posición en la lista de jugadores. Antes de editar, dime qué archivos vas a tocar y por qué.',en:'permission, approve, diff',doc:['How Claude Code works','how-claude-code-works']},
+ {t:'Git sin miedo: adiós a arrastrar archivos',f:'Commits, push y ramas desde Claude Code; publicar Remate sin el arrastre web.',s:['Aprende qué hacen status, add, commit, push y branch','Pide a Claude un .gitignore correcto para Remate','Revisa que ninguna llave secreta esté en el repo (la service_role de Supabase nunca va al repo)','Haz tu primer commit y push desde Claude Code','Comprueba que GitHub Pages se actualizó solo'],p:'Revisa el estado de git, crea un .gitignore adecuado, busca llaves o secretos expuestos y haz commit y push con un mensaje descriptivo. Explícame cada comando que corras.',en:'commit, push, branch',doc:['Common workflows','common-workflows']},
+ {t:'Nochebuena: día ligero',f:'Personaliza tu entorno con poco esfuerzo.',s:['Configura tu línea de estado con /statusline','Prueba /output-style','Ajusta /theme a tu gusto','Descansa: mañana es Navidad'],p:'/statusline muéstrame el modelo, la carpeta y la rama de git',en:'status line, theme, style',doc:['Status line','statusline'],light:1},
+ {t:'Navidad: descanso',f:'Descanso. Si quieres, solo repaso ligero.',s:['Opcional: 20 minutos de /powerup','Opcional: repasa la chuleta (Kit → Claude Code)'],p:'',en:'rest, recap',doc:['Commands','commands'],rest:1},
+ {t:'CLAUDE.md: el reglamento de tu equipo',f:'Que Claude conozca tus reglas de Remate en cada sesión sin repetirlas.',s:['Corre /init para crear el CLAUDE.md','Agrega tus reglas: español, modo oscuro, Supabase, GitHub Pages','Agrega la regla de actualizar los manuales de Remate con cada cambio','Abre /memory y revisa la memoria automática','Prueba una tarea nueva y verifica que respete las reglas'],p:'/init  y luego: Agrega al CLAUDE.md que la app es en español, modo oscuro por defecto, se publica en GitHub Pages y que cada cambio debe actualizar los manuales.',en:'memory, guideline, root',doc:['Memory','memory']},
+ {t:'Contexto y límites del Pro',f:'Administrar la ventana de contexto y tu consumo para durar todo el día.',s:['Corre /context y entiende la cuadrícula','Usa /compact en una conversación larga','Usa /clear al cambiar de tarea','Revisa /usage al inicio y al final del día','Escribe tu regla personal de consumo en la bitácora'],p:'Analiza la pantalla de asistencia y propón 3 mejoras. Después corre /context y dime qué está ocupando más espacio.',en:'context window, token, usage limit',doc:['Context window','context-window']},
+ {t:'Checkpoints: deshacer sin drama',f:'Experimentar con confianza: /rewind, /diff y ramas de conversación.',s:['Pide un cambio arriesgado a propósito','Deshazlo con /rewind (código y conversación)','Prueba /branch para explorar otra idea sin perder la original','Vuelve con /resume a una sesión de ayer','Compara: /rewind contra git revert'],p:'Rediseña por completo la pantalla de inicio con otro estilo. (Luego deshazlo con /rewind y compara.)',en:'checkpoint, rewind, revert',doc:['Checkpointing','checkpointing']},
+ {t:'Reto 1 · Primer remate',f:'Cierra el bloque 1: completa el Reto 1 y repasa lo que costó.',s:['Repasa la chuleta del bloque sin verla','Explica en voz alta en 2 minutos qué es Claude Code','Ajusta tu CLAUDE.md con lo aprendido'],p:'Hazme un examen de 10 preguntas sobre lo que hicimos este bloque en Remate y califícame.',en:'review, wrap up, milestone',doc:['Best practices','best-practices'],reto:0},
+ {t:'Prompts de ingeniero',f:'Dar contexto, criterios de éxito y pedir que te entreviste antes de construir.',s:['Lee Best practices completo','Pide a Claude que te entreviste antes de un módulo grande','Genera un SPEC.md para la pantalla de reportes','Divide el SPEC en tareas pequeñas','Construye la primera tarea'],p:'Quiero la pantalla de reportes de Remate. Entrevístame con preguntas una por una hasta tener todo claro y luego escribe SPEC.md. No programes todavía.',en:'spec, acceptance criteria, scope',doc:['Best practices','best-practices']},
+ {t:'Fin de año: día ligero de inglés',f:'Leer documentación en inglés y practicar sin gastar límite.',s:['Lee Common workflows en inglés','Haz tu lista de 20 palabras nuevas','Escribe 5 prompts en inglés y pruébalos','Toma /powerup: lecciones interactivas'],p:'Write a short changelog for Remate in English, then correct my English: (pega aquí un párrafo tuyo).',en:'workflow, feature, release notes',doc:['Common workflows','common-workflows'],light:1},
+ {t:'Año Nuevo: descanso',f:'Descanso total.',s:['Opcional: escribe tus metas de enero como consultor'],p:'',en:'goal, plan',doc:['Goal','goal'],rest:1},
+ {t:'Depurar como profesional',f:'Errores, consola del navegador y verificar que algo funciona de verdad.',s:['Pega un error real y pide la causa raíz','Conecta Claude con Chrome (/chrome) y deja que pruebe Remate','Lee la consola del navegador con Claude','Prueba /run o /verify para ver el cambio funcionando','Anota el bug y su causa en la bitácora'],p:'Abre Remate en Chrome, recorre jugadores, sesiones y asistencia, revisa la consola y dime todos los errores que encuentres con su causa.',en:'bug, root cause, console',doc:['Chrome','chrome']},
+ {t:'MCP: conecta Supabase',f:'Que Claude Code lea tu base de datos de Remate con tu permiso.',s:['Lee el MCP quickstart','Agrega el servidor MCP de Supabase siguiendo la guía','Revisa la conexión con /mcp','Pide solo lectura primero: tablas y políticas RLS','Corrige un riesgo con tu confirmación'],p:'Con el MCP de Supabase, lista mis tablas y revisa las políticas RLS. Dime qué datos de los jugadores podrían quedar expuestos. No cambies nada sin preguntarme.',en:'server, query, row level security',doc:['MCP quickstart','mcp-quickstart']},
+ {t:'Calidad: revisión y seguridad',f:'Revisar código antes de publicarlo.',s:['Corre /code-review sobre tus cambios','Corre /simplify para limpiar','Corre /security-review','Pide pruebas automáticas para una función clave','Haz commit solo cuando todo pase'],p:'/code-review  y después /security-review. Explícame cada hallazgo en palabras sencillas antes de arreglarlo.',en:'review, refactor, test',doc:['Code review local','code-review-local']},
+ {t:'Trabaja desde cualquier lugar',f:'VS Code, la web, el celular y continuar sesiones.',s:['Instala la extensión de VS Code y trabaja ahí una tarea','Inicia una tarea en claude.ai/code','Usa /remote-control y continúa desde tu Galaxy','Usa /rename y /resume para ordenar tus sesiones'],p:'Agrega a Remate la pantalla de convocatoria por partido. Avísame cuando termine; la reviso desde el celular.',en:'remote, extension, resume',doc:['Remote Control','remote-control']},
+ {t:'Reto 2 · Side-out',f:'Cierra el bloque 2 con el Reto 2.',s:['Actualiza CLAUDE.md','Haz tu examen del bloque con Claude','Escoge el módulo grande para el bloque 4'],p:'Hazme un examen práctico: dame un bug escondido en una copia de Remate y yo lo encuentro con Claude Code.',en:'side-out, retrospective, blocker',doc:['Best practices','best-practices'],reto:1},
+ {t:'Skills: tus propios comandos',f:'Empaquetar flujos repetidos como /comandos.',s:['Lee Skills','Crea la skill /manual-remate que actualiza los manuales','Crea la skill /publicar-remate: revisa, commit y push','Prueba ambas y ajústalas','Revisa /skills'],p:'Ayúdame a crear una skill llamada manual-remate que lea los cambios recientes y actualice los manuales de Remate. Explícame la estructura del SKILL.md.',en:'skill, frontmatter, invoke',doc:['Skills','skills']},
+ {t:'Subagentes: tu cuerpo técnico',f:'Agentes especialistas con su propio contexto.',s:['Lee Subagents','Crea un subagente revisor-supabase','Crea un subagente probador de pantallas','Úsalos en una tarea real de Remate','Mira el trabajo en segundo plano con /tasks'],p:'Crea un subagente llamado revisor-supabase que revise consultas y políticas RLS y solo reporte, sin editar. Luego úsalo en Remate.',en:'subagent, delegate, isolated context',doc:['Subagents','sub-agents']},
+ {t:'Hooks: reglas automáticas',f:'Acciones que se ejecutan solas antes o después de lo que hace Claude.',s:['Lee la guía de hooks','Crea un hook que formatee el código al editar','Crea un hook que bloquee guardar llaves secretas','Revisa con /hooks','Prueba que funcionen'],p:'/update-config agrega un hook que impida escribir la service_role key de Supabase en cualquier archivo.',en:'hook, trigger, event',doc:['Hooks guide','hooks-guide']},
+ {t:'Plugins: tu caja de herramientas',f:'Empaquetar skills, agentes y hooks para reutilizarlos y venderlos.',s:['Explora /plugin y los marketplaces de Anthropic','Lee Create a plugin','Empaqueta tus skills y subagentes como plugin nacho-toolkit','Instálalo en otro proyecto (Escuadra)'],p:'Convierte mis skills, subagentes y hooks en un plugin llamado nacho-toolkit y dime cómo instalarlo en Escuadra.',en:'plugin, marketplace, manifest',doc:['Create plugins','plugins/create']},
+ {t:'Reto 3 · Bloqueo triple',f:'Cierra el bloque 3 con el Reto 3.',s:['Escribe el SPEC del módulo grande del bloque 4','Examen del bloque con Claude'],p:'Revisa mi plugin nacho-toolkit como si fueras un cliente que lo va a comprar. ¿Qué le falta?',en:'package, reusable, distribution',doc:['Plugins overview','plugins/overview'],reto:2},
+ {t:'Trabajo en paralelo',f:'Varias sesiones y agentes a la vez sin pisarse.',s:['Lee Run agents in parallel y Worktrees','Usa /fork para una tarea lateral','Manda una sesión a segundo plano con /background','Prueba /batch en un cambio grande','Revisa y une los resultados'],p:'/batch Construye el laboratorio de salto vertical de Remate dividido en partes independientes según SPEC.md.',en:'parallel, worktree, merge',doc:['Run agents in parallel','agents']},
+ {t:'Automatiza (día ligero)',f:'Claude trabajando solo: /loop, /goal y tareas programadas.',s:['Prueba /goal con una meta verificable','Crea una tarea programada con /schedule','Conoce GitHub Actions con /install-github-app','Actualiza tu bitácora'],p:'/schedule cada lunes a las 7 am revisa el repo de Remate y escríbeme un resumen de pendientes y errores.',en:'schedule, routine, automation',doc:['Scheduled tasks','routines'],light:1},
+ {t:'Claude sin pantalla: claude -p',f:'Usar Claude Code desde scripts y conocer el Agent SDK.',s:['Lee Run Claude Code programmatically','Corre claude -p con una pregunta sobre Remate','Lee Agent SDK overview','Decide: Python o TypeScript para tu agente'],p:'claude -p "resume los cambios de la última semana en Remate en 5 viñetas"',en:'headless, script, pipeline',doc:['Headless','headless']},
+ {t:'Construye tu propio agente',f:'Un agente con el Agent SDK que resuelva algo real.',s:['Sigue el Agent SDK quickstart','Construye un agente que haga el reporte semanal de asistencia de Remate','Dale herramientas mínimas y permisos estrictos','Pruébalo y documenta cómo se usa'],p:'Ayúdame a crear con el Agent SDK un agente que lea la asistencia de Remate en Supabase y genere un reporte semanal para el entrenador.',en:'agent loop, tool, permission',doc:['Agent SDK quickstart','agent-sdk/quickstart']},
+ {t:'Empaqueta tu oferta',f:'Convertir todo lo aprendido en algo que se vende.',s:['Termina el caso de estudio de Remate','Arma tu página de servicios con /design','Prepara la demo de 10 minutos','Escribe tu propuesta tipo'],p:'/design una página de servicios de consultoría y apps a medida con IA para negocios del Bajío, en modo oscuro.',en:'proposal, demo, pricing',doc:['Artifacts','artifacts']},
+ {t:'Reto final · Leyenda',f:'Cierra el curso con el Reto 4 y tu examen de leyenda.',s:['Examen final con Claude: 20 preguntas y un bug real','Escribe tu plan de enero a marzo','Celebra'],p:'Hazme el examen final de Claude Code: 20 preguntas de todo el curso y un problema real en Remate que debo resolver en 30 minutos.',en:'mastery, portfolio, launch',doc:['Overview','overview'],reto:3}
+];
+const CC_RETOS = [
+ ['Remate vive en Git con commits limpios y .gitignore','CLAUDE.md completo con tus reglas','Filtro por posición hecho en modo Plan','Publicaste con git push, sin arrastrar archivos','Explicaste Claude Code a alguien en 2 minutos'],
+ ['Pantalla de reportes construida desde SPEC.md','Supabase conectado por MCP y RLS auditado','/code-review y /security-review sin pendientes graves','Continuaste una sesión desde el celular','Convocatoria por partido funcionando'],
+ ['Dos skills propias: /manual-remate y /publicar-remate','Un subagente revisor funcionando','Un hook de seguridad activo','Todo empaquetado en el plugin nacho-toolkit','Plugin instalado en Escuadra'],
+ ['Módulo grande de Remate hecho en paralelo','Una tarea programada que te reporta cada semana','Un agente propio con el Agent SDK','Caso de estudio de Remate publicado','Oferta enviada a 3 prospectos']];
+const CC_BIZ = [
+ {t:'Define qué vendes',i:['Escribe 3 ofertas: apps a medida, capacitación en Claude Code, automatización industrial con IA','Elige a quién va cada una','Haz una lista de 20 prospectos en el Bajío (anótalos en Mi dinero → Negocios → Prospectos)','Calcula tu tarifa: horas estimadas por el valor de tu hora']},
+ {t:'Arma tu portafolio',i:['Un caso por app: problema, solución, resultado','Capturas y video corto de Remate','Pide permiso para mostrar las apps de tu familia','Perfil de LinkedIn actualizado como consultor de IA']},
+ {t:'Crea productos',i:['Remate como servicio para otros entrenadores: qué cambia en Supabase para varios clubes','Taller "Claude Code de 0 a pro" de 8 h para ingenieros','Tu plugin como producto para clientes','Investiga precios de 3 competidores']},
+ {t:'Lanza',i:['Página de servicios publicada','Propuesta tipo lista','Contacta 3 prospectos','Agenda tu primera demo o taller']}];
+const CC_CMDS = [['Shift+Tab','Cambia de modo: Manual, Aceptar ediciones, Plan'],['/init','Crea el CLAUDE.md del proyecto'],['/memory','Edita CLAUDE.md y la memoria automática'],['/plan','Entra a modo Plan: propone antes de editar'],['/model · /effort','Cambia de modelo y de nivel de razonamiento'],['/context','Muestra qué ocupa tu ventana de contexto'],['/compact','Resume la conversación para liberar espacio'],['/clear','Empieza limpio sin perder la memoria del proyecto'],['/usage','Consumo y límites de tu plan'],['/diff','Muestra lo que cambió'],['/rewind','Regresa código y conversación a un punto anterior'],['/resume · /rename','Retoma y nombra sesiones'],['/code-review','Revisa tus cambios en busca de bugs'],['/security-review','Busca vulnerabilidades en tus cambios'],['/simplify','Limpia el código cambiado'],['/mcp','Administra servidores MCP'],['/skills','Lista tus skills'],['/hooks','Muestra tus hooks'],['/plugin','Instala y administra plugins'],['/fork · /background','Trabajo en segundo plano'],['/batch','Cambios grandes en paralelo'],['/goal','Sigue trabajando hasta cumplir una meta'],['/schedule','Tareas programadas en la nube'],['/remote-control','Sigue la sesión desde otro dispositivo'],['/btw','Pregunta lateral sin ensuciar la conversación'],['/doctor','Revisa tu instalación'],['/powerup','Lecciones interactivas']];
+const CC_VOC = [['agent','agente: la IA que actúa, no solo responde'],['codebase','todo el código del proyecto'],['commit','guardar un punto en la historia de git'],['push','subir tus commits a GitHub'],['branch','rama: versión paralela del código'],['diff','diferencia entre versiones'],['permission mode','modo de permisos'],['plan mode','modo Plan: propone antes de actuar'],['context window','memoria de trabajo de la conversación'],['checkpoint','punto de guardado para regresar'],['spec','especificación de lo que se va a construir'],['root cause','causa raíz de un error'],['skill','habilidad o comando que tú empaquetas'],['subagent','agente especialista con su propio contexto'],['hook','acción automática ante un evento'],['plugin','paquete de skills, agentes y hooks'],['worktree','copia de trabajo aislada para tareas en paralelo'],['headless','sin interfaz, desde scripts'],['rate limit','límite de uso'],['deploy','publicar la app']];
+
+F.ccPro = ['Soporte de Claude: Claude Code con tu plan Pro o Max (límites)', 'https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-or-max-plan'];
+F.ccCurso = ['Tu curso Ruta Claude Code (chat del 8 dic 2026), reiniciado al 21 dic', ''];
+F.ccAcademy = ['Claude Academy (cursos gratis Claude Code 101 y Claude Code in Action)', 'https://academy.claude.com/'];
+
+const ccDate = i => { const d = new Date(CC_START + 'T12:00:00'); d.setDate(d.getDate() + i); return d; };
+const DIAS_SEM = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
+const CC_MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+const ccFmt = d => `${DIAS_SEM[d.getDay()]} ${d.getDate()} ${CC_MES[d.getMonth()]}`;
+function ccLesson(i) {
+  const d = CC_DAYS[i];
+  const pasos = [...d.s, ...(d.reto !== undefined ? CC_RETOS[d.reto].map(x => '🏐 Reto: ' + x) : [])];
+  const hrs = d.rest ? 'Descanso (opcional 20 min)' : d.light ? 'Día ligero: 2 a 3 h' : CC_BLOQUES;
+  return { id: 'cc' + i, t: d.t, min: d.rest ? 20 : d.light ? 150 : 300, fecha: ccFmt(ccDate(i)), dia: i + 1,
+    vid: 'Claude Code ' + d.doc[0] + ' tutorial',
+    txt: `<p><b>Objetivo del día:</b> ${d.f}</p><p><b>Bloques del día:</b> ${hrs}</p><p><b>Inglés del día:</b> <i>${d.en}</i></p><p><b>Lectura oficial (en inglés):</b> <a href="${CC_D + d.doc[1]}" target="_blank" rel="noopener">${d.doc[0]}</a></p>${d.reto !== undefined ? '<p>🏐 <b>Hoy es día de reto:</b> los pasos con 🏐 son los puntos del reto del bloque. Si alguno queda a medias, termínalo antes de seguir.</p>' : ''}`,
+    prompt: d.p, pasos, fuentes: [['Documentación oficial: ' + d.doc[0], CC_D + d.doc[1]], F.ccCurso] };
+}
+const CC_CORTES = [[0, 9, 'Fundamentos', '⚙️'], [9, 17, 'Flujo pro', '🧠'], [17, 22, 'Superpoderes', '⚡'], [22, 28, 'Leyenda', '🏆']];
+const NIVELES_CC = [
+  { n: 0, t: 'Arranque (antes del lunes)', d: 'Todo lo que necesitas instalar antes del día 1.', ico: '🧰', lecciones: [
+    { id: 'cc_arranque', t: 'Lo que necesitas antes del día 1', min: 60, vid: 'instalar Claude Code Windows tutorial',
+      txt: `<p>Todo de una vez, para que no haya sorpresas a media semana. Hazlo este fin de semana.</p>
+<ol><li><b>Tu plan Pro activo.</b> Incluye Claude Code en la app de escritorio, la terminal, VS Code y la web. Comparte límites con tus chats normales.</li>
+<li><b>Git for Windows.</b> Descárgalo de git-scm.com. Claude Code lo usa para su herramienta de terminal y para tus commits.</li>
+<li><b>App de escritorio de Claude.</b> Inicia sesión y abre la pestaña <b>Code</b>: ya trae Claude Code.</li>
+<li><b>La terminal (CLI).</b> En PowerShell: <code>irm https://claude.ai/install.ps1 | iex</code>. Abre otra ventana y prueba <code>claude --version</code>.</li>
+<li><b>VS Code (gratis) con la extensión Claude Code.</b> Para ver tus archivos y los cambios lado a lado.</li>
+<li><b>Remate en tu PC.</b> Crea <code>C:\\Proyectos</code>, entra con <code>cd C:\\Proyectos</code> y clona tu repositorio con <code>git clone</code> y la URL que te da GitHub en el botón Code.</li>
+<li><b>Cuenta de GitHub y la de Supabase a la mano.</b> En el bloque 2 conectas Supabase.</li>
+<li><b>Tu bitácora.</b> Cada lección de esta ruta trae su cuadro de bitácora; úsalo al cerrar cada sesión.</li></ol>`,
+      ojo: 'Límites del Pro: tiene un límite por sesión de 5 horas y otro semanal, compartidos entre Claude y Claude Code. Por eso cada día mezcla bloques con Claude Code y bloques sin él (documentación, inglés, negocio). Revisa tu consumo con /usage y usa /clear al cambiar de tarea.',
+      pasos: ['Plan Pro activo', 'Git for Windows instalado', 'App de escritorio con la pestaña Code', 'Claude Code en la terminal (claude --version funciona)', 'VS Code con la extensión de Claude Code', 'Remate clonado en C:\\Proyectos', 'GitHub y Supabase a la mano', 'Leí cómo funciona la bitácora'],
+      fuentes: [['Claude Code: Overview (instalación)', CC_D + 'overview'], ['Quickstart', CC_D + 'quickstart'], F.ccPro, F.ccAcademy] }] },
+  ...CC_CORTES.map(([a, b, t, ico], k) => ({ n: k + 1, t: `Bloque ${k + 1} · ${t}`, d: `${ccFmt(ccDate(a))} – ${ccFmt(ccDate(b - 1))} · termina con el Reto ${k + 1}`, ico, lecciones: CC_DAYS.slice(a, b).map((_, j) => ccLesson(a + j)) })),
+  { n: 5, t: 'Ruta de negocio (en paralelo)', d: '30 a 45 minutos diarios: lo que aprendes en la mañana es lo que ofreces en la tarde.', ico: '💼', lecciones: CC_BIZ.map((b, k) => ({ id: 'cc_biz' + k, t: b.t, min: 45, vid: 'cómo vender servicios de inteligencia artificial a empresas', fecha: 'Durante el bloque ' + (k + 1),
+    txt: `<p>Hazlo en paralelo al <b>Bloque ${k + 1}</b> del curso. Tus apps ya son tu portafolio; pide permiso antes de mostrar las de otras personas.</p><p>Esto conecta con la ruta <b>Servicios para empresas</b> y con <b>Mi dinero → Negocios</b>.</p>`,
+    pasos: b.i, fuentes: [F.ccCurso] })) }
+];
+RUTAS.unshift({ id: 'cc', t: 'Claude Code: de novato a leyenda', d: 'Curso intensivo de 28 días con Remate como práctica. Del lunes 21 de diciembre al 17 de enero.', ico: '🤖', niveles: NIVELES_CC, orden: 0, inicio: CC_START, dias: CC_DAYS.length });
+
 // ================== PALANCA v1.0 ==================
-const VERSION = '1.2';
+const VERSION = '1.3';
 const CFG = window.PALANCA_CONFIG || { url: '', key: '' };
 const EMAIL = 'osirv92@gmail.com';
 const LS_KEY = 'palanca_items_v1';
@@ -1037,13 +1124,13 @@ async function togglePaso(l, i) {
   const p = prog(l.id); const pasos = p ? [...(p.data.pasos || [])] : [];
   pasos[i] = !pasos[i];
   const hecho = l.pasos.every((_, j) => pasos[j]);
-  if (p) await DB.upd(p.id, { lid: l.id, pasos, hecho }); else await DB.add('progreso', { lid: l.id, pasos, hecho });
+  if (p) await DB.upd(p.id, { ...p.data, lid: l.id, pasos, hecho }); else await DB.add('progreso', { lid: l.id, pasos, hecho });
   if (hecho) toast('¡Lección completada! 🎉');
   render();
 }
 async function setDone(l, v) {
   const p = prog(l.id); const pasos = v ? l.pasos.map(() => true) : [];
-  if (p) await DB.upd(p.id, { lid: l.id, pasos, hecho: v }); else await DB.add('progreso', { lid: l.id, pasos, hecho: v });
+  if (p) await DB.upd(p.id, { ...p.data, lid: l.id, pasos, hecho: v }); else await DB.add('progreso', { lid: l.id, pasos, hecho: v });
   render();
 }
 
@@ -1053,8 +1140,8 @@ function vRutas() {
   const rs = [...RUTAS].sort((a, b) => a.orden - b.orden);
   const total = rs.flatMap(allLessons);
   return `<h1>Tus rutas para ganar dinero</h1><p class="sub">Cada ruta tiene niveles y lecciones con pasos para palomear. Avance total: <b>${pct(total)}%</b></p>
-  <div class="box tip">💡 <b>Mi recomendación de orden:</b> 1) Servicios para empresas (el dinero más rápido), 2) Productos digitales, 3) Canal infantil (lo más lento, pero crece con el tiempo). Puedes avanzar en varias a la vez.</div>
-  ${rs.map(r => { const ls = allLessons(r); const p = pct(ls); return `<div class="card click" data-ruta="${r.id}"><div class="row"><div class="ico">${r.ico}</div><div class="grow"><h3>${esc(r.t)}</h3><div class="small muted">${esc(r.d)}</div></div></div>
+  <div class="box tip">💡 <b>Mi recomendación:</b> 🤖 <b>Claude Code</b> es tu herramienta para todo lo demás: síguelo día por día desde el lunes 21. En paralelo, para ganar dinero: 1) Servicios para empresas (lo más rápido), 2) Productos digitales, 3) Canal infantil (lo más lento, pero crece con el tiempo).</div>
+  ${rs.map(r => { const ls = allLessons(r); const p = pct(ls); return `<div class="card click" data-ruta="${r.id}"><div class="row"><div class="ico">${r.ico}</div><div class="grow"><h3>${esc(r.t)}</h3><div class="small muted">${esc(r.d)}</div>${r.inicio ? `<div class="small" style="color:var(--gold);margin-top:4px">📅 ${esc(ccHoyTxt())}</div>` : ''}</div></div>
   <div class="row" style="margin-top:10px"><div class="bar grow"><i style="width:${p}%"></i></div><span class="small"><b>${p}%</b> · ${ls.filter(lecDone).length}/${ls.length}</span></div></div>`; }).join('')}`;
 }
 function curRuta() { return RUTAS.find(r => r.id === S.ruta); }
@@ -1063,27 +1150,48 @@ function vRuta() {
   if (S.lec) return vLeccion();
   if (S.nivel !== null) return vNivel();
   return `<button class="back" data-up>← Rutas</button><h1>${r.ico} ${esc(r.t)}</h1><p class="sub">${esc(r.d)}</p>
+  ${r.inicio ? ccHoyCard() : ''}
   ${r.niveles.map((n, i) => { const p = pct(n.lecciones); const prev = i === 0 || pct(r.niveles[i - 1].lecciones) === 100; return `<div class="card click" data-nivel="${i}"><div class="row"><div class="ico">${n.ico}</div><div class="grow"><div class="small muted">Nivel ${n.n}</div><h3>${esc(n.t)}</h3><div class="small muted">${esc(n.d)}</div></div>${p === 100 ? '<span class="pill ok">✔ Listo</span>' : (!prev && p === 0 ? '<span class="pill">Después</span>' : '')}</div>
   <div class="row" style="margin-top:10px"><div class="bar grow"><i style="width:${p}%"></i></div><span class="small">${n.lecciones.filter(lecDone).length}/${n.lecciones.length}</span></div></div>`; }).join('')}`;
 }
 function vNivel() {
   const r = curRuta(), n = r.niveles[S.nivel];
   return `<button class="back" data-up>← ${esc(r.t)}</button><div class="small muted">Nivel ${n.n}</div><h1>${n.ico} ${esc(n.t)}</h1><p class="sub">${esc(n.d)}</p>
-  <div class="card">${n.lecciones.map((l, i) => `<div class="lrow" data-lec="${l.id}"><div class="dot ${lecDone(l) ? 'done' : lecPart(l) ? 'half' : ''}">${lecDone(l) ? '✔' : i + 1}</div><div class="grow"><b>${esc(l.t)}</b><div class="small muted">${l.min} min · ${l.pasos.length} pasos</div></div><span class="muted">›</span></div>`).join('')}</div>`;
+  <div class="card">${n.lecciones.map((l, i) => `<div class="lrow" data-lec="${l.id}"><div class="dot ${lecDone(l) ? 'done' : lecPart(l) ? 'half' : ''}">${lecDone(l) ? '✔' : i + 1}</div><div class="grow"><b>${esc(l.t)}</b><div class="small muted">${l.fecha ? (l.dia ? 'Día ' + l.dia + ' · ' : '') + esc(l.fecha) + ' · ' : l.min + ' min · '}${l.pasos.length} pasos</div></div><span class="muted">›</span></div>`).join('')}</div>`;
 }
 function vLeccion() {
   const r = curRuta(), n = r.niveles[S.nivel], ls = n.lecciones, i = ls.findIndex(x => x.id === S.lec), l = ls[i];
   const pasos = prog(l.id)?.data.pasos || [];
   return `<button class="back" data-up>← ${esc(n.t)}</button>
-  <div class="small muted">${esc(r.t)} · Nivel ${n.n} · Lección ${i + 1} de ${ls.length} · ${l.min} min</div><h1>${esc(l.t)}</h1>
+  <div class="small muted">${esc(r.t)} · ${l.dia ? `Día ${l.dia} de ${r.dias} · ${esc(l.fecha)}` : `Nivel ${n.n} · Lección ${i + 1} de ${ls.length} · ${l.min} min`}</div><h1>${esc(l.t)}</h1>
   <a class="btn sec sm" href="${vidUrl(l)}" target="_blank" rel="noopener" style="margin:6px 0 4px;text-decoration:none">▶ Ver videos sobre esto en YouTube</a>
   <div class="card lesson" style="margin-top:10px">${l.txt}</div>
+  ${l.prompt ? `<div class="card" style="border-left:4px solid var(--amber)"><h3 style="color:var(--amber)">🏐 Práctica en Remate</h3><pre class="prompt">${esc(l.prompt)}</pre><div class="btns"><button class="btn sm" data-copylec>Copiar prompt</button></div></div>` : ''}
   ${l.tip ? `<div class="box tip">💡 ${esc(l.tip)}</div>` : ''}${l.ojo ? `<div class="box ojo">⚠️ ${esc(l.ojo)}</div>` : ''}
   <h2>✅ Tus pasos</h2><div class="card">${l.pasos.map((p, j) => `<div class="check ${pasos[j] ? 'on' : ''}" data-paso="${j}"><div class="cb">${pasos[j] ? '✓' : ''}</div><span>${esc(p)}</span></div>`).join('')}</div>
   <div class="btns">${lecDone(l) ? '<button class="btn ghost sm" data-undone>Desmarcar lección</button>' : '<button class="btn sm" data-done>Marcar como completada</button>'}</div>
+  <h2>📝 Bitácora</h2><label class="f"><textarea id="nota" placeholder="Qué aprendí, qué falló, qué sigue">${esc(prog(l.id)?.data.nota || '')}</textarea></label>
   <h2>📚 ¿De dónde sale esta información?</h2><div class="card">${l.fuentes.map(f => `<div class="src">• ${f[1] ? `<a href="${f[1]}" target="_blank" rel="noopener">${esc(f[0])}</a>` : esc(f[0])}</div>`).join('')}</div>
   <div class="btns" style="justify-content:space-between">${i > 0 ? `<button class="btn sec" data-lec="${ls[i - 1].id}" data-swap>← Anterior</button>` : '<span></span>'}${i < ls.length - 1 ? `<button class="btn" data-lec="${ls[i + 1].id}" data-swap>Siguiente →</button>` : (S.nivel < r.niveles.length - 1 ? `<button class="btn" data-nextnivel>Siguiente nivel →</button>` : '')}</div>`;
 }
+
+// ---------- Hoy en Claude Code ----------
+function ccIdx() { const t = new Date(today() + 'T12:00:00'), s = new Date(CC_START + 'T12:00:00'); return Math.round((t - s) / 864e5); }
+function ccHoyTxt() { const i = ccIdx(); if (i < 0) return `Empieza el lunes 21 dic · faltan ${-i} día${i === -1 ? '' : 's'}`; if (i >= CC_DAYS.length) return 'Curso terminado 🏆'; return `Hoy: día ${i + 1} de ${CC_DAYS.length} · ${CC_DAYS[i].t}`; }
+function ccFind(i) { for (let k = 0; k < NIVELES_CC.length; k++) { const l = NIVELES_CC[k].lecciones.find(x => x.id === 'cc' + i); if (l) return [k, l]; } return null; }
+function ccHoyCard() {
+  const i = ccIdx();
+  if (i < 0) return `<div class="card" style="border-color:var(--gold)"><h3>📅 Empieza el lunes 21 de diciembre</h3><div class="small muted">Faltan ${-i} día${i === -1 ? '' : 's'}. Mientras, haz el <b>Arranque</b> (Nivel 0) para tener todo instalado.</div><div class="btns"><button class="btn sm" data-golec="0|cc_arranque">Ir al Arranque</button></div></div>`;
+  if (i >= CC_DAYS.length) return `<div class="card"><h3>🏆 ¡Curso terminado!</h3><div class="small muted">Repasa cualquier día cuando quieras.</div></div>`;
+  const [k, l] = ccFind(i); const done = lecDone(l);
+  return `<div class="card" style="border-color:var(--gold)"><div class="small" style="color:var(--gold)">📅 HOY · Día ${i + 1} de ${CC_DAYS.length} · ${esc(l.fecha)}</div><h3 style="margin-top:4px">${esc(l.t)}</h3><div class="small muted">${done ? '✔ Ya lo completaste' : l.pasos.length + ' pasos'}</div><div class="btns"><button class="btn sm" data-golec="${k}|${l.id}">${done ? 'Repasar' : 'Empezar el día'}</button></div></div>`;
+}
+let notaT = null;
+document.addEventListener('input', e => {
+  if (e.target.id !== 'nota' || !S.lec) return;
+  const v = e.target.value, lid = S.lec; clearTimeout(notaT);
+  notaT = setTimeout(async () => { const p = prog(lid); if (p) await DB.upd(p.id, { ...p.data, nota: v }); else await DB.add('progreso', { lid, pasos: [], hecho: false, nota: v }); }, 700);
+});
 
 // ---------- Canal (meta YPP) ----------
 const T27 = new Date('2027-02-01T00:00:00');
@@ -1147,13 +1255,18 @@ const viralFields = [{ k: 'titulo', l: 'Título del video' }, { k: 'link', l: 'L
 
 // ---------- Kit ----------
 function vKit() {
-  const tabs = [['prompts', '✨ Prompts'], ['personajes', '🧸 Personajes'], ['herr', '🛠️ Herramientas']];
+  const tabs = [['prompts', '✨ Prompts'], ['cc', '⌨️ Claude Code'], ['personajes', '🧸 Personajes'], ['herr', '🛠️ Herramientas']];
   let body = '';
   if (S.kit === 'prompts') {
     const cats = [['todos', 'Todos'], ['yt', 'Canal'], ['emp', 'Empresas'], ['dig', 'Digitales']];
     const ps = PROMPTS.map((p, i) => ({ ...p, i })).filter(p => S.kitCat === 'todos' || p.cat === S.kitCat);
     body = `<p class="sub">Toca "Copiar", pégalo en Claude y cambia lo que está entre [corchetes].</p><div class="chips">${cats.map(c => `<button class="${S.kitCat === c[0] ? 'on' : ''}" data-kitcat="${c[0]}">${c[1]}</button>`).join('')}</div>
     ${ps.map(p => `<div class="card"><div class="row between"><div><h3>${esc(p.t)}</h3><div class="small muted">${esc(p.d)}</div></div><button class="btn sm" data-copyprompt="${p.i}">Copiar</button></div><details><summary class="small muted" style="margin-top:6px;cursor:pointer">Ver prompt</summary><pre class="prompt">${esc(p.p)}</pre></details></div>`).join('')}`;
+  } else if (S.kit === 'cc') {
+    body = `<p class="sub">La chuleta del curso. Escribe <b>/</b> dentro de Claude Code para ver todos los comandos.</p>
+    <div class="card"><h3>Comandos clave</h3>${CC_CMDS.map(c => `<div class="lrow"><code style="flex:none;min-width:120px;color:var(--gold)">${esc(c[0])}</code><span class="small">${esc(c[1])}</span></div>`).join('')}</div>
+    <div class="card"><h3>Inglés técnico del curso</h3>${CC_VOC.map(v => `<div class="lrow"><b style="flex:none;min-width:120px">${esc(v[0])}</b><span class="small muted">${esc(v[1])}</span></div>`).join('')}</div>
+    <div class="small muted">Fuente: documentación oficial de Claude Code (code.claude.com/docs), consultada el 8 dic 2026. Claude Code cambia seguido: si algo no coincide, manda la documentación.</div>`;
   } else if (S.kit === 'personajes') {
     const pj = DB.all('personaje');
     body = `<p class="sub">La "biblia" de tus personajes. La descripción visual se copia igualita en cada imagen para que no cambien.</p>
@@ -1301,7 +1414,7 @@ const metaFields = [{ k: 'titulo', l: 'Meta' }, { k: 'objetivo', l: 'Cuánto nec
 
 // ================== MENÚ, AYUDA, IDEAS PARA LA APP ==================
 const AYUDA = {
-  rutas: 'Aquí están tus 3 rutas para aprender a ganar dinero. Entra a una ruta, luego a un nivel y luego a una lección. Cada lección tiene: explicación, botón para ver videos en YouTube, pasos para palomear y de dónde sale la información. Cuando palomeas todos los pasos, la lección queda completada.',
+  rutas: 'Aquí están tus 4 rutas (Claude Code, Empresas, Productos digitales y Canal infantil) para aprender a ganar dinero. Entra a una ruta, luego a un nivel y luego a una lección. Cada lección tiene: explicación, botón para ver videos en YouTube, pasos para palomear y de dónde sale la información. Cuando palomeas todos los pasos, la lección queda completada.',
   canal: 'Cada domingo abre YouTube Studio, copia tus suscriptores, horas de reproducción, vistas de Shorts y videos subidos, y toca + para guardarlos. Las barras te dicen cuánto te falta para monetizar.',
   ideas: 'Tu banco de ideas. Cada idea pasa por etapas: Idea → Guion → Producción → Edición → Programado → Publicado. "Copiar prompt" te arma el texto para pegar en Claude con tu idea y tu personaje.',
   radar: 'Cuando veas un video con muchas vistas, anótalo con sus vistas y los suscriptores de su canal. Si el multiplicador es 3× o más, el tema pegó: toca "Hacer mi versión" para mandarlo a Ideas.',
@@ -1371,7 +1484,7 @@ function render() {
 
 // Un solo manejador de clics para todo
 document.addEventListener('click', async e => {
-  const t = e.target.closest('[data-nav],[data-s],[data-ruta],[data-nivel],[data-lec],[data-paso],[data-done],[data-undone],[data-up],[data-nextnivel],[data-go],[data-canalsel],[data-addcanal],[data-editcanal],[data-idf],[data-addidea],[data-editidea],[data-avanza],[data-ideaprompt],[data-addviral],[data-editviral],[data-viral2idea],[data-kit],[data-kitcat],[data-copyprompt],[data-addpj],[data-editpj],[data-copydesc],[data-addmov],[data-editmov],[data-movf],[data-addprofe],[data-setmeta],[data-neg],[data-addapp],[data-editapp],[data-cobrarapp],[data-pf],[data-addpro],[data-editpro],[data-pro2app],[data-addprod],[data-editprod],[data-venta],[data-ads],[data-pagado],[data-addmeta],[data-editmeta],[data-abonar]');
+  const t = e.target.closest('[data-golec],[data-copylec],[data-nav],[data-s],[data-ruta],[data-nivel],[data-lec],[data-paso],[data-done],[data-undone],[data-up],[data-nextnivel],[data-go],[data-canalsel],[data-addcanal],[data-editcanal],[data-idf],[data-addidea],[data-editidea],[data-avanza],[data-ideaprompt],[data-addviral],[data-editviral],[data-viral2idea],[data-kit],[data-kitcat],[data-copyprompt],[data-addpj],[data-editpj],[data-copydesc],[data-addmov],[data-editmov],[data-movf],[data-addprofe],[data-setmeta],[data-neg],[data-addapp],[data-editapp],[data-cobrarapp],[data-pf],[data-addpro],[data-editpro],[data-pro2app],[data-addprod],[data-editprod],[data-venta],[data-ads],[data-pagado],[data-addmeta],[data-editmeta],[data-abonar]');
   if (!t) return;
   const D = t.dataset;
   if (D.nav) return go(S.sec, D.nav);
@@ -1381,6 +1494,8 @@ document.addEventListener('click', async e => {
   if (D.ruta) return deeper(() => S.ruta = D.ruta);
   if (D.nivel !== undefined) return deeper(() => S.nivel = +D.nivel);
   if (D.lec) { if (D.swap !== undefined) { S.lec = D.lec; render(); return scrollTo(0, 0); } return deeper(() => S.lec = D.lec); }
+  if (D.golec) { const [k, id] = D.golec.split('|'); return deeper(() => { S.ruta = 'cc'; S.nivel = +k; S.lec = id; }); }
+  if (D.copylec !== undefined) { const l = curRuta().niveles[S.nivel].lecciones.find(x => x.id === S.lec); return copy(l.prompt, 'Prompt copiado. Pégalo en Claude Code ✔'); }
   if (D.nextnivel !== undefined) { S.nivel++; S.lec = null; render(); return scrollTo(0, 0); }
   if (D.paso !== undefined) { const r = curRuta(); const l = r.niveles[S.nivel].lecciones.find(x => x.id === S.lec); return togglePaso(l, +D.paso); }
   if (D.done !== undefined || D.undone !== undefined) { const l = curRuta().niveles[S.nivel].lecciones.find(x => x.id === S.lec); return setDone(l, D.done !== undefined); }
