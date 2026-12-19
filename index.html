@@ -1110,7 +1110,7 @@ const NIVELES_CC = [
 RUTAS.unshift({ id: 'cc', t: 'Claude Code: de novato a leyenda', d: 'Curso intensivo de 28 días con Remate como práctica. Del lunes 21 de diciembre al 17 de enero.', ico: '🤖', niveles: NIVELES_CC, orden: 0, inicio: CC_START, dias: CC_DAYS.length });
 
 // ================== PALANCA v1.0 ==================
-const VERSION = '1.4';
+const VERSION = '1.5';
 const CFG = window.PALANCA_CONFIG || { url: '', key: '' };
 const EMAIL = 'osirv92@gmail.com';
 const LS_KEY = 'palanca_items_v1';
@@ -1153,6 +1153,7 @@ const DB = {
   all(tipo) { return this.items.filter(i => i.tipo === tipo); },
   get(id) { return this.items.find(i => i.id === id); },
   async add(tipo, data) {
+    if (tipo !== 'progreso' && tipo !== 'config' && this.user?.email) data = { ...data, _por: this.user.email.startsWith('yolis') ? 'Yolanda' : 'Nacho' };
     const it = { id: uid(), tipo, data, created_at: new Date().toISOString() };
     if (this.mode === 'cloud') {
       const { data: row, error } = await this.sb.from('items').insert({ id: it.id, tipo, data }).select().single();
@@ -1484,7 +1485,7 @@ function vMovs() {
   const grupos = {}; ms.forEach(m => (grupos[ym(m.fecha)] = grupos[ym(m.fecha)] || []).push(m));
   return `<h1>🧾 Movimientos</h1><p class="sub">Cada peso que entra o sale. Toca uno para editarlo.</p>
   <div class="chips">${['Todos', 'Ingreso', 'Gasto', ...FUENTES].map(x => `<button class="${x === f ? 'on' : ''}" data-movf="${x}">${x}</button>`).join('')}</div>
-  ${ms.length ? Object.keys(grupos).map(k => `<h2>${mesLabel(k)} <span class="small muted">· entra ${money(sum(grupos[k].filter(m => m.tipo === 'Ingreso' && m.estado !== 'Pendiente')))} · sale ${money(sum(grupos[k].filter(m => m.tipo === 'Gasto' && m.estado !== 'Pendiente')))}</span></h2><div class="card">${grupos[k].map(m => `<div class="lrow" data-editmov="${m.id}"><div class="grow"><b>${esc(m.concepto || m.fuente)}</b><div class="small muted">${esc(m.fecha)} · ${esc(m.fuente)}${m.ref ? ' · ' + esc(m.ref) : ''}${m.estado === 'Pendiente' ? ' · <span style="color:var(--gold)">pendiente</span>' : ''}</div></div><b class="${m.tipo === 'Ingreso' ? 'pos' : 'neg'}">${m.tipo === 'Ingreso' ? '+' : '−'}${money(m.monto)}</b></div>`).join('')}</div>`).join('') : `<div class="empty">Sin movimientos todavía. Toca <b>+</b>.</div>`}
+  ${ms.length ? Object.keys(grupos).map(k => `<h2>${mesLabel(k)} <span class="small muted">· entra ${money(sum(grupos[k].filter(m => m.tipo === 'Ingreso' && m.estado !== 'Pendiente')))} · sale ${money(sum(grupos[k].filter(m => m.tipo === 'Gasto' && m.estado !== 'Pendiente')))}</span></h2><div class="card">${grupos[k].map(m => `<div class="lrow" data-editmov="${m.id}"><div class="grow"><b>${esc(m.concepto || m.fuente)}</b><div class="small muted">${esc(m.fecha)} · ${esc(m.fuente)}${m.ref ? ' · ' + esc(m.ref) : ''}${m._por ? ' · ✍️ ' + esc(m._por) : ''}${m.estado === 'Pendiente' ? ' · <span style="color:var(--gold)">pendiente</span>' : ''}</div></div><b class="${m.tipo === 'Ingreso' ? 'pos' : 'neg'}">${m.tipo === 'Ingreso' ? '+' : '−'}${money(m.monto)}</b></div>`).join('')}</div>`).join('') : `<div class="empty">Sin movimientos todavía. Toca <b>+</b>.</div>`}
   <button class="fab" data-addmov="Ingreso">+</button>`;
 }
 
@@ -1586,7 +1587,7 @@ function showMenu() {
   <button class="mi" id="m-imp">⬆️ Restaurar un respaldo</button>
   ${DB.mode === 'cloud' && DB.localRead().length ? '<button class="mi" id="m-mig">☁️ Pasar mis datos del modo prueba a la nube</button>' : ''}
   ${DB.mode === 'cloud' ? '<button class="mi" id="m-out">🚪 Cerrar sesión</button>' : ''}
-  </div><p class="small muted" style="margin-top:12px">Palanca v${VERSION} · ${DB.mode === 'cloud' ? 'Datos en la nube (privados, solo tu correo)' : 'Modo prueba: datos guardados solo en este dispositivo'}</p>`, m => {
+  </div><p class="small muted" style="margin-top:12px">Palanca v${VERSION} · ${DB.mode === 'cloud' ? 'Datos en la nube · compartidos solo entre Nacho y Yolanda · sesión: ' + esc(DB.user?.email || '') : 'Modo prueba: datos guardados solo en este dispositivo'}</p>`, m => {
     m.querySelector('#m-ideas').onclick = () => { done(); setTimeout(showIdeasApp, 60); };
     m.querySelector('#m-exp').onclick = exportar;
     m.querySelector('#m-imp').onclick = importar;
@@ -1701,20 +1702,22 @@ document.addEventListener('click', async e => {
 });
 
 // ================== LOGIN Y ARRANQUE ==================
+const lastEmail = () => { try { return localStorage.getItem('palanca_email') || ''; } catch (e) { return ''; } };
 function showLogin(msg) {
   $('#app').classList.add('hidden');
   const L = $('#login'); L.classList.remove('hidden');
-  L.innerHTML = `<div class="login"><div style="text-align:center;margin-bottom:16px">${LOGO}<p class="sub">Aprende, crea y cobra. Solo para Nacho.</p></div>
-  <div class="card"><form id="lf"><label class="f">Correo<input name="email" type="email" value="${EMAIL}" autocomplete="username"></label><label class="f">Contraseña<input name="pass" type="password" autocomplete="current-password"></label>
+  L.innerHTML = `<div class="login"><div style="text-align:center;margin-bottom:16px">${LOGO}<p class="sub">Aprende, crea y cobra. Solo para Nacho y Yolanda.</p></div>
+  <div class="card"><form id="lf"><label class="f">Correo<input name="email" type="email" value="${esc(lastEmail())}" placeholder="tu correo" autocomplete="username"></label><label class="f">Contraseña<input name="pass" type="password" autocomplete="current-password"></label>
   ${msg ? `<div class="box ojo">${esc(msg)}</div>` : ''}<button class="btn full">Entrar</button></form>
   <button class="btn ghost full" style="margin-top:8px" id="olv">Olvidé mi contraseña</button></div></div>`;
   $('#lf').onsubmit = async e => {
     e.preventDefault(); const f = new FormData(e.target);
     const { data, error } = await DB.sb.auth.signInWithPassword({ email: f.get('email'), password: f.get('pass') });
     if (error) return showLogin('No se pudo entrar: revisa correo y contraseña.');
+    try { localStorage.setItem('palanca_email', f.get('email')); } catch (e) { }
     DB.user = data.user; start();
   };
-  $('#olv').onclick = async () => { const { error } = await DB.sb.auth.resetPasswordForEmail(EMAIL, { redirectTo: location.href.split('#')[0] }); toast(error ? 'No se pudo enviar' : 'Te mandé un correo para cambiarla'); };
+  $('#olv').onclick = async () => { const em = $('#lf input[name=email]').value.trim(); if (!em) return toast('Escribe primero tu correo'); const { error } = await DB.sb.auth.resetPasswordForEmail(em, { redirectTo: location.href.split('#')[0] }); toast(error ? 'No se pudo enviar' : 'Te mandé un correo para cambiarla'); };
 }
 async function start() {
   $('#login').classList.add('hidden'); $('#app').classList.remove('hidden');
