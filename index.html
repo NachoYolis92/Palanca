@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d1117">
+<meta name="robots" content="noindex,nofollow">
+<title>Palanca</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>:root{
+  --bg:#0d1117;--bg2:#151b24;--card:#1a2230;--card2:#212b3b;--line:#2a3547;
+  --tx:#e8edf5;--tx2:#9aa7ba;--tx3:#6b778a;
+  --violet:#8b7cf6;--teal:#2dd4bf;--green:#34d399;--gold:#f5b942;--amber:#f59e0b;--pink:#f472b6;--red:#f87171;--blue:#60a5fa;
+  --acc:var(--violet);--acc2:var(--teal);
+  --r:14px;--sh:0 6px 24px rgba(0,0,0,.35);
+  --safe-b:env(safe-area-inset-bottom,0px);
+}
+body[data-sec="dinero"]{--acc:var(--green);--acc2:var(--gold)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--acc2)}
+.hidden{display:none!important}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(13,17,23,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:10px 12px 8px}
+.hrow{display:flex;align-items:center;gap:8px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:18px;letter-spacing:.2px;flex:1}
+.logo svg{width:28px;height:28px}
+.iconbtn{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;font-weight:800;cursor:pointer;font-size:16px}
+.secsw{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px;background:var(--bg2);padding:4px;border-radius:12px;border:1px solid var(--line)}
+.secsw button{border:0;background:transparent;padding:8px;border-radius:9px;font-weight:700;color:var(--tx2);cursor:pointer}
+.secsw button.on[data-s="aprender"]{background:var(--violet);color:#fff}
+.secsw button.on[data-s="dinero"]{background:var(--green);color:#06281c}
+.banner{margin:8px 0 0;padding:7px 10px;border-radius:10px;background:#3a2c0a;color:#fcd98a;font-size:12.5px;border:1px solid #5c4612}
+
+main{padding:14px 12px calc(90px + var(--safe-b));max-width:760px;margin:0 auto}
+nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(21,27,36,.97);border-top:1px solid var(--line);display:flex;padding:6px 4px calc(6px + var(--safe-b))}
+nav.bottom button{flex:1;border:0;background:transparent;color:var(--tx3);display:flex;flex-direction:column;align-items:center;gap:1px;font-size:11px;font-weight:600;padding:4px 0;cursor:pointer}
+nav.bottom button span{font-size:20px;line-height:1.1;filter:grayscale(.6);opacity:.8}
+nav.bottom button.on{color:var(--acc)}
+nav.bottom button.on span{filter:none;opacity:1}
+
+h1{font-size:22px;margin:4px 0 4px;line-height:1.25}
+h2{font-size:17px;margin:18px 0 8px}
+h3{font-size:15px;margin:0 0 4px}
+.sub{color:var(--tx2);font-size:13.5px;margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:10px}
+.card.click{cursor:pointer;transition:transform .08s}
+.card.click:active{transform:scale(.985)}
+.row{display:flex;align-items:center;gap:10px}
+.between{justify-content:space-between}
+.wrap{flex-wrap:wrap}
+.grow{flex:1;min-width:0}
+.muted{color:var(--tx2)}
+.small{font-size:12.5px}
+.big{font-size:24px;font-weight:800}
+.ico{font-size:26px;width:44px;height:44px;border-radius:12px;background:var(--card2);display:grid;place-items:center;flex:none}
+.bar{height:8px;background:var(--bg2);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:99px;transition:width .4s}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:11.5px;font-weight:700;background:var(--card2);color:var(--tx2);border:1px solid var(--line);white-space:nowrap}
+.pill.ok{background:#0f3b2c;color:#7ff0c4;border-color:#1d5c45}
+.pill.warn{background:#3d2c08;color:#fcd98a;border-color:#5c4612}
+.pill.bad{background:#3d1414;color:#fca5a5;border-color:#5f1e1e}
+.pill.acc{background:var(--acc);color:#0d1117;border-color:transparent}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px;scrollbar-width:none}
+.chips button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--tx2);padding:6px 12px;border-radius:99px;font-size:13px;font-weight:600;cursor:pointer}
+.chips button.on{background:var(--acc);color:#0d1117;border-color:transparent}
+.btn{border:0;border-radius:11px;padding:10px 14px;font-weight:700;cursor:pointer;background:var(--acc);color:#0d1117;display:inline-flex;align-items:center;gap:6px;justify-content:center}
+.btn.sec{background:var(--card2);color:var(--tx);border:1px solid var(--line)}
+.btn.ghost{background:transparent;color:var(--tx2);border:1px solid var(--line)}
+.btn.red{background:#3d1414;color:#fca5a5;border:1px solid #5f1e1e}
+.btn.sm{padding:6px 10px;font-size:13px;border-radius:9px}
+.btn.full{width:100%}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.fab{position:fixed;right:16px;bottom:calc(78px + var(--safe-b));z-index:19;width:54px;height:54px;border-radius:50%;border:0;background:var(--acc);color:#0d1117;font-size:28px;font-weight:800;box-shadow:var(--sh);cursor:pointer}
+.back{border:0;background:none;color:var(--acc2);font-weight:700;padding:0;margin:0 0 8px;cursor:pointer;font-size:14px}
+.empty{text-align:center;color:var(--tx3);padding:26px 10px;border:1px dashed var(--line);border-radius:var(--r)}
+
+/* lesson */
+.lesson p,.lesson li{color:#d5dce8}
+.lesson ul,.lesson ol{padding-left:20px;margin:6px 0}
+.lesson li{margin:4px 0}
+.box{border-radius:12px;padding:10px 12px;margin:10px 0;font-size:14px}
+.box.tip{background:#0f2e2b;border:1px solid #1b4d47;color:#a7f3e4}
+.box.ojo{background:#3a1a1a;border:1px solid #5f2525;color:#fecaca}
+.check{display:flex;gap:10px;align-items:flex-start;padding:9px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.check:last-child{border:0}
+.check .cb{width:22px;height:22px;border-radius:7px;border:2px solid var(--tx3);flex:none;display:grid;place-items:center;font-size:14px;font-weight:900;margin-top:1px}
+.check.on .cb{background:var(--acc);border-color:var(--acc);color:#0d1117}
+.check.on span{color:var(--tx2);text-decoration:line-through}
+.src{font-size:12.5px;color:var(--tx2);margin:3px 0}
+.lrow{display:flex;gap:10px;align-items:center;padding:11px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.lrow:last-child{border:0}
+.dot{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:12px;font-weight:800;flex:none;color:var(--tx3)}
+.dot.done{background:var(--acc);border-color:var(--acc);color:#0d1117}
+.dot.half{border-color:var(--acc);color:var(--acc)}
+
+/* stats */
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px}
+.kpi .l{font-size:12px;color:var(--tx2);font-weight:600}
+.kpi .v{font-size:20px;font-weight:800;margin-top:2px}
+.pos{color:var(--green)}.neg{color:var(--red)}
+.hb{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:13px}
+.hb .n{width:118px;flex:none;color:var(--tx2)}
+.hb .t{flex:1;height:12px;background:var(--bg2);border-radius:99px;overflow:hidden}
+.hb .t i{display:block;height:100%;border-radius:99px}
+.hb .m{width:86px;text-align:right;font-weight:700;flex:none}
+svg.chart text{fill:var(--tx3);font-size:10px}
+
+/* forms / modal */
+.modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--bg2);border:1px solid var(--line);border-radius:18px 18px 0 0;width:100%;max-width:760px;max-height:92vh;overflow:auto;padding:16px 14px calc(18px + var(--safe-b));animation:up .18s ease-out}
+@keyframes up{from{transform:translateY(30px);opacity:.5}to{transform:none;opacity:1}}
+.sheet h2{margin:0 0 12px}
+label.f{display:block;margin:0 0 10px;font-size:13px;color:var(--tx2);font-weight:600}
+label.f input,label.f select,label.f textarea{display:block;width:100%;margin-top:4px;padding:10px 11px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:15px;color:var(--tx)}
+label.f textarea{min-height:90px;resize:vertical}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+pre.prompt{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:12.5px;max-height:220px;overflow:auto;color:#cbd5e1;margin:8px 0 0}
+.toast{position:fixed;left:50%;bottom:calc(92px + var(--safe-b));transform:translateX(-50%);background:#e8edf5;color:#0d1117;padding:9px 16px;border-radius:99px;font-weight:700;font-size:14px;z-index:60;box-shadow:var(--sh);max-width:90vw;text-align:center}
+.menu a,.menu button.mi{display:flex;width:100%;gap:10px;align-items:center;padding:13px 6px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;cursor:pointer;color:var(--tx);text-decoration:none;font-size:15px}
+
+/* login */
+.login{max-width:380px;margin:9vh auto 0;padding:0 18px}
+.login .card{padding:20px}
+</style>
+<script src="config.js" onerror="window.PALANCA_CONFIG={url:'',key:''}"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body data-sec="aprender">
+<div id="login" class="hidden"></div>
+<div id="app" class="hidden">
+<header>
+  <div class="hrow"><div class="logo">Palanca</div><button class="iconbtn" id="help" aria-label="Ayuda">?</button><button class="iconbtn" id="menu" aria-label="Menú">☰</button></div>
+  <div class="secsw"><button data-s="aprender">📚 Aprender</button><button data-s="dinero">💰 Mi dinero</button></div>
+  <div id="banner" class="banner hidden">🧪 <b>Modo prueba:</b> tus datos se guardan solo en este dispositivo.</div>
+</header>
+<main></main>
+<nav class="bottom"></nav>
+</div>
+<script>// ============ CONTENIDO DE "APRENDER" ============
+// Cada lección: id, t (título), min, txt (explicación), pasos (checklist), tip, ojo, fuentes [[nombre,url]]
+const F = {
+  ypp: ['Ayuda de YouTube: requisitos del Programa de Socios', 'https://support.google.com/youtube/answer/72851?hl=es-419'],
+  ypp27: ['Blog de YouTube: cambios al Programa de Socios (feb 2027)', 'https://blog.youtube/intl/es-419/news-and-events/nuevas-oportunidades-para-ganar-dinero-y-cambios-en-el-programa-de-socios-de-youtube/'],
+  monet: ['Ayuda de YouTube: políticas de monetización (contenido inauténtico)', 'https://support.google.com/youtube/answer/1311392?hl=es-419'],
+  mfk: ['Ayuda de YouTube: ¿tu contenido es "creado para niños"?', 'https://support.google.com/youtube/answer/9528076?hl=es-419'],
+  mfk2: ['Blog de YouTube: funciones que se apagan en contenido para niños', 'https://blog.youtube/intl/es-419/inside-youtube/actualizacion-sobre-la-proteccion/'],
+  calidad: ['Ayuda de YouTube: buenas prácticas para contenido infantil', 'https://support.google.com/youtube/answer/10774223'],
+  canal: ['Ayuda de YouTube: crear un canal', 'https://support.google.com/youtube/answer/1646861?hl=es-419'],
+  derechos: ['Ayuda de YouTube: derechos de autor', 'https://support.google.com/youtube/search?q=derechos+de+autor&hl=es-419'],
+  verif: ['Ayuda de YouTube: verificar tu cuenta y funciones intermedias', 'https://support.google.com/youtube/search?q=funciones+intermedias+verificar&hl=es-419'],
+  sintetico: ['Ayuda de YouTube: contenido alterado o sintético', 'https://support.google.com/youtube/search?q=contenido+alterado+o+sint%C3%A9tico&hl=es-419'],
+  adsense: ['Ayuda de YouTube: AdSense para YouTube', 'https://support.google.com/youtube/search?q=adsense+para+youtube&hl=es-419'],
+  analytics: ['Ayuda de YouTube: estadísticas de YouTube Studio', 'https://support.google.com/youtube/search?q=estad%C3%ADsticas+retenci%C3%B3n+de+p%C3%BAblico&hl=es-419'],
+  trends: ['Google Trends (búsquedas en YouTube, México)', 'https://trends.google.com/trends/explore?geo=MX&gprop=youtube&q=canciones%20infantiles'],
+  video: ['Tu grabación de reels (18 dic 2026)', '']
+};
+
+const NIVELES = [
+{
+  n: 0, t: 'Las reglas del juego', d: 'Antes de grabar nada: cómo paga YouTube y qué NO paga.', ico: '📜',
+  lecciones: [
+  { id: 'n0l1', t: '¿Cómo gana dinero un canal?', min: 6,
+    txt: `<p>YouTube no te paga por subir videos. Te paga <b>una parte de los anuncios</b> que salen en tus videos, y solo cuando entras al <b>Programa de Socios de YouTube (YPP)</b>.</p>
+<p>Para entrar hay dos niveles:</p>
+<ul><li><b>Nivel 1 (apoyo de fans):</b> 500 suscriptores, 3 videos subidos en los últimos 90 días y 3,000 horas de reproducción en 12 meses <i>o</i> 3 millones de vistas de Shorts en 90 días. Aquí no hay anuncios: son membresías, "Super Thanks", etc.</li>
+<li><b>Nivel 2 (anuncios):</b> 1,000 suscriptores y 4,000 horas en 12 meses <i>o</i> 10 millones de vistas de Shorts en 90 días.</li></ul>
+<p><b>Ojo con la fecha:</b> a partir del <b>1 de febrero de 2027</b>, los canales nuevos necesitarán <b>8,000 horas</b> o <b>20 millones de vistas de Shorts</b> (los 1,000 suscriptores no cambian). Como tu canal es nuevo, planea con esos números.</p>
+<p>Las horas y las vistas de Shorts <b>no se suman</b>: llegas por un camino o por el otro.</p>`,
+    pasos: ['Entendí que YouTube paga por anuncios y solo dentro del YPP', 'Anoté la meta: 1,000 suscriptores + 8,000 horas (o 20 M de vistas de Shorts)', 'Revisé la pestaña "Canal" de esta app, donde vas a ir midiendo tu avance'],
+    tip: 'En "Canal" (abajo) la app te calcula cuánto te falta con los números nuevos.',
+    fuentes: [F.ypp, F.ypp27] },
+  { id: 'n0l2', t: 'Lo que YouTube NO paga', min: 6,
+    txt: `<p>Hay videos que YouTube deja subir pero <b>no les pone anuncios</b>. Los más comunes cuando usas IA:</p>
+<ul><li><b>Contenido "inauténtico":</b> videos hechos en serie, todos casi iguales, como salidos de una plantilla. Ej.: 50 cuentos con la misma voz y el mismo formato cambiando solo el nombre.</li>
+<li><b>Contenido reutilizado:</b> subir videos de otros (aunque los recortes) sin aportar nada tuyo.</li>
+<li><b>Derechos de autor:</b> usar personajes, canciones o clips de otros sin permiso. Esto además te puede costar "strikes" y el canal.</li></ul>
+<p><b>La IA sí está permitida.</b> Lo que importa es que cada video tenga algo tuyo: tu historia, tu personaje, tu enseñanza, tu edición.</p>`,
+    pasos: ['Entendí que la IA está permitida, pero no los videos "en serie" sin aporte', 'Me comprometo a no usar personajes ni canciones de otros', 'Cada video tendrá algo original mío (historia, personaje o enseñanza)'],
+    ojo: 'El "clipping" de streams de otros (como el de GTA 6 del video) sin permiso del creador puede traerte reclamos de derechos de autor.',
+    fuentes: [F.monet, F.derechos] },
+  { id: 'n0l3', t: 'Videos para niños: lo bueno y lo malo', min: 7,
+    txt: `<p>Si tu público son niños, YouTube te obliga a marcar el video como <b>"Creado para niños"</b>. Eso cambia varias cosas:</p>
+<ul><li>❌ No hay <b>anuncios personalizados</b> (los anuncios que sí salen pagan menos).</li>
+<li>❌ Se apagan los <b>comentarios</b> y las <b>notificaciones</b>.</li>
+<li>❌ Algunas funciones de comunidad no están disponibles.</li>
+<li>✅ Los niños ven <b>mucho y repetido</b> (sobre todo en la tele), lo que suma muchas horas.</li>
+<li>✅ Si tu contenido es de calidad, YouTube lo <b>recomienda más</b> y puede entrar a <b>YouTube Kids</b>.</li></ul>
+<p><b>Calidad para YouTube</b> = apropiado para la edad, que enseñe algo, que inspire. <b>Baja calidad</b> = puros juguetes y marcas, "educativo" engañoso, malos ejemplos, o personajes infantiles en situaciones raras. Un canal con mucho contenido infantil de baja calidad puede ser <b>sacado del YPP</b>.</p>`,
+    pasos: ['Entendí que debo marcar mis videos como "Creado para niños"', 'Sé que pagan menos por anuncio, pero suman muchas horas', 'Mis videos van a enseñar algo (hábitos, valores, números, palabras)'],
+    tip: 'Tu ventaja: eres maestro. Videos que de verdad enseñan algo son exactamente lo que YouTube quiere impulsar.',
+    fuentes: [F.mfk, F.mfk2, F.calidad] },
+  { id: 'n0l4', t: 'Expectativas reales', min: 4,
+    txt: `<p>Los reels que guardaste muestran pantallas de "$13,682" o "$12,231". <b>No se pueden comprobar</b> y varios terminan con "comenta KIT" o "comenta GO" para venderte algo.</p>
+<p>Lo realista para un canal nuevo:</p>
+<ul><li>Los primeros <b>3 a 6 meses</b> casi no hay vistas. Es normal.</li>
+<li>Lo que más funciona es la <b>constancia</b>: subir cada semana sin falta.</li>
+<li>Muchos canales llegan a monetizar entre los <b>6 y 12 meses</b>.</li>
+<li>Por eso esta app también te ayuda a cobrar <b>tus apps</b> y a llevar tu sueldo de profe: el dinero llega de varios lados.</li></ul>`,
+    pasos: ['Acepto que los primeros meses son de aprendizaje', 'Me propongo una frecuencia que sí pueda cumplir', 'Voy a registrar todos mis ingresos en "Mi dinero"'],
+    fuentes: [F.video] }
+  ]
+},
+{
+  n: 1, t: 'Tu canal desde cero', d: 'Cuenta, canal, verificación y configuración.', ico: '🏗️',
+  lecciones: [
+  { id: 'n1l1', t: 'Una cuenta de Google solo para el canal', min: 8,
+    txt: `<p>Te conviene un <b>Gmail nuevo solo para el canal</b>. Así no mezclas tu correo personal y, si algún día alguien te ayuda, no le das acceso a tu vida.</p>
+<p><b>Cómo hacerlo en tu celular:</b></p>
+<ol><li>Abre <b>Ajustes → Google → tu foto → Agregar otra cuenta → Crear cuenta → Para mí</b>.</li>
+<li>Pon el nombre del canal (aunque todavía no lo tengas definido, puedes cambiarlo después).</li>
+<li>Elige un correo tipo <i>nombredelcanal.oficial@gmail.com</i>.</li>
+<li>Usa una contraseña que no uses en otro lado y guárdala en tu gestor de contraseñas (Samsung Pass o Google).</li>
+<li>Activa la <b>verificación en 2 pasos</b>: <b>myaccount.google.com → Seguridad → Verificación en 2 pasos</b>. YouTube la pide para monetizar.</li></ol>`,
+    pasos: ['Creé el Gmail del canal', 'Guardé la contraseña en un lugar seguro', 'Activé la verificación en 2 pasos'],
+    ojo: 'Nunca le compartas esta contraseña a nadie, ni a "agencias" que prometen monetizar tu canal.',
+    fuentes: [F.canal] },
+  { id: 'n1l2', t: 'Crear el canal', min: 10,
+    txt: `<p><b>Pasos (desde la app de YouTube, ya con la cuenta nueva):</b></p>
+<ol><li>Toca tu <b>foto (arriba a la derecha) → Crear un canal</b>.</li>
+<li><b>Nombre:</b> el de tu marca (ver Nivel 2). Corto, fácil de decir y de escribir.</li>
+<li><b>Identificador (@):</b> lo más parecido al nombre, sin números raros.</li>
+<li><b>Foto de perfil:</b> la cara de tu personaje principal (800×800 px). La haces en Canva.</li>
+<li><b>Banner:</b> 2560×1440 px, con el personaje y una frase: "Canciones para aprender jugando". En Canva busca la plantilla "Banner de YouTube".</li>
+<li><b>Descripción:</b> 2–3 líneas: para quién es, qué aprenden y cada cuándo subes.</li></ol>`,
+    pasos: ['Canal creado', 'Nombre e identificador @ listos', 'Foto de perfil y banner subidos', 'Descripción escrita'],
+    tip: 'Si todavía no tienes personaje, pon una imagen sencilla y cámbiala después. No te frenes por eso.',
+    fuentes: [F.canal] },
+  { id: 'n1l3', t: 'Verifica el canal con tu teléfono', min: 4,
+    txt: `<p>Verificar con tu número desbloquea las <b>funciones intermedias</b>: subir videos de <b>más de 15 minutos</b> (los necesitas para compilaciones) y poner <b>miniaturas personalizadas</b>.</p>
+<ol><li>En la computadora entra a <b>studio.youtube.com</b> con la cuenta del canal.</li>
+<li><b>Configuración (engrane abajo a la izquierda) → Canal → Elegibilidad de funciones</b>.</li>
+<li>En "Funciones intermedias" toca <b>Verificar número de teléfono</b> y escribe el código que te llega por SMS.</li></ol>`,
+    pasos: ['Verifiqué mi número', 'Ya puedo subir videos largos y miniaturas'],
+    fuentes: [F.verif] },
+  { id: 'n1l4', t: 'Configuración básica en YouTube Studio', min: 8,
+    txt: `<p>En <b>studio.youtube.com → Configuración</b>:</p>
+<ol><li><b>Canal → Información básica:</b> País = <b>México</b>. Palabras clave: canciones infantiles, aprender jugando, etc.</li>
+<li><b>Canal → Configuración avanzada → Público:</b> elige <b>"Sí, configurar este canal como contenido creado para niños"</b> si todo tu canal va a ser infantil.</li>
+<li><b>Valores predeterminados de subida:</b> deja una descripción base con tu frase, playlists y un "Suscríbete".</li>
+<li><b>Personalización:</b> crea una <b>marca de agua</b> (tu logo chiquito) que aparece en todos los videos.</li></ol>`,
+    pasos: ['País México', 'Audiencia: creado para niños', 'Valores predeterminados de subida', 'Marca de agua'],
+    fuentes: [F.mfk] }
+  ]
+},
+{
+  n: 2, t: 'Tu nicho y tu personaje', d: 'Qué hacen Bebefinn y Plim Plim, y cómo crear lo tuyo.', ico: '🧸',
+  lecciones: [
+  { id: 'n2l1', t: '¿Por qué funcionan Bebefinn y Plim Plim?', min: 7,
+    txt: `<p><b>Bebefinn</b> (de los creadores de "Baby Shark") y <b>Plim Plim</b> (de Argentina) tienen cosas en común que tú puedes aprender. Copiar sus personajes no:</p>
+<ul><li><b>Una familia o grupo fijo</b> de personajes que el niño reconoce al instante.</li>
+<li><b>Rutinas del día:</b> bañarse, lavarse los dientes, comer, dormir, ir al baño. Los papás buscan justo eso.</li>
+<li><b>Valores:</b> compartir, pedir perdón, ayudar (muy fuerte en Plim Plim).</li>
+<li><b>Canciones cortas y repetitivas</b> (2–3 minutos) con coros fáciles.</li>
+<li><b>Colores fuertes y personajes con cara expresiva.</b></li>
+<li><b>Compilaciones largas</b> (30–60 min) que los papás ponen en la tele. <b>Ahí se juntan las horas.</b></li></ul>`,
+    pasos: ['Vi 3 videos de Bebefinn y anoté qué se repite', 'Vi 3 videos de Plim Plim y anoté qué enseñan', 'Anoté en "Ideas" 5 rutinas o valores para mis videos'],
+    fuentes: [F.calidad] },
+  { id: 'n2l2', t: 'Elige tu ángulo', min: 6,
+    txt: `<p><b>Mi recomendación para ti:</b></p>
+<ul><li><b>Edad:</b> 2 a 5 años (preescolar). Es lo que más se ve en la tele.</li>
+<li><b>Idioma:</b> español latino, con palabras de México.</li>
+<li><b>Fórmula:</b> la <i>forma</i> de Bebefinn (canción + rutina + familia) con los <i>valores</i> de Plim Plim.</li>
+<li><b>Tu sello:</b> que cada video enseñe <b>una sola cosa</b> clara: un hábito, un valor, un número, un color, una emoción.</li></ul>
+<p><b>Formatos para arrancar:</b></p>
+<ol><li>Canción de rutina (2–3 min).</li>
+<li>Cuento corto con moraleja (3–5 min).</li>
+<li>Compilación semanal (30–60 min) juntando los anteriores.</li>
+<li>Shorts de 20–40 s con el coro, para que te descubran.</li></ol>`,
+    pasos: ['Definí la edad de mi público', 'Elegí mis 2 formatos principales', 'Escribí en una frase para qué existe mi canal'],
+    tip: 'Pregúntate siempre: "¿Qué aprende el niño con este video?" Si no tienes respuesta, no lo hagas.',
+    fuentes: [F.calidad] },
+  { id: 'n2l3', t: 'Crea tu personaje original', min: 12,
+    txt: `<p>Tu personaje es tu marca. Llénalo en la pestaña <b>Kit → Personajes</b> de esta app. Necesitas:</p>
+<ul><li><b>Nombre</b> corto, fácil de decir para un niño (2 sílabas es ideal).</li>
+<li><b>Qué es:</b> niño, animalito, robot, fruta... (un robot o engrane le queda a un ingeniero 😉).</li>
+<li><b>Aspecto fijo:</b> colores, ropa, rasgos. Siempre el mismo.</li>
+<li><b>Personalidad y frase</b> que repite.</li>
+<li><b>Familia o amigos</b> (2–4 personajes).</li></ul>
+<p><b>Antes de enamorarte del nombre:</b> búscalo en YouTube, Google e Instagram. Si ya existe, cámbialo.</p>`,
+    pasos: ['Nombre y tipo de personaje', 'Aspecto fijo (colores, ropa)', 'Personalidad y frase', '2–4 personajes secundarios', 'Busqué que el nombre no exista'],
+    ojo: 'Nada de personajes parecidos a Bebefinn, Plim Plim, Pocoyó, Peppa, etc. Además de los reclamos, YouTube castiga el contenido infantil que imita a otros.',
+    fuentes: [F.derechos] },
+  { id: 'n2l4', t: 'Canciones: qué puedes usar y qué no', min: 6,
+    txt: `<ul><li>✅ <b>Canciones originales</b> que escribas tú (con ayuda de Claude). Es lo más seguro.</li>
+<li>⚠️ <b>Canciones tradicionales</b> ("Los pollitos dicen", "La víbora de la mar"): la letra antigua suele ser libre, pero las <b>grabaciones y arreglos</b> de otros sí tienen dueño. Si la usas, haz tu propia versión desde cero.</li>
+<li>❌ <b>Cri-Cri</b>, canciones de películas, de Plim Plim, de Bebefinn, etc.: tienen dueño. No las uses.</li>
+<li>❌ Música de fondo bajada de internet sin licencia.</li></ul>
+<p>Si generas música con IA, revisa que tu plan te dé <b>derechos de uso comercial</b>. Casi siempre solo los planes de pago los incluyen.</p>`,
+    pasos: ['Entendí qué canciones sí y cuáles no', 'Voy a usar canciones originales'],
+    fuentes: [F.derechos] }
+  ]
+},
+{
+  n: 3, t: 'Crea tu primer video con IA', d: 'De la idea al video terminado, paso a paso.', ico: '🎬',
+  lecciones: [
+  { id: 'n3l1', t: 'El flujo completo', min: 5,
+    txt: `<p>Todos los reels que guardaste siguen, con variaciones, este mismo camino:</p>
+<ol><li><b>Idea</b> (pestaña "Ideas" de esta app).</li>
+<li><b>Guion / letra</b> con Claude.</li>
+<li><b>Música</b> con un generador de canciones con licencia.</li>
+<li><b>Imágenes</b> del personaje, siempre con la misma referencia.</li>
+<li><b>Animación</b>: convertir cada imagen en un clip de 5–10 s (OpenArt, Higgsfield u otra).</li>
+<li><b>Voz</b>, si hay narración (por ejemplo ElevenLabs).</li>
+<li><b>Edición</b> en CapCut: juntar clips con música y letras.</li>
+<li><b>Miniatura</b> en Canva.</li></ol>
+<p>Tu primer video te va a tardar <b>un día entero</b>. Para el quinto ya vas a tardar la mitad.</p>`,
+    pasos: ['Entendí los 8 pasos', 'Tengo cuenta en Canva', 'Instalé CapCut en el celular o la compu'],
+    fuentes: [F.video] },
+  { id: 'n3l2', t: 'Escribe la letra o el guion con Claude', min: 10,
+    txt: `<p>Ve a <b>Kit → Prompts</b> y copia "Canción infantil" o "Cuento con moraleja". Pégalo en Claude cambiando lo que está entre [corchetes].</p>
+<p><b>Cómo saber si la letra sirve:</b></p>
+<ul><li>Coro de 2–4 líneas que se repite al menos 3 veces.</li>
+<li>Palabras que un niño de 3 años entiende.</li>
+<li>Una sola enseñanza.</li>
+<li>Que la puedas cantar tú sin trabarte.</li></ul>
+<p>Después pídele a Claude: <i>"Divide la canción en escenas de 5 a 8 segundos y dime qué se ve en cada una."</i> Esa tabla de escenas es tu plano para animar (así lo hacía el reel de OpenArt).</p>`,
+    pasos: ['Generé mi primera letra', 'La canté en voz alta y la ajusté', 'Tengo la tabla de escenas'],
+    fuentes: [F.video] },
+  { id: 'n3l3', t: 'La música', min: 8,
+    txt: `<p>Opciones (los costos los vemos después):</p>
+<ul><li><b>Generadores de canciones con IA:</b> pegas la letra y el estilo ("canción infantil alegre, voz de niña, ukulele, 100 bpm"). Haces varias versiones y eliges la mejor.</li>
+<li><b>Tu propia voz</b> o la de alguien de tu familia con una pista libre de derechos.</li></ul>
+<p><b>Antes de pagar cualquier herramienta, revisa:</b> ¿me deja usar la música en YouTube monetizado? ¿Me deja subirla a Spotify? Búscalo en sus "Términos" o "Licencia".</p>`,
+    pasos: ['Elegí la herramienta de música', 'Revisé que permita uso comercial', 'Tengo mi primera canción en MP3'],
+    ojo: 'Usar música sin licencia en un canal infantil es de los errores que más canales tumban.',
+    fuentes: [F.derechos] },
+  { id: 'n3l4', t: 'Un personaje que siempre se vea igual', min: 12,
+    txt: `<p>El problema #1 con IA es que el personaje <b>cambia de cara</b> en cada imagen. Solución:</p>
+<ol><li>Crea una <b>hoja de personaje</b>: la misma figura de frente, de lado y de espaldas, en fondo blanco. Usa el prompt "Hoja de personaje" del Kit.</li>
+<li>Guarda la mejor imagen como <b>referencia oficial</b>.</li>
+<li>En cada escena nueva, <b>sube esa referencia</b> (casi todas las herramientas tienen "imagen de referencia" o "personaje").</li>
+<li>Copia siempre la <b>misma descripción</b> del personaje (está en Kit → Personajes, botón "Copiar descripción").</li></ol>`,
+    pasos: ['Hice la hoja de personaje', 'Guardé la referencia oficial', 'Probé 3 escenas y el personaje se ve igual'],
+    fuentes: [F.video] },
+  { id: 'n3l5', t: 'Animar las escenas', min: 12,
+    txt: `<p>Con tu tabla de escenas y tus imágenes:</p>
+<ol><li>Abre la herramienta de video (en los reels usan <b>OpenArt</b> y <b>Higgsfield</b>).</li>
+<li>Sube la imagen de la escena + la referencia del personaje.</li>
+<li>Describe el <b>movimiento</b>, no la imagen: "el robot salta y aplaude, la cámara se acerca despacio".</li>
+<li>Genera clips de 5–10 s. Descarga los buenos y ponles número (01, 02, 03...).</li></ol>
+<p>En los reels hay atajos como "Short Film" o "Quick Starts" que hacen todo de una vez. Sirven para probar, pero para tu canal conviene controlar escena por escena: queda mejor y es más "tuyo".</p>`,
+    pasos: ['Animé todas las escenas', 'Descargué y numeré los clips'],
+    fuentes: [F.video] },
+  { id: 'n3l6', t: 'Edita en CapCut', min: 15,
+    txt: `<ol><li>Nuevo proyecto → importa los clips en orden y la canción.</li>
+<li>Ajusta cada clip al ritmo de la música (corta o alarga).</li>
+<li><b>Primeros 3 segundos:</b> el personaje saludando y el título cantado. Ahí decides si el niño se queda.</li>
+<li>Agrega la <b>letra en pantalla</b> (Texto → Subtítulos automáticos → corrige errores) con letra grande y redonda.</li>
+<li>Al final: 5–10 s con "¡Adiós! ¿Cantamos otra?" y tu personaje.</li>
+<li>Exporta en <b>1080p</b>. Horizontal 16:9 para videos normales y vertical 9:16 para Shorts.</li></ol>`,
+    pasos: ['Video armado', 'Letra en pantalla', 'Inicio fuerte de 3 s', 'Exportado en 1080p'],
+    fuentes: [F.video] },
+  { id: 'n3l7', t: 'La miniatura', min: 10,
+    txt: `<p>La miniatura la eligen los <b>papás</b> y los <b>niños que aún no leen</b>. Debe entenderse en 1 segundo:</p>
+<ul><li>Tu personaje <b>grande</b>, con cara de emoción.</li>
+<li>Un objeto que diga el tema (cepillo de dientes, pastel, números).</li>
+<li>Máximo <b>3 palabras</b> grandes, o ninguna.</li>
+<li>Colores fuertes y fondo sencillo.</li></ul>
+<p>En Canva busca "Miniatura de YouTube" (1280×720) y haz una plantilla tuya para repetir el estilo.</p>`,
+    pasos: ['Hice mi plantilla de miniatura en Canva', 'Primera miniatura lista'],
+    fuentes: [F.calidad] }
+  ]
+},
+{
+  n: 4, t: 'Publicar como pro', d: 'Subir bien, elegir formatos y tener calendario.', ico: '🚀',
+  lecciones: [
+  { id: 'n4l1', t: 'Subir un video paso a paso', min: 12,
+    txt: `<ol><li><b>studio.youtube.com → Crear → Subir videos</b> → elige el archivo.</li>
+<li><b>Título:</b> qué es + para quién. Ej.: "La Canción de Lavarse los Dientes 🦷 | Canciones Infantiles".</li>
+<li><b>Descripción:</b> 2–3 líneas de qué aprende el niño + la letra de la canción (ayuda a que te encuentren).</li>
+<li><b>Miniatura:</b> súbela.</li>
+<li><b>Playlist:</b> agrégalo a una (ej. "Rutinas", "Valores").</li>
+<li><b>Público:</b> "Sí, es contenido creado para niños".</li>
+<li><b>Contenido alterado o sintético:</b> si algo <b>parece real</b> (personas o lugares realistas hechos con IA), marca "Sí". Si son caricaturas claramente animadas, normalmente es "No".</li>
+<li><b>Visibilidad:</b> Programar para el día y la hora de tu calendario.</li></ol>`,
+    pasos: ['Subí mi primer video', 'Usé título + descripción + playlist', 'Marqué "creado para niños"'],
+    fuentes: [F.mfk, F.sintetico] },
+  { id: 'n4l2', t: 'Shorts, videos largos y compilaciones', min: 6,
+    txt: `<ul><li><b>Shorts</b> (menos de 60 s): sirven para que <b>te descubran</b>. Pon el coro de tu canción.</li>
+<li><b>Videos de 2–5 min:</b> tus canciones y cuentos. Son tu contenido principal.</li>
+<li><b>Compilaciones de 30–60 min:</b> juntas tus videos. <b>Aquí se juntan las horas</b> que pide YouTube, porque los papás las dejan en la tele.</li></ul>
+<p><b>Ojo:</b> las horas vistas en el feed de Shorts <b>no cuentan</b> para las 4,000/8,000 horas. Por eso necesitas videos largos.</p>`,
+    pasos: ['Entendí para qué sirve cada formato', 'Planeé mi primera compilación'],
+    fuentes: [F.ypp] },
+  { id: 'n4l3', t: 'Tu calendario', min: 5,
+    txt: `<p><b>Plan realista para arrancar</b> (eres profe y entrenas, ¡cuidado con quemarte!):</p>
+<ul><li>1 video nuevo por semana.</li>
+<li>3 Shorts por semana (sacados del mismo video).</li>
+<li>1 compilación al mes.</li></ul>
+<p>Programa en la pestaña <b>Ideas</b> con fecha. Lo importante es <b>no fallar</b>: es mejor 1 por semana siempre que 5 una semana y nada en un mes.</p>`,
+    pasos: ['Elegí mis días de publicación', 'Tengo 4 ideas programadas en la app'],
+    fuentes: [F.video] }
+  ]
+},
+{
+  n: 5, t: 'Encuentra lo viral', d: 'Detectar ideas que ya funcionan, sin copiar.', ico: '🔥',
+  lecciones: [
+  { id: 'n5l1', t: 'El truco del multiplicador', min: 6,
+    txt: `<p>Un video es "viral para su tamaño" cuando tiene muchas más vistas que suscriptores tiene su canal.</p>
+<p><b>Multiplicador = vistas del video ÷ suscriptores del canal</b></p>
+<ul><li>Menos de 1×: normal.</li>
+<li>De 1× a 3×: le fue bien.</li>
+<li>Más de 3×: 🔥 <b>el tema pegó</b>, más allá de la fama del canal.</li></ul>
+<p>En <b>Radar</b> anotas videos y la app te calcula el multiplicador. Los temas con 🔥 son los que te conviene hacer, con tu personaje y a tu manera.</p>`,
+    pasos: ['Anoté 5 videos en el Radar', 'Encontré al menos 1 con 🔥'],
+    fuentes: [F.video] },
+  { id: 'n5l2', t: 'Dónde buscar ideas', min: 8,
+    txt: `<ol><li><b>Búsqueda de YouTube:</b> escribe "canción de..." y mira lo que te autocompleta. Eso es lo que la gente busca.</li>
+<li><b>Filtros:</b> busca un tema → Filtros → "Este mes" → ordena por vistas.</li>
+<li><b>Google Trends:</b> compara temas en México dentro de YouTube (botón en Radar).</li>
+<li><b>Temporadas:</b> regreso a clases, Día del Niño, Navidad, Día de Muertos, lluvias, vacaciones.</li>
+<li><b>Tus alumnos y tu familia:</b> pregúntales a papás con niños chiquitos qué les ponen.</li></ol>`,
+    pasos: ['Hice 3 búsquedas con autocompletar', 'Revisé Google Trends', 'Anoté 3 ideas de temporada'],
+    fuentes: [F.trends] },
+  { id: 'n5l3', t: 'Copia la idea, no el video', min: 5,
+    txt: `<p>En el reel de las "frutinovelas", la creadora le pasaba una <b>captura</b> de un video viral a Claude para hacer uno parecido. Bien usado, eso está perfecto:</p>
+<ul><li>✅ Tomar el <b>tema</b> ("lavarse las manos") y hacerlo con tu personaje, tu canción y tu enseñanza.</li>
+<li>❌ Copiar la historia, los personajes o la canción escena por escena.</li></ul>
+<p>Usa el prompt <b>"Idea a partir de un viral"</b> del Kit.</p>`,
+    pasos: ['Entendí la diferencia', 'Usé el prompt con una captura'],
+    fuentes: [F.video, F.monet] }
+  ]
+},
+{
+  n: 6, t: 'Mejora con datos', d: 'Las cifras que importan y qué hacer con ellas.', ico: '📊',
+  lecciones: [
+  { id: 'n6l1', t: 'Las 3 cifras que importan', min: 7,
+    txt: `<p>En <b>YouTube Studio → Estadísticas</b>:</p>
+<ol><li><b>CTR (porcentaje de clics):</b> de cada 100 personas que vieron tu miniatura, cuántas le picaron. Si es bajo, <b>cambia la miniatura o el título</b>.</li>
+<li><b>Retención:</b> cuánto del video ven. Mira la gráfica: donde baja de golpe hay algo aburrido. <b>Corrígelo en el siguiente video.</b></li>
+<li><b>Fuentes de tráfico:</b> ¿te encuentran por búsqueda, por sugeridos o por Shorts? Haz más de lo que te trae gente.</li></ol>`,
+    pasos: ['Encontré mi CTR', 'Revisé la gráfica de retención', 'Vi mis fuentes de tráfico'],
+    fuentes: [F.analytics] },
+  { id: 'n6l2', t: 'Tu rutina de los domingos (15 min)', min: 4,
+    txt: `<ol><li>Abre Studio y anota en la pestaña <b>Canal</b>: suscriptores, horas y vistas de Shorts.</li>
+<li>¿Cuál fue tu mejor video de la semana? ¿Por qué crees?</li>
+<li>Anota 1 cosa a mejorar en la siguiente.</li>
+<li>Revisa que tengas tu siguiente video programado.</li></ol>`,
+    pasos: ['Hice mi primera revisión de domingo'],
+    fuentes: [F.analytics] }
+  ]
+},
+{
+  n: 7, t: 'Activa la monetización', d: 'Solicitar el YPP, AdSense y cobrar.', ico: '💰',
+  lecciones: [
+  { id: 'n7l1', t: 'Checklist antes de solicitar', min: 5,
+    txt: `<ul><li>Cumples los números del nivel al que vas (pestaña <b>Canal</b>).</li>
+<li>Verificación en 2 pasos activada.</li>
+<li>Sin advertencias de las Normas de la Comunidad.</li>
+<li>Tu contenido es original y de calidad (Nivel 0).</li>
+<li>Vives en un país donde existe el YPP (México sí).</li></ul>`,
+    pasos: ['Revisé todo el checklist'],
+    fuentes: [F.ypp] },
+  { id: 'n7l2', t: 'Solicitar el YPP y AdSense', min: 15,
+    txt: `<ol><li><b>studio.youtube.com → Ganar dinero</b> (menú izquierdo).</li>
+<li>Acepta los términos básicos del programa.</li>
+<li><b>Vincula AdSense:</b> te manda a crear una cuenta de AdSense para YouTube. Usa tus datos reales (nombre como en tu INE y tu domicilio); a ese nombre te llega el pago.</li>
+<li>Espera la <b>revisión</b>: personas de YouTube revisan tu canal. Suele tardar alrededor de un mes.</li>
+<li>Si te rechazan, te dicen por qué y puedes volver a solicitar después.</li></ol>`,
+    pasos: ['Solicité el YPP', 'Vinculé AdSense', 'Recibí respuesta'],
+    ojo: 'Lo que ganes en YouTube son ingresos que el SAT puede pedirte declarar. Cuando empieces a cobrar, pregúntale a un contador.',
+    fuentes: [F.adsense, F.ypp] },
+  { id: 'n7l3', t: 'Después de aprobado: cobrar', min: 6,
+    txt: `<ul><li>AdSense te paga cuando juntas el <b>mínimo de pago</b> (normalmente 100 dólares).</li>
+<li>Antes del primer pago tendrás que llenar tu <b>información fiscal</b> en AdSense y agregar tu cuenta bancaria.</li>
+<li>Cada mes anota lo que cobres en <b>Mi dinero → Movimientos</b> (fuente: YouTube) para ver tu avance real.</li></ul>`,
+    pasos: ['Datos fiscales en AdSense', 'Cuenta bancaria agregada', 'Primer cobro registrado en la app'],
+    fuentes: [F.adsense] }
+  ]
+},
+{
+  n: 8, t: 'Más fuentes de dinero', d: 'Lo del video y otras ideas, más allá de los anuncios.', ico: '🧩',
+  lecciones: [
+  { id: 'n8l1', t: 'Reutiliza tus videos en Facebook y TikTok', min: 6,
+    txt: `<p>El mismo video puede vivir en varias redes. Cada una tiene su propio programa para pagar a creadores, con <b>requisitos distintos</b> y que <b>cambian seguido</b>, y no todos están disponibles en México.</p>
+<ol><li>Crea la página de Facebook y la cuenta de TikTok con el nombre de tu canal.</li>
+<li>Sube tus Shorts también ahí (sin la marca de agua de otra red).</li>
+<li>Revisa en la app de cada red el apartado de <b>monetización</b> para ver qué te piden hoy.</li></ol>`,
+    pasos: ['Página de Facebook creada', 'Cuenta de TikTok creada', 'Revisé los requisitos de cada una'],
+    fuentes: [F.video] },
+  { id: 'n8l2', t: 'Tus canciones en Spotify y libros para colorear', min: 8,
+    txt: `<ul><li><b>Música:</b> con una distribuidora (servicios que suben tu música a Spotify, Apple Music, YouTube Music) cobras regalías. Antes revisa que la herramienta que usaste para la música lo permita y las reglas de la distribuidora sobre música con IA.</li>
+<li><b>Libros para colorear / cuentos:</b> con tus personajes puedes publicar libros impresos bajo demanda (por ejemplo en Amazon KDP). Tú no imprimes nada: se imprime cuando alguien lo compra.</li></ul>`,
+    pasos: ['Investigué una distribuidora de música', 'Hice la idea de mi primer libro para colorear'],
+    fuentes: [F.video] },
+  { id: 'n8l3', t: 'Imprimibles para papás y maestros', min: 6,
+    txt: `<p>Tu ventaja: eres maestro. Haz <b>hojas de trabajo</b> con tus personajes (trazos, números, colores, rutina de la mañana) y véndelas en PDF:</p>
+<ul><li>Las diseñas en Canva.</li>
+<li>Cobras con un link de Mercado Pago.</li>
+<li>Pones el link en la descripción de tu canal (cuando esté permitido) y en Facebook.</li></ul>`,
+    pasos: ['Diseñé mi primer imprimible', 'Creé un link de cobro'],
+    fuentes: [F.video] },
+  { id: 'n8l4', t: 'Vender tus apps a negocios', min: 6,
+    txt: `<p>Ya hiciste apps para una pastelería, una carpintería, un local de comida y amigurumis. <b>Eso es un servicio que se vende.</b></p>
+<ul><li>Cobra <b>instalación</b> (pago único) + <b>mensualidad</b> (mantenimiento, cambios pequeños y que siga funcionando).</li>
+<li>Las apps que ya tienes son tu <b>portafolio</b>: con permiso, enséñalas a otros negocios del mismo giro.</li>
+<li>Lleva todo en <b>Mi dinero → Negocios → Apps</b>: ahí tienes precios sugeridos y lo que te falta cobrar.</li></ul><p>La ruta completa está en <b>Rutas → Servicios para empresas</b>.</p>`,
+    pasos: ['Revisé los precios sugeridos en "Apps"', 'Definí mis precios', 'Le ofrecí una app a un negocio nuevo'],
+    fuentes: [F.video] },
+  { id: 'n8l5', t: 'Cursos y talleres de IA', min: 5,
+    txt: `<p>Siempre has querido ser consultor y capacitador de IA en el Bajío. Todo lo que aprendas aquí <b>es material para enseñar</b>:</p>
+<ul><li>Taller para negocios: "Haz tu app sin programar".</li>
+<li>Taller para maestros: "IA para planear clases".</li>
+<li>Un segundo canal (lección siguiente) te sirve como vitrina.</li></ul><p>Para venderlos por Facebook, ve la ruta <b>Productos digitales ($99)</b>.</p>`,
+    pasos: ['Escribí el temario de un taller de 3 horas', 'Le puse precio'],
+    fuentes: [F.video] },
+  { id: 'n8l6', t: 'Lo del video: Roblox, frutinovelas y clipping', min: 8,
+    txt: `<ul><li><b>Historias tipo Roblox (OpenArt "Short Film"):</b> rápidas de hacer, pero hay miles iguales. Riesgo de "contenido inauténtico" si todas se parecen. Y usar el estilo o la marca de Roblox puede traer reclamos.</li>
+<li><b>Frutinovelas:</b> funcionan por el drama y la novedad. Son para adultos y adolescentes, no para niños. Si las haces, que sea en <b>otro canal</b>, nunca en el infantil.</li>
+<li><b>Clipping:</b> solo con permiso. Algunos streamers tienen programas oficiales que pagan a quien recorta sus videos. Si no hay permiso, el dinero se lo puede llevar el dueño o te pueden tumbar el canal.</li></ul>`,
+    pasos: ['Entendí los riesgos de cada método', 'Decidí cuál probar (si alguno) y en qué canal'],
+    ojo: 'Nunca mezcles contenido para adultos en tu canal infantil.',
+    fuentes: [F.video, F.monet, F.derechos] },
+  { id: 'n8l7', t: 'Un segundo canal para adultos', min: 5,
+    txt: `<p>Los anuncios en contenido para adultos (tecnología, negocios, educación) <b>pagan bastante más</b> que en contenido infantil, porque sí pueden ser personalizados.</p>
+<p>Idea: un canal de <b>"IA para negocios y maestros"</b> o de <b>mecatrónica</b>, donde enseñes lo que ya sabes (como los apuntes de GitHub del video). Te sirve para monetizar y además vende tus talleres y apps.</p>
+<p><b>Consejo:</b> empieza con el infantil. Abre el segundo cuando ya tengas tu rutina de publicación.</p>`,
+    pasos: ['Anoté la idea del segundo canal', 'Decidí cuándo empezarlo'],
+    fuentes: [F.video] }
+  ]
+}
+];
+
+const PROMPTS = [
+  { t: 'Canción infantil', d: 'Letra lista para cantar', p: `Eres compositor de canciones infantiles en español latino (México) para niños de 2 a 5 años.
+Escribe una canción original sobre: [TEMA, ej. lavarse los dientes].
+Personaje principal: [NOMBRE Y DESCRIPCIÓN DEL PERSONAJE].
+Reglas:
+- Duración cantada de 2 a 3 minutos.
+- Coro de 2 a 4 líneas, fácil, que se repita al menos 3 veces.
+- Palabras que entienda un niño de 3 años, frases cortas.
+- Una sola enseñanza clara: [ENSEÑANZA].
+- Incluye acciones que el niño pueda imitar (aplaudir, tallar, saltar).
+- Nada de marcas, personajes ni canciones de otros.
+Entrégame: título, letra separada en estrofas y coro, y una línea de estilo musical para el generador de canciones (ritmo, instrumentos, tipo de voz).` },
+  { t: 'Cuento con moraleja', d: 'Guion de 3–5 minutos', p: `Escribe un cuento corto original para niños de 3 a 6 años, en español latino (México).
+Personajes: [PERSONAJES].
+Tema / valor: [VALOR, ej. pedir perdón].
+Duración narrada: 3 a 5 minutos.
+Estructura: saludo del personaje (5 s), problema sencillo, intento que sale mal, solución con el valor, final feliz y pregunta al niño ("¿Y tú cómo ayudas en casa?").
+Lenguaje muy sencillo, diálogos cortos, sin sustos ni violencia.
+Entrégame el guion con narrador y diálogos marcados.` },
+  { t: 'Tabla de escenas', d: 'Convierte letra o guion en escenas para animar', p: `Toma esta letra/guion y divídela en escenas de 5 a 8 segundos para animar con IA.
+Para cada escena dame una tabla con: número, segundos (inicio-fin), qué se ve (descripción visual detallada), qué se mueve (acción y cámara) y el texto o la letra en pantalla.
+Mantén siempre igual la descripción del personaje: [DESCRIPCIÓN FIJA DEL PERSONAJE].
+Estilo visual: [ej. animación 3D tipo caricatura, colores brillantes, fondo sencillo].
+
+[PEGA AQUÍ LA LETRA O EL GUION]` },
+  { t: 'Hoja de personaje', d: 'Imagen de referencia fija', p: `Character sheet of [DESCRIPCIÓN EN INGLÉS DEL PERSONAJE, ej. a small friendly round robot with big blue eyes, orange body, gear-shaped antenna], cute 3D cartoon style for preschool kids, front view, side view and back view, neutral pose, plain white background, consistent proportions, bright colors, soft lighting, no text.` },
+  { t: 'Animar una escena', d: 'Para herramientas de imagen a video', p: `[NOMBRE DEL PERSONAJE] [ACCIÓN, ej. jumps happily and claps twice], camera slowly zooms in, cheerful mood, smooth cartoon animation, keep character design exactly the same as the reference image, 5 seconds, no text.` },
+  { t: 'Título, descripción y etiquetas', d: 'Para subir a YouTube', p: `Tengo un video infantil (contenido creado para niños) en español sobre: [TEMA].
+Personaje: [NOMBRE]. Canal: [NOMBRE DEL CANAL]. Edad: 2 a 5 años.
+Dame:
+1) 5 opciones de título (menos de 60 caracteres, con 1 emoji, claro para papás).
+2) Descripción de 3 líneas: qué aprende el niño + invitación a la playlist.
+3) 10 palabras clave que los papás buscarían en YouTube México.
+No uses nombres de otros canales ni personajes.` },
+  { t: 'Idea a partir de un viral', d: 'Pega captura de un video con 🔥', p: `Te adjunto la captura de un video infantil que se volvió viral.
+Analiza: tema, por qué crees que funcionó (gancho, miniatura, título, emoción) y para qué edad es.
+Después dame 3 ideas ORIGINALES para mi canal con el mismo tema, pero con mi personaje [NOMBRE] y una enseñanza distinta. No copies historia, personajes ni canción del video original.` },
+  { t: 'Idea de miniatura', d: 'Concepto para Canva', p: `Dame 3 conceptos de miniatura para un video infantil sobre [TEMA] con mi personaje [NOMBRE Y DESCRIPCIÓN].
+Para cada uno: emoción de la cara, objeto principal, colores de fondo, máximo 3 palabras de texto y posición de cada elemento. Debe entenderse en 1 segundo, incluso por un niño que no sabe leer.` },
+  { t: 'Plan de un mes', d: 'Calendario de contenido', p: `Hazme un calendario de 4 semanas para mi canal infantil [NOMBRE] (niños de 2 a 5 años, español México).
+Por semana: 1 video principal (canción o cuento de 2–5 min), 3 Shorts sacados de ese video y, en la semana 4, 1 compilación de 30–45 min.
+Toma en cuenta estas fechas: [FECHAS O TEMPORADA].
+Para cada video: tema, enseñanza, formato y título tentativo.` }
+];
+
+const HERRAMIENTAS = [
+  { t: 'Claude', u: 'https://claude.ai', p: 'Ideas, letras, guiones, tablas de escenas, títulos. Tu "cerebro".' },
+  { t: 'Canva', u: 'https://www.canva.com', p: 'Miniaturas, banner, foto de perfil, imprimibles. Ya lo tienes conectado a Claude.' },
+  { t: 'CapCut', u: 'https://www.capcut.com', p: 'Editar: juntar clips, música, letras en pantalla.' },
+  { t: 'OpenArt', u: 'https://openart.ai', p: 'Imágenes y videos con IA; personajes consistentes. Sale en varios de tus reels.' },
+  { t: 'Higgsfield', u: 'https://higgsfield.ai', p: 'Video con IA; se conecta a Claude (reel de las frutinovelas).' },
+  { t: 'ElevenLabs', u: 'https://elevenlabs.io', p: 'Voces de narrador con IA.' },
+  { t: 'Generador de canciones con IA', u: '', p: 'Crear música a partir de tu letra. Revisa la licencia de uso comercial antes de pagar.' },
+  { t: 'Google Trends', u: 'https://trends.google.com/trends/explore?geo=MX&gprop=youtube', p: 'Ver qué se busca en YouTube México.' },
+  { t: 'YouTube Studio', u: 'https://studio.youtube.com', p: 'Subir, programar, estadísticas, monetización.' }
+];
+
+// ============ RUTAS B y C ============
+F.precios = ['Cronoshare: precios de diseño web en México', 'https://www.cronoshare.com.mx/cuanto-cuesta/disenar-pagina-web'];
+F.privacidad = ['Gobierno de México: Ley de protección de datos personales', 'https://www.google.com/search?q=Ley+Federal+de+Protecci%C3%B3n+de+Datos+Personales+en+Posesi%C3%B3n+de+los+Particulares+aviso+de+privacidad'];
+F.metaads = ['Meta: políticas de publicidad', 'https://transparency.meta.com/es-la/policies/ad-standards/'];
+F.exp = ['Tu experiencia: ventas de automatización industrial y tus apps', ''];
+
+const NIVELES_EMP = [
+{
+  n: 0, t: '¿Qué le vendes a una empresa?', d: 'Web, CRM, ERP y más, explicado fácil.', ico: '🏭',
+  lecciones: [
+  { id: 'e0l1', t: 'Qué es cada cosa (para dummies)', min: 8, vid: 'qué es un CRM y un ERP explicado fácil',
+    txt: `<ul><li><b>Página web:</b> la "tarjeta de presentación" en internet. Quiénes son, qué venden, cómo contactarlos, ubicación en Maps y botón de WhatsApp.</li>
+<li><b>Catálogo en línea / cotizador:</b> el cliente ve productos y pide precio. Ya hiciste uno para la carpintería.</li>
+<li><b>CRM (gestión de clientes):</b> la libreta de ventas digital. Clientes, seguimiento, cotizaciones y "a quién le tengo que llamar hoy". Como hiciste con Brida.</li>
+<li><b>ERP (planeación de recursos):</b> el "cerebro" del negocio. Inventario, compras, producción, ventas y dinero en un mismo lugar. Para un negocio chico se hace un <b>ERP ligero</b> con solo lo que de verdad usan.</li>
+<li><b>Control de producción:</b> qué se está fabricando, en qué etapa va y quién lo hizo (ideal para talleres y pago a destajo).</li>
+<li><b>Mantenimiento (CMMS):</b> calendario de mantenimiento preventivo de máquinas, órdenes de trabajo y refacciones. <b>Tu terreno como mecatrónico.</b></li>
+<li><b>Tablero de indicadores:</b> gráficas de ventas, producción o eficiencia de máquinas (OEE) para el dueño.</li>
+<li><b>Automatizaciones:</b> que un correo, un WhatsApp o un reporte se mande solo.</li></ul>`,
+    pasos: ['Entendí la diferencia entre página web, CRM y ERP', 'Identifiqué cuáles ya he hecho (portafolio)', 'Elegí 2 que quiero vender primero'],
+    tip: 'Al cliente no le hables de "ERP". Háblale de su problema: "¿Sabes cuánto material te queda sin ir a contar?"',
+    fuentes: [F.exp] },
+  { id: 'e0l2', t: 'Tu nicho en el Bajío', min: 7, vid: 'cómo elegir nicho para vender software a pymes',
+    txt: `<p>No le vendas a "todas las empresas". Elige <b>un giro</b> y vuélvete "el de las apps para ese giro". Ideas con ventaja para ti:</p>
+<ul><li><b>Talleres de calzado</b> (Purísima, San Francisco, León): pares por etapa, destajo, materiales, pedidos.</li>
+<li><b>Talleres y maquiladoras:</b> mantenimiento de máquinas, refacciones, órdenes de trabajo.</li>
+<li><b>Distribuidores industriales:</b> CRM y cotizador. Conoces el negocio por dentro.</li>
+<li><b>Negocios de comida y repostería:</b> pedidos, costeo, entregas. Ya tienes 3 apps de este tipo.</li>
+<li><b>Carpinterías, herrerías y oficios:</b> cotizador por medidas y fila de trabajos.</li></ul>
+<p><b>Tu ventaja:</b> fuiste ingeniero de ventas de automatización. Hablas el idioma de planta y de compras, cosa que la mayoría de los que hacen apps no saben.</p>`,
+    pasos: ['Elegí mi giro principal', 'Anoté 3 problemas típicos de ese giro', 'Anoté 10 negocios de ese giro en "Prospectos"'],
+    ojo: 'No uses listas de clientes, precios ni información interna de tu trabajo anterior. Tus contactos personales sí, la información de la empresa no.',
+    fuentes: [F.exp] }
+  ]
+},
+{
+  n: 1, t: 'Tu oferta y tus precios', d: 'Paquetes claros, cómo cotizar y cómo cobrar.', ico: '🧾',
+  lecciones: [
+  { id: 'e1l1', t: 'Arma 3 paquetes', min: 8, vid: 'cómo crear paquetes de servicios freelance',
+    txt: `<p>La gente compra más fácil cuando elige entre opciones claras:</p>
+<ul><li><b>Básico: "Presencia"</b> → página web de 1 a 3 secciones, WhatsApp, Maps y catálogo sencillo.</li>
+<li><b>Pro: "Control"</b> → app a medida para UN proceso (ventas, inventario o producción) + manual + capacitación.</li>
+<li><b>Socio: "Todo en uno"</b> → app con varios módulos + tablero para el dueño + mejoras cada mes.</li></ul>
+<p>Cada paquete lleva <b>instalación</b> (pago único) y <b>mensualidad</b> (hosting, respaldos, soporte y cambios pequeños).</p>
+<p>Escribe siempre <b>qué incluye y qué NO</b> (ej. "no incluye fotos profesionales ni cambios grandes después de entregar").</p>`,
+    pasos: ['Definí mis 3 paquetes', 'Escribí qué incluye y qué no cada uno'],
+    fuentes: [F.exp] },
+  { id: 'e1l2', t: 'Cómo cotizar sin regalar tu trabajo', min: 10, vid: 'cómo cotizar un proyecto de software freelance',
+    txt: `<ol><li><b>Calcula horas:</b> levantamiento + construcción + pruebas + capacitación + manual. Luego multiplica por 1.5, porque siempre sale más.</li>
+<li><b>Ponle tarifa a tu hora</b> (empieza modesto e irás subiendo con cada cliente).</li>
+<li><b>Instalación</b> = horas × tarifa.</li>
+<li><b>Mensualidad</b> = lo que te cuesta mantenerla + 1 o 2 horas de soporte al mes.</li>
+<li><b>Anticipo del 50%</b> para empezar y 50% al entregar.</li></ol>
+<p><b>Referencia de mercado:</b> en México, diseñar una página web cuesta en promedio entre unos $7,000 y $15,000 MXN. Una app a medida cuesta más, porque hace más cosas.</p>`,
+    pasos: ['Definí mi tarifa por hora', 'Hice una cotización de práctica', 'Decidí mi regla de anticipo'],
+    tip: 'Usa el prompt "Propuesta comercial" del Kit: le das tus notas de la visita y te arma la propuesta.',
+    fuentes: [F.precios] },
+  { id: 'e1l3', t: 'Factura y acuerdo por escrito', min: 6, vid: 'contrato de servicios de desarrollo web freelance México',
+    txt: `<ul><li>Las empresas casi siempre te van a pedir <b>factura</b>. Antes de tu primer cliente formal, habla con un contador para darte de alta en el SAT con el régimen que te convenga.</li>
+<li>Haz un <b>acuerdo por escrito</b> sencillo (Claude te ayuda a redactarlo): qué se entrega, fechas, pagos, mensualidad, quién es dueño de qué y qué pasa si se cancela.</li>
+<li>Define <b>de quién son las cuentas</b> (dominio, base de datos). Lo más sano: a nombre del cliente, con acceso para ti.</li></ul>`,
+    pasos: ['Pregunté a un contador por mi alta en el SAT', 'Tengo mi plantilla de acuerdo de servicios'],
+    ojo: 'Esto no es asesoría legal ni fiscal. Valídalo con un contador o abogado.',
+    fuentes: [F.exp] }
+  ]
+},
+{
+  n: 2, t: 'Consigue clientes', d: 'Portafolio, prospección y la primera reunión.', ico: '🤝',
+  lecciones: [
+  { id: 'e2l1', t: 'Tu portafolio', min: 8, vid: 'cómo hacer un portafolio de desarrollador web',
+    txt: `<ol><li>De cada app que ya hiciste, saca una <b>versión demo con datos inventados</b>. Nunca muestres datos reales de tus clientes.</li>
+<li>Graba un <b>video de 60 segundos</b> por app mostrando qué problema resuelve.</li>
+<li>Pide a tus clientes (Chepe, tu familia) una <b>recomendación</b> de 2 líneas.</li>
+<li>Junta todo en una página sencilla: "Apps para negocios del Bajío".</li></ol>`,
+    pasos: ['Tengo 2 demos con datos inventados', 'Grabé 2 videos de 60 s', 'Tengo al menos 1 recomendación'],
+    fuentes: [F.exp] },
+  { id: 'e2l2', t: 'Dónde encontrar clientes', min: 8, vid: 'cómo conseguir clientes para desarrollo web B2B',
+    txt: `<ul><li><b>Tus contactos:</b> exalumnos, papás, gente del voleibol, proveedores. Avísales qué haces.</li>
+<li><b>Google Maps:</b> busca tu giro en tu zona. Los que tienen buenas reseñas pero sin página web son clientes ideales.</li>
+<li><b>LinkedIn:</b> pon en tu perfil "Apps y sistemas para pymes industriales". Publica tus casos.</li>
+<li><b>Cámaras y asociaciones</b> de la industria (del calzado, de la transformación): eventos y directorios.</li>
+<li><b>Recomendaciones:</b> a cada cliente contento pídele 2 nombres. Es la fuente #1.</li></ul>
+<p>Anota a cada empresa en <b>Mi dinero → Negocios → Prospectos</b> con su próxima acción y fecha.</p>`,
+    pasos: ['Anoté 20 prospectos', 'Contacté a 5 esta semana', 'Actualicé mi LinkedIn'],
+    fuentes: [F.exp] },
+  { id: 'e2l3', t: 'La primera reunión', min: 8, vid: 'cómo hacer una reunión de diagnóstico con un cliente',
+    txt: `<ol><li><b>Pregunta más de lo que hablas</b> (usa el prompt "Preguntas de diagnóstico" del Kit). ¿Qué te quita más tiempo? ¿Dónde pierdes dinero? ¿Cómo lo llevas hoy, en libreta o Excel?</li>
+<li><b>Enseña una demo</b> parecida a lo que necesitan.</li>
+<li><b>No des precio en la reunión.</b> Di: "Te mando la propuesta mañana".</li>
+<li>Manda la propuesta en 24 h y agenda el seguimiento en Prospectos.</li></ol>`,
+    pasos: ['Tengo mi lista de preguntas', 'Hice mi primera reunión', 'Mandé mi primera propuesta'],
+    fuentes: [F.exp] }
+  ]
+},
+{
+  n: 3, t: 'Entrega y mantén', d: 'Proceso, seguridad de datos y mensualidades.', ico: '🛠️',
+  lecciones: [
+  { id: 'e3l1', t: 'Tu proceso de proyecto', min: 7, vid: 'etapas de un proyecto de software para clientes',
+    txt: `<ol><li><b>Levantamiento:</b> que el cliente te explique su proceso por escrito (como le pediste a Chepe).</li>
+<li><b>Prototipo:</b> versión rápida para que diga "sí, así" o "no, así no".</li>
+<li><b>Construcción</b> por partes, con entregas cada semana.</li>
+<li><b>Pruebas</b> con datos reales del cliente.</li>
+<li><b>Capacitación + manual</b> (ya lo haces con tus apps: es un plus enorme).</li>
+<li><b>Entrega formal</b> y cobro del 50% restante.</li></ol>`,
+    pasos: ['Escribí mi proceso de 6 pasos', 'Tengo plantilla de manual'],
+    fuentes: [F.exp] },
+  { id: 'e3l2', t: 'Datos y seguridad', min: 7, vid: 'aviso de privacidad para pymes México',
+    txt: `<ul><li><b>Cada cliente, su propia base de datos.</b> Nunca mezcles información de dos empresas.</li>
+<li><b>Accesos con usuario y contraseña</b>, y que cada persona vea solo lo suyo.</li>
+<li><b>Respaldos</b>: exporta los datos cada mes.</li>
+<li><b>Aviso de privacidad:</b> si la app guarda datos de personas (clientes, empleados), el negocio necesita uno. En México lo pide la ley de protección de datos personales.</li></ul>`,
+    pasos: ['Cada cliente tiene su base de datos', 'Tengo rutina de respaldos', 'Tengo plantilla de aviso de privacidad'],
+    fuentes: [F.privacidad] },
+  { id: 'e3l3', t: 'La mensualidad', min: 5, vid: 'cómo cobrar mantenimiento mensual de software',
+    txt: `<p>La mensualidad es lo que te da <b>ingreso fijo</b>. 10 clientes a $500 son $5,000 seguros al mes.</p>
+<ul><li>Define qué incluye: hosting, respaldos, que siga funcionando, X horas de cambios pequeños.</li>
+<li>Cambios grandes se cotizan aparte.</li>
+<li>Cobra el mismo día cada mes. La app te avisa en <b>Mi dinero → Cobrar</b>.</li></ul>`,
+    pasos: ['Definí qué incluye mi mensualidad', 'Registré mis apps con su día de cobro'],
+    fuentes: [F.exp] }
+  ]
+},
+{
+  n: 4, t: 'Crece', d: 'De proyectos sueltos a un producto que se repite.', ico: '📈',
+  lecciones: [
+  { id: 'e4l1', t: 'Una app, muchos clientes', min: 7, vid: 'qué es un SaaS y cómo crear uno',
+    txt: `<p>Cuando hagas la misma app 2 o 3 veces (ej. pastelerías), conviértela en <b>producto</b>: una versión base que configuras rápido para cada cliente nuevo.</p>
+<ul><li>Menos horas por cliente = más ganancia.</li>
+<li>Puedes cobrar <b>suscripción</b> en lugar de instalación cara.</li>
+<li>Ejemplo: "App para talleres de calzado: $X al mes, lista en una semana".</li></ul>`,
+    pasos: ['Identifiqué qué app puedo convertir en producto', 'Definí su precio de suscripción'],
+    fuentes: [F.exp] },
+  { id: 'e4l2', t: 'Contenido que te trae clientes', min: 5, vid: 'marketing de contenidos B2B LinkedIn',
+    txt: `<p>Publica una vez por semana en LinkedIn o Facebook un <b>caso real</b> (sin datos privados): "Este taller pasó de libreta a app y ahora sabe cuántos pares lleva cada día". Video corto, antes y después.</p>
+<p>Esto conecta con la ruta de <b>Productos digitales</b> y con tu idea del segundo canal.</p>`,
+    pasos: ['Publiqué mi primer caso'],
+    fuentes: [F.exp] }
+  ]
+}
+];
+
+const NIVELES_DIG = [
+{
+  n: 0, t: '¿Qué vender por $99?', d: 'Tipos de productos y si conviene ese precio.', ico: '📦',
+  lecciones: [
+  { id: 'd0l1', t: 'Tipos de productos digitales', min: 7, vid: 'qué productos digitales vender ideas',
+    txt: `<ul><li><b>Libro o guía en PDF</b> (20–60 páginas).</li>
+<li><b>Mini curso en video</b> (5–10 videos cortos).</li>
+<li><b>Plantillas:</b> Excel de costeo, plantillas de Canva, calendarios.</li>
+<li><b>Paquetes de prompts</b> para un oficio (maestros, pasteleras, vendedores).</li>
+<li><b>Imprimibles</b> para preescolar (se conecta con tu canal infantil).</li></ul>
+<p><b>Lo que se vende:</b> algo que resuelve <b>UN problema</b> concreto para <b>UNA persona</b> concreta. "Excel para que una repostera sepa cuánto cobrar por un pastel" vende más que "Curso de finanzas".</p>
+<p><b>Ideas con tu experiencia:</b> "Haz la app de tu negocio con IA sin programar", "Prompts de IA para maestros", "Plan de entrenamiento de voleibol para prepa", "Excel de costeo para repostería".</p>`,
+    pasos: ['Anoté 5 ideas de producto', 'Elegí la primera', 'Escribí para quién es y qué problema resuelve'],
+    fuentes: [F.exp] },
+  { id: 'd0l2', t: '¿Conviene vender a $99?', min: 6, vid: 'escalera de valor productos digitales',
+    txt: `<p><b>Mi opinión:</b> sí, pero como <b>puerta de entrada</b>, no como negocio principal. Haz las cuentas:</p>
+<ul><li>Si cada venta te cuesta $50 de anuncios y $8 de comisión de pago, te quedan <b>~$41</b> por venta.</li>
+<li>Para ganar $10,000 al mes necesitarías <b>unas 245 ventas</b>.</li></ul>
+<p>Por eso se usa una <b>escalera</b>:</p>
+<ol><li><b>$99:</b> guía o plantilla (mucha gente).</li>
+<li><b>$499–$999:</b> curso completo (menos gente).</li>
+<li><b>$3,000+:</b> taller en vivo o tu servicio de apps (pocos, pero valen mucho).</li></ol>
+<p>El producto de $99 te consigue <b>clientes que ya confían en ti</b>.</p>`,
+    pasos: ['Entendí la escalera de valor', 'Definí mi producto de $99 y el siguiente escalón'],
+    tip: 'En "Mi dinero → Negocios → Productos" registras cada venta y ves cuánto te queda de verdad.',
+    fuentes: [F.exp] }
+  ]
+},
+{
+  n: 1, t: 'Créalo', d: 'Libro, mini curso y página de venta.', ico: '✍️',
+  lecciones: [
+  { id: 'd1l1', t: 'Tu libro o guía con Claude + Canva', min: 12, vid: 'cómo crear un ebook con Canva paso a paso',
+    txt: `<ol><li>Usa el prompt <b>"Índice de libro"</b> del Kit para armar capítulos.</li>
+<li>Escribe capítulo por capítulo con Claude, <b>metiendo tus ejemplos reales</b>. Eso es lo que nadie más tiene.</li>
+<li><b>Revisa todo:</b> la IA se equivoca a veces. Tú respondes por lo que vendes.</li>
+<li>En Canva busca "Ebook" o "Libro electrónico", pega el texto y pon portada.</li>
+<li>Descarga en <b>PDF</b>.</li></ol>`,
+    pasos: ['Índice listo', 'Texto revisado', 'Diseño en Canva', 'PDF final'],
+    ojo: 'No vendas textos ni plantillas que bajaste de internet: tienen dueño.',
+    fuentes: [F.exp] },
+  { id: 'd1l2', t: 'Mini curso en video', min: 12, vid: 'cómo grabar un curso en video con el celular',
+    txt: `<ol><li>Divide el tema en <b>5 a 10 lecciones de 5–10 min</b> (prompt "Guion de mini curso").</li>
+<li>Graba con tu celular horizontal, con buena luz de frente y micrófono de solapa (tus Buds sirven para empezar).</li>
+<li>Para enseñar algo en pantalla, usa la grabación de pantalla del celular o de la compu.</li>
+<li>Edita en CapCut: corta silencios, pon títulos.</li>
+<li>Súbelos a una plataforma de cursos o a donde los entregues (siguiente nivel).</li></ol>`,
+    pasos: ['Temario de lecciones', 'Grabé la lección 1', 'Curso completo editado'],
+    fuentes: [F.exp] },
+  { id: 'd1l3', t: 'Tu página de venta', min: 10, vid: 'cómo hacer una landing page para vender un producto digital',
+    txt: `<p>Una sola página con:</p>
+<ol><li><b>Promesa</b> en una frase ("Cobra bien tus pasteles en 15 minutos").</li>
+<li><b>Para quién es</b> y para quién no.</li>
+<li><b>Qué incluye</b> (con fotos o capturas).</li>
+<li><b>Quién eres</b> (ingeniero, maestro, apps reales).</li>
+<li><b>Opiniones reales</b> de quien ya lo probó (regálalo a 5 personas a cambio de su opinión honesta).</li>
+<li><b>Precio y botón de pago.</b></li></ol>
+<p>Tú ya sabes hacer páginas: esta es fácil para ti.</p>`,
+    pasos: ['Página de venta lista', '5 personas lo probaron', 'Tengo opiniones reales'],
+    ojo: 'Nunca inventes opiniones ni cifras de ventas. Además de ser deshonesto, Facebook te puede bloquear los anuncios.',
+    fuentes: [F.metaads] }
+  ]
+},
+{
+  n: 2, t: 'Cobra y entrega', d: 'Que el pago y la entrega sean automáticos.', ico: '💳',
+  lecciones: [
+  { id: 'd2l1', t: 'Cómo cobrar', min: 8, vid: 'cómo vender productos digitales con Mercado Pago',
+    txt: `<ul><li><b>Link de pago de Mercado Pago:</b> lo más sencillo. El cliente paga y tú le mandas el archivo. Sirve para empezar.</li>
+<li><b>Plataformas de productos digitales</b> (de cursos o de infoproductos): cobran una comisión, pero entregan solas, manejan reembolsos y algunas te ayudan con afiliados.</li></ul>
+<p>Empieza con lo sencillo. Cuando vendas más de 20 al mes, pásate a algo automático.</p>`,
+    pasos: ['Elegí cómo cobrar', 'Creé mi primer link de pago'],
+    fuentes: [F.exp] },
+  { id: 'd2l2', t: 'Entrega y atención', min: 5, vid: 'entrega automática de productos digitales',
+    txt: `<ul><li>Ten listo un <b>mensaje de bienvenida</b> con el link de descarga y cómo usarlo.</li>
+<li>Responde dudas en menos de 24 h. Los compradores contentos son tus mejores anuncios.</li>
+<li>Define tu <b>política de reembolso</b> (ej. 7 días) y escríbela en la página.</li></ul>`,
+    pasos: ['Mensaje de bienvenida', 'Política de reembolso escrita'],
+    fuentes: [F.exp] }
+  ]
+},
+{
+  n: 3, t: 'Véndelo en Facebook', d: 'Orgánico primero, anuncios después.', ico: '📣',
+  lecciones: [
+  { id: 'd3l1', t: 'Venta orgánica (sin pagar)', min: 8, vid: 'cómo vender en Facebook sin pagar publicidad',
+    txt: `<ol><li>Crea una <b>página de Facebook</b> del tema (no tu perfil personal).</li>
+<li>Publica <b>reels con tips gratis</b> 3 veces por semana. Cada reel termina con "La guía completa está en el link".</li>
+<li>Participa en <b>grupos</b> de tu público ayudando de verdad. Revisa sus reglas: muchos no dejan vender.</li>
+<li>Usa tu <b>WhatsApp Business</b> con catálogo y respuesta automática.</li></ol>`,
+    pasos: ['Página creada', '6 reels publicados', 'WhatsApp Business configurado'],
+    fuentes: [F.exp] },
+  { id: 'd3l2', t: 'Anuncios de Meta (Facebook e Instagram)', min: 10, vid: 'cómo hacer anuncios en Facebook Ads para principiantes 2026',
+    txt: `<ol><li>Empieza con <b>poco presupuesto</b> diario durante 5–7 días.</li>
+<li>Prueba <b>3 anuncios distintos</b> (3 videos o 3 imágenes) con el mismo público.</li>
+<li>Mide <b>cuánto te costó cada venta</b>. Si te cuesta más de lo que ganas, apágalo y cambia el anuncio.</li>
+<li>Deja corriendo solo el que te deja ganancia.</li></ol>
+<p><b>Prohibido en anuncios:</b> prometer dinero fácil ("gana $13,000 al mes"), resultados garantizados u opiniones falsas. Meta rechaza esos anuncios y puede bloquear tu cuenta.</p>`,
+    pasos: ['Hice mi primer anuncio', 'Probé 3 versiones', 'Calculé mi costo por venta'],
+    ojo: 'No gastes en anuncios hasta tener al menos 3 ventas orgánicas: así sabes que el producto sí convence.',
+    fuentes: [F.metaads] }
+  ]
+}
+];
+
+const RUTAS = [
+  { id: 'emp', t: 'Servicios para empresas', d: 'Páginas web, CRM, ERP, producción y mantenimiento. Tu dinero más rápido.', ico: '🏭', color: 'var(--amber)', niveles: NIVELES_EMP, orden: 1 },
+  { id: 'dig', t: 'Productos digitales ($99)', d: 'Libros, mini cursos y plantillas para vender en Facebook.', ico: '📦', color: 'var(--pink)', niveles: NIVELES_DIG, orden: 2 },
+  { id: 'yt', t: 'Canal infantil de YouTube', d: 'Tu canal con personaje propio. Lo más lento, pero crece con el tiempo.', ico: '🎬', color: 'var(--violet)', niveles: NIVELES, orden: 3 }
+];
+
+PROMPTS.push(
+  { t: 'Propuesta comercial', d: 'De tus notas a propuesta formal', cat: 'emp', p: `Eres consultor de software para pymes industriales en el Bajío, México.
+Con estas notas de mi visita a un cliente, redacta una propuesta comercial clara y profesional:
+- Empresa y giro: [ ]
+- Problema que tienen hoy: [ ]
+- Cómo lo hacen hoy (libreta, Excel...): [ ]
+- Lo que voy a construir: [ ]
+- Precio de instalación: [ ] / Mensualidad: [ ] / Anticipo: 50%
+- Tiempo de entrega: [ ]
+Estructura: resumen del problema con sus palabras, solución (en lenguaje del dueño, sin tecnicismos), qué incluye y qué no, etapas y fechas, inversión, condiciones de pago y siguiente paso. Máximo 2 páginas.` },
+  { t: 'Preguntas de diagnóstico', d: 'Para la primera reunión', cat: 'emp', p: `Voy a reunirme con el dueño de un negocio de giro [GIRO] en [CIUDAD] para ofrecerle una app a la medida.
+Dame 15 preguntas de diagnóstico ordenadas de lo general a lo específico, para descubrir dónde pierde tiempo y dinero (ventas, inventario, producción, cobranza, personal). Que suenen naturales, como plática, y sin tecnicismos.` },
+  { t: 'Acuerdo de servicios', d: 'Borrador para revisar con abogado', cat: 'emp', p: `Redacta un borrador sencillo de acuerdo de prestación de servicios de desarrollo de software en México entre [MI NOMBRE] y [CLIENTE].
+Incluye: objeto (qué app), entregables, fechas, precio de instalación y mensualidad, anticipo, qué incluye la mensualidad, cambios fuera de alcance, propiedad de cuentas y datos (a nombre del cliente), confidencialidad, datos personales y terminación.
+Lenguaje claro. Al final, recuérdame que lo revise un abogado.` },
+  { t: 'Índice de libro', d: 'Estructura de ebook', cat: 'dig', p: `Quiero escribir una guía en PDF de 30 a 50 páginas para vender en $99 MXN.
+Tema: [TEMA]. Para quién: [PERSONA Y SU PROBLEMA]. Mi experiencia: [TU EXPERIENCIA REAL].
+Dame: 3 opciones de título con promesa clara, índice de 6 a 10 capítulos (cada uno con su objetivo y una actividad práctica) y 3 bonos sencillos (plantilla, checklist, etc.).` },
+  { t: 'Guion de mini curso', d: 'Lecciones de 5–10 min', cat: 'dig', p: `Diseña un mini curso en video sobre [TEMA] para [PERSONA].
+5 a 8 lecciones de 5 a 10 minutos. Para cada lección: título, objetivo, guion por puntos (lo que digo y lo que muestro en pantalla) y una tarea práctica de 5 minutos.
+Tono cercano, mexicano, sin tecnicismos.` },
+  { t: 'Anuncio de Facebook', d: '3 versiones honestas', cat: 'dig', p: `Escribe 3 versiones de anuncio para Facebook e Instagram de mi producto: [PRODUCTO], precio $99 MXN, para [PERSONA].
+Cada versión: gancho de 1 línea, 2–3 líneas de beneficio, llamado a la acción. Más una idea de video de 15 segundos.
+Reglas: nada de promesas de dinero fácil, resultados garantizados ni testimonios inventados (políticas de Meta).` },
+  { t: 'Página de venta', d: 'Textos de tu landing', cat: 'dig', p: `Escribe los textos de una página de venta de una sola sección larga para [PRODUCTO] ($99 MXN), dirigida a [PERSONA].
+Secciones: promesa, problema, para quién es y para quién no, qué incluye, quién soy ([MI EXPERIENCIA]), preguntas frecuentes, garantía o reembolso ([POLÍTICA]) y botón de compra.
+Deja marcado [AQUÍ VA OPINIÓN REAL] donde irán las opiniones. No las inventes.` }
+);
+PROMPTS.forEach(p => { if (!p.cat) p.cat = 'yt'; });
+
+HERRAMIENTAS.push(
+  { t: 'Supabase', u: 'https://supabase.com', p: 'Base de datos y usuarios para las apps de tus clientes.' },
+  { t: 'GitHub Pages', u: 'https://pages.github.com', p: 'Publicar páginas y apps web.' },
+  { t: 'Mercado Pago', u: 'https://www.mercadopago.com.mx', p: 'Links de pago para productos y anticipos.' },
+  { t: 'LinkedIn', u: 'https://www.linkedin.com', p: 'Conseguir clientes empresa y publicar tus casos.' },
+  { t: 'Meta Business Suite', u: 'https://business.facebook.com', p: 'Tu página de Facebook, Instagram y anuncios.' }
+);
+
+// ================== PALANCA v1.0 ==================
+const VERSION = '1.1';
+const CFG = window.PALANCA_CONFIG || { url: '', key: '' };
+const EMAIL = 'osirv92@gmail.com';
+const LS_KEY = 'palanca_items_v1';
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const money = n => (Number(n) || 0).toLocaleString('es-MX', { style: 'currency', currency: 'MXN', maximumFractionDigits: 0 });
+const num = n => (Number(n) || 0).toLocaleString('es-MX');
+const today = () => new Date().toISOString().slice(0, 10);
+const ym = d => String(d || '').slice(0, 7);
+const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+const mesLabel = k => { const [y, m] = k.split('-'); return MESES[+m - 1] + ' ' + y.slice(2); };
+const uid = () => (crypto.randomUUID ? crypto.randomUUID() : 'id' + Date.now() + Math.random().toString(16).slice(2));
+
+// ---------- búsquedas de videos por lección ----------
+const VIDQ = { n0l1: 'requisitos para monetizar en youtube 2026', n0l2: 'contenido inauténtico youtube monetización', n0l3: 'contenido creado para niños youtube explicado', n0l4: 'cuánto tarda monetizar un canal de youtube nuevo', n1l1: 'crear cuenta de google para canal de youtube', n1l2: 'cómo crear un canal de youtube desde el celular', n1l3: 'verificar canal de youtube funciones intermedias', n1l4: 'configurar youtube studio canal nuevo', n2l1: 'cómo crear un canal infantil exitoso en youtube', n2l2: 'nicho canal infantil youtube español', n2l3: 'crear personaje infantil con IA consistente', n2l4: 'derechos de autor música canciones infantiles youtube', n3l1: 'crear video infantil animado con IA paso a paso', n3l2: 'escribir canción infantil con inteligencia artificial', n3l3: 'crear canción con IA uso comercial youtube', n3l4: 'personaje consistente imágenes IA tutorial', n3l5: 'OpenArt tutorial español animar imagen a video', n3l6: 'CapCut tutorial principiantes subtítulos automáticos', n3l7: 'miniatura de youtube con Canva tutorial', n4l1: 'cómo subir un video a YouTube Studio paso a paso', n4l2: 'shorts vs videos largos estrategia youtube', n4l3: 'calendario de contenido youtube principiantes', n5l1: 'encontrar videos outliers virales youtube', n5l2: 'Google Trends para ideas de videos de youtube', n5l3: 'ideas de videos virales sin copiar youtube', n6l1: 'YouTube Analytics CTR y retención explicado', n6l2: 'revisar estadísticas en youtube studio', n7l1: 'requisitos programa de socios de youtube', n7l2: 'vincular AdSense con YouTube paso a paso', n7l3: 'cómo cobrar AdSense de YouTube en México', n8l1: 'monetización de contenido en Facebook requisitos', n8l2: 'subir música a Spotify con distribuidora', n8l3: 'vender imprimibles en PDF desde casa', n8l4: 'cómo vender apps a negocios pequeños', n8l5: 'cómo dar talleres de inteligencia artificial', n8l6: 'clipping youtube cómo funciona permisos', n8l7: 'canal de youtube de tecnología cómo monetizar' };
+const vidUrl = l => 'https://www.youtube.com/results?search_query=' + encodeURIComponent(l.vid || VIDQ[l.id] || l.t);
+
+// ================== DATOS ==================
+const DB = {
+  mode: 'local', sb: null, items: [], user: null,
+  async init() {
+    if (CFG.url && CFG.key && window.supabase) {
+      this.mode = 'cloud';
+      this.sb = window.supabase.createClient(CFG.url, CFG.key, { auth: { persistSession: true, autoRefreshToken: true } });
+      const { data } = await this.sb.auth.getSession();
+      this.user = data.session?.user || null;
+    } else {
+      this.mode = 'local';
+      this.user = { email: EMAIL };
+    }
+  },
+  localRead() { try { return JSON.parse(localStorage.getItem(LS_KEY) || '[]'); } catch (e) { return []; } },
+  localWrite() { try { localStorage.setItem(LS_KEY, JSON.stringify(this.items)); } catch (e) { } },
+  async load() {
+    if (this.mode === 'local') { this.items = this.localRead(); return; }
+    const { data, error } = await this.sb.from('items').select('*').order('created_at', { ascending: true });
+    if (error) { toast('No pude leer tus datos: ' + error.message); this.items = []; return; }
+    this.items = data;
+  },
+  all(tipo) { return this.items.filter(i => i.tipo === tipo); },
+  get(id) { return this.items.find(i => i.id === id); },
+  async add(tipo, data) {
+    const it = { id: uid(), tipo, data, created_at: new Date().toISOString() };
+    if (this.mode === 'cloud') {
+      const { data: row, error } = await this.sb.from('items').insert({ id: it.id, tipo, data }).select().single();
+      if (error) { toast('No se guardó: ' + error.message); return null; }
+      this.items.push(row); return row;
+    }
+    this.items.push(it); this.localWrite(); return it;
+  },
+  async upd(id, data) {
+    const it = this.get(id); if (!it) return;
+    it.data = data;
+    if (this.mode === 'cloud') {
+      const { error } = await this.sb.from('items').update({ data, updated_at: new Date().toISOString() }).eq('id', id);
+      if (error) toast('No se guardó: ' + error.message);
+    } else this.localWrite();
+  },
+  async del(id) {
+    this.items = this.items.filter(i => i.id !== id);
+    if (this.mode === 'cloud') {
+      const { error } = await this.sb.from('items').delete().eq('id', id);
+      if (error) toast('No se borró: ' + error.message);
+    } else this.localWrite();
+  },
+  conf(k, def) { const c = this.all('config').find(i => i.data.k === k); return c ? c.data.v : def; },
+  async setConf(k, v) { const c = this.all('config').find(i => i.data.k === k); if (c) await this.upd(c.id, { k, v }); else await this.add('config', { k, v }); }
+};
+
+// ---------- apps iniciales con precios sugeridos ----------
+const SEED_APPS = [
+  { nombre: 'Chepe Meza Carpintero', cliente: 'Chepe (José Meza)', tipo: 'Cliente', estado: 'En desarrollo', modelo: 'Instalación + mensualidad', sugInst: 7000, sugMens: 500, nota: 'Cotizador, ventas, producción y fotos. Es de las más completas.' },
+  { nombre: 'BubaManía', cliente: 'Local de comida rápida', tipo: 'Cliente', estado: 'Entregada', modelo: 'Instalación + mensualidad', sugInst: 5000, sugMens: 400, nota: 'Pedidos, cuentas, menú con QR y tickets.' },
+  { nombre: 'Hilda VelPer', cliente: 'Mamá', tipo: 'Familia', estado: 'En uso', modelo: 'Instalación + mensualidad', sugInst: 5000, sugMens: 400, nota: 'Precio de mercado como referencia. Tú decides el precio familiar (aunque sea para cubrir costos).' },
+  { nombre: 'Cocoa y Betún', cliente: 'Lupita', tipo: 'Familia', estado: 'En uso', modelo: 'Instalación + mensualidad', sugInst: 4500, sugMens: 350, nota: 'Precio de mercado como referencia; precio familiar a tu criterio.' },
+  { nombre: 'Enredaditos GaLia', cliente: 'Elena', tipo: 'Familia', estado: 'En uso', modelo: 'Instalación + mensualidad', sugInst: 4500, sugMens: 350, nota: 'Precio de mercado como referencia; precio familiar a tu criterio.' },
+  { nombre: 'Profe+', cliente: 'Maestros (venta en línea)', tipo: 'Producto propio', estado: 'En desarrollo', modelo: 'Suscripción por usuario', sugInst: 0, sugMens: 99, nota: 'Precio sugerido por usuario al mes. Ajústalo al que pusiste en Mercado Pago.' },
+  { nombre: 'Escuadra', cliente: 'Maestros', tipo: 'Producto propio', estado: 'En desarrollo', modelo: 'Suscripción por usuario', sugInst: 0, sugMens: 79, nota: 'Control docente: se puede vender a otros profes.' },
+  { nombre: 'Engrane', cliente: 'Escuelas y maestros', tipo: 'Producto propio', estado: 'En desarrollo', modelo: 'Suscripción por escuela', sugInst: 0, sugMens: 499, nota: 'Práctica para alumnos; licencia por escuela.' },
+  { nombre: 'Remate', cliente: 'Entrenadores y ligas', tipo: 'Producto propio', estado: 'En desarrollo', modelo: 'Suscripción por usuario', sugInst: 0, sugMens: 79, nota: 'Voleibol: entrenadores, ligas y escuelas.' },
+  { nombre: 'Intercambio Navideño', cliente: 'Público general', tipo: 'Producto propio', estado: 'En uso', modelo: 'Pago por evento', sugInst: 49, sugMens: 0, nota: 'Cobro por evento organizado (temporada de diciembre).' },
+  { nombre: 'Juego', cliente: 'Público general', tipo: 'Producto propio', estado: 'Idea', modelo: 'Anuncios / compras en el juego', sugInst: 0, sugMens: 0, nota: 'Idea por definir.' },
+  { nombre: 'App de Yolanda', cliente: 'Yolanda', tipo: 'Personal', estado: 'En uso', modelo: 'Personal (no se cobra)', sugInst: 0, sugMens: 0, nota: '' },
+  { nombre: 'Mesa', cliente: 'Personal', tipo: 'Personal', estado: 'En uso', modelo: 'Personal (no se cobra)', sugInst: 0, sugMens: 0, nota: '' }
+];
+async function seedIfNeeded() {
+  if (DB.conf('seeded', false)) return;
+  if (!DB.all('app').length) for (const a of SEED_APPS) await DB.add('app', { ...a, acInst: '', acMens: '', dia: '', _seed: true });
+  await DB.setConf('seeded', true);
+}
+
+// ================== ESTADO / NAVEGACIÓN ==================
+const S = Object.assign({ sec: 'aprender', view: 'rutas', ruta: null, nivel: null, lec: null, kit: 'prompts', kitCat: 'todos', neg: 'apps', idf: 'Todas', pf: 'Activos', movf: 'Todos' }, (() => { try { return JSON.parse(localStorage.getItem('palanca_nav') || '{}'); } catch (e) { return {}; } })());
+S.ruta = S.nivel = S.lec = null;
+const saveNav = () => { try { localStorage.setItem('palanca_nav', JSON.stringify({ sec: S.sec, view: S.view, kit: S.kit, neg: S.neg })); } catch (e) { } };
+const NAVS = {
+  aprender: [['rutas', '🧭', 'Rutas'], ['canal', '📺', 'Canal'], ['ideas', '💡', 'Ideas'], ['radar', '🔥', 'Radar'], ['kit', '🧰', 'Kit']],
+  dinero: [['resumen', '📊', 'Resumen'], ['movs', '🧾', 'Movimientos'], ['negocios', '🏭', 'Negocios'], ['cobrar', '🔔', 'Cobrar'], ['metas', '🎯', 'Metas']]
+};
+function go(sec, view) { S.sec = sec; S.view = view; S.ruta = S.nivel = S.lec = null; saveNav(); render(); scrollTo(0, 0); }
+function deeper(fn) { history.pushState({ d: 1 }, ''); fn(); render(); scrollTo(0, 0); }
+window.addEventListener('popstate', () => {
+  if (closeModal()) return;
+  if (S.lec) S.lec = null; else if (S.nivel !== null) S.nivel = null; else if (S.ruta) S.ruta = null;
+  render();
+});
+function upLevel() { history.back(); }
+
+// ================== UI HELPERS ==================
+function toast(m) { const t = document.createElement('div'); t.className = 'toast'; t.textContent = m; document.body.appendChild(t); setTimeout(() => t.remove(), 2600); }
+async function copy(txt, msg) { try { await navigator.clipboard.writeText(txt); toast(msg || 'Copiado ✔'); } catch (e) { const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); toast(msg || 'Copiado ✔'); } }
+let modalEl = null;
+function openModal(html, onMount) {
+  closeModal(true);
+  modalEl = document.createElement('div'); modalEl.className = 'modal';
+  modalEl.innerHTML = `<div class="sheet">${html}</div>`;
+  modalEl.addEventListener('click', e => { if (e.target === modalEl) history.back(); });
+  document.body.appendChild(modalEl); history.pushState({ m: 1 }, '');
+  onMount && onMount(modalEl);
+}
+function closeModal(silent) { if (!modalEl) return false; modalEl.remove(); modalEl = null; return true; }
+function done() { if (modalEl) history.back(); }
+
+// Formulario genérico: fields = [{k,l,type,opts,ph,half,def}]
+function form(title, fields, vals, onSave, extraBtns = '') {
+  vals = vals || {};
+  const inp = f => {
+    const v = vals[f.k] ?? f.def ?? '';
+    if (f.type === 'select') return `<select name="${f.k}">${f.opts.map(o => `<option ${String(o) === String(v) ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>`;
+    if (f.type === 'textarea') return `<textarea name="${f.k}" placeholder="${esc(f.ph || '')}">${esc(v)}</textarea>`;
+    return `<input name="${f.k}" type="${f.type || 'text'}" ${f.type === 'number' ? 'inputmode="decimal" step="any"' : ''} value="${esc(v)}" placeholder="${esc(f.ph || '')}">`;
+  };
+  let html = `<h2>${esc(title)}</h2><form id="frm">`, buf = [];
+  const flush = () => { if (buf.length) { html += `<div class="f2">${buf.join('')}</div>`; buf = []; } };
+  fields.forEach(f => { const h = `<label class="f">${esc(f.l)}${inp(f)}</label>`; if (f.half) { buf.push(h); if (buf.length === 2) flush(); } else { flush(); html += h; } });
+  flush();
+  html += `<div class="btns"><button class="btn" type="submit">Guardar</button><button class="btn ghost" type="button" id="cancel">Cancelar</button>${extraBtns}</div></form>`;
+  openModal(html, m => {
+    m.querySelector('#cancel').onclick = done;
+    m.querySelector('#frm').onsubmit = async e => {
+      e.preventDefault();
+      const o = { ...vals }; new FormData(e.target).forEach((v, k) => o[k] = typeof v === 'string' ? v.trim() : v);
+      fields.forEach(f => { if (f.type === 'number') o[f.k] = o[f.k] === '' ? '' : Number(String(o[f.k]).replace(/[$,\s]/g, '')); });
+      const ok = await onSave(o); if (ok !== false) { done(); render(); }
+    };
+  });
+}
+function confirmBox(msg, onYes) {
+  openModal(`<h2>¿Seguro?</h2><p class="muted">${esc(msg)}</p><div class="btns"><button class="btn red" id="y">Sí, borrar</button><button class="btn ghost" id="n">Cancelar</button></div>`, m => {
+    m.querySelector('#n').onclick = done;
+    m.querySelector('#y').onclick = async () => { await onYes(); done(); render(); };
+  });
+}
+
+// ================== PROGRESO DE LECCIONES ==================
+const allLessons = r => r.niveles.flatMap(n => n.lecciones);
+const prog = lid => DB.all('progreso').find(p => p.data.lid === lid);
+const lecDone = l => !!prog(l.id)?.data.hecho;
+const lecPart = l => (prog(l.id)?.data.pasos || []).some(Boolean);
+const pct = arr => arr.length ? Math.round(arr.filter(lecDone).length / arr.length * 100) : 0;
+async function togglePaso(l, i) {
+  const p = prog(l.id); const pasos = p ? [...(p.data.pasos || [])] : [];
+  pasos[i] = !pasos[i];
+  const hecho = l.pasos.every((_, j) => pasos[j]);
+  if (p) await DB.upd(p.id, { lid: l.id, pasos, hecho }); else await DB.add('progreso', { lid: l.id, pasos, hecho });
+  if (hecho) toast('¡Lección completada! 🎉');
+  render();
+}
+async function setDone(l, v) {
+  const p = prog(l.id); const pasos = v ? l.pasos.map(() => true) : [];
+  if (p) await DB.upd(p.id, { lid: l.id, pasos, hecho: v }); else await DB.add('progreso', { lid: l.id, pasos, hecho: v });
+  render();
+}
+
+// ================== VISTAS: APRENDER ==================
+function vRutas() {
+  if (S.ruta) return vRuta();
+  const rs = [...RUTAS].sort((a, b) => a.orden - b.orden);
+  const total = rs.flatMap(allLessons);
+  return `<h1>Tus rutas para ganar dinero</h1><p class="sub">Cada ruta tiene niveles y lecciones con pasos para palomear. Avance total: <b>${pct(total)}%</b></p>
+  <div class="box tip">💡 <b>Mi recomendación de orden:</b> 1) Servicios para empresas (el dinero más rápido), 2) Productos digitales, 3) Canal infantil (lo más lento, pero crece con el tiempo). Puedes avanzar en varias a la vez.</div>
+  ${rs.map(r => { const ls = allLessons(r); const p = pct(ls); return `<div class="card click" data-ruta="${r.id}"><div class="row"><div class="ico">${r.ico}</div><div class="grow"><h3>${esc(r.t)}</h3><div class="small muted">${esc(r.d)}</div></div></div>
+  <div class="row" style="margin-top:10px"><div class="bar grow"><i style="width:${p}%"></i></div><span class="small"><b>${p}%</b> · ${ls.filter(lecDone).length}/${ls.length}</span></div></div>`; }).join('')}`;
+}
+function curRuta() { return RUTAS.find(r => r.id === S.ruta); }
+function vRuta() {
+  const r = curRuta();
+  if (S.lec) return vLeccion();
+  if (S.nivel !== null) return vNivel();
+  return `<button class="back" data-up>← Rutas</button><h1>${r.ico} ${esc(r.t)}</h1><p class="sub">${esc(r.d)}</p>
+  ${r.niveles.map((n, i) => { const p = pct(n.lecciones); const prev = i === 0 || pct(r.niveles[i - 1].lecciones) === 100; return `<div class="card click" data-nivel="${i}"><div class="row"><div class="ico">${n.ico}</div><div class="grow"><div class="small muted">Nivel ${n.n}</div><h3>${esc(n.t)}</h3><div class="small muted">${esc(n.d)}</div></div>${p === 100 ? '<span class="pill ok">✔ Listo</span>' : (!prev && p === 0 ? '<span class="pill">Después</span>' : '')}</div>
+  <div class="row" style="margin-top:10px"><div class="bar grow"><i style="width:${p}%"></i></div><span class="small">${n.lecciones.filter(lecDone).length}/${n.lecciones.length}</span></div></div>`; }).join('')}`;
+}
+function vNivel() {
+  const r = curRuta(), n = r.niveles[S.nivel];
+  return `<button class="back" data-up>← ${esc(r.t)}</button><div class="small muted">Nivel ${n.n}</div><h1>${n.ico} ${esc(n.t)}</h1><p class="sub">${esc(n.d)}</p>
+  <div class="card">${n.lecciones.map((l, i) => `<div class="lrow" data-lec="${l.id}"><div class="dot ${lecDone(l) ? 'done' : lecPart(l) ? 'half' : ''}">${lecDone(l) ? '✔' : i + 1}</div><div class="grow"><b>${esc(l.t)}</b><div class="small muted">${l.min} min · ${l.pasos.length} pasos</div></div><span class="muted">›</span></div>`).join('')}</div>`;
+}
+function vLeccion() {
+  const r = curRuta(), n = r.niveles[S.nivel], ls = n.lecciones, i = ls.findIndex(x => x.id === S.lec), l = ls[i];
+  const pasos = prog(l.id)?.data.pasos || [];
+  return `<button class="back" data-up>← ${esc(n.t)}</button>
+  <div class="small muted">${esc(r.t)} · Nivel ${n.n} · Lección ${i + 1} de ${ls.length} · ${l.min} min</div><h1>${esc(l.t)}</h1>
+  <a class="btn sec sm" href="${vidUrl(l)}" target="_blank" rel="noopener" style="margin:6px 0 4px;text-decoration:none">▶ Ver videos sobre esto en YouTube</a>
+  <div class="card lesson" style="margin-top:10px">${l.txt}</div>
+  ${l.tip ? `<div class="box tip">💡 ${esc(l.tip)}</div>` : ''}${l.ojo ? `<div class="box ojo">⚠️ ${esc(l.ojo)}</div>` : ''}
+  <h2>✅ Tus pasos</h2><div class="card">${l.pasos.map((p, j) => `<div class="check ${pasos[j] ? 'on' : ''}" data-paso="${j}"><div class="cb">${pasos[j] ? '✓' : ''}</div><span>${esc(p)}</span></div>`).join('')}</div>
+  <div class="btns">${lecDone(l) ? '<button class="btn ghost sm" data-undone>Desmarcar lección</button>' : '<button class="btn sm" data-done>Marcar como completada</button>'}</div>
+  <h2>📚 ¿De dónde sale esta información?</h2><div class="card">${l.fuentes.map(f => `<div class="src">• ${f[1] ? `<a href="${f[1]}" target="_blank" rel="noopener">${esc(f[0])}</a>` : esc(f[0])}</div>`).join('')}</div>
+  <div class="btns" style="justify-content:space-between">${i > 0 ? `<button class="btn sec" data-lec="${ls[i - 1].id}" data-swap>← Anterior</button>` : '<span></span>'}${i < ls.length - 1 ? `<button class="btn" data-lec="${ls[i + 1].id}" data-swap>Siguiente →</button>` : (S.nivel < r.niveles.length - 1 ? `<button class="btn" data-nextnivel>Siguiente nivel →</button>` : '')}</div>`;
+}
+
+// ---------- Canal (meta YPP) ----------
+const T27 = new Date('2027-02-01T00:00:00');
+function vCanal() {
+  const snaps = DB.all('canal').sort((a, b) => (b.data.fecha || '').localeCompare(a.data.fecha || ''));
+  const canales = [...new Set(snaps.map(s => s.data.canal || 'Mi canal'))];
+  const sel = S.canalSel && canales.includes(S.canalSel) ? S.canalSel : canales[0];
+  const mine = snaps.filter(s => (s.data.canal || 'Mi canal') === sel);
+  const last = mine[0]?.data || {};
+  const dias = Math.ceil((T27 - new Date()) / 864e5);
+  const nuevo = dias <= 0;
+  const g = (v, m) => Math.min(100, Math.round((Number(v) || 0) / m * 100));
+  const meter = (l, v, m, unit = '') => `<div style="margin:9px 0"><div class="row between small"><span>${l}</span><b>${num(v)} / ${num(m)}${unit}</b></div><div class="bar"><i style="width:${g(v, m)}%"></i></div></div>`;
+  return `<h1>📺 Tu canal y la meta de monetización</h1><p class="sub">Cada domingo copia tus números de YouTube Studio y guarda un registro. Aquí ves cuánto te falta.</p>
+  ${!nuevo ? `<div class="box ojo">⏳ Faltan <b>${dias} días</b> para el <b>1 de febrero de 2027</b>. Desde esa fecha, los canales nuevos necesitan <b>8,000 horas</b> o <b>20 millones de vistas de Shorts</b> (más 1,000 suscriptores). Como estás empezando, la app mide contra esos números.</div>` : ''}
+  ${canales.length > 1 ? `<div class="chips">${canales.map(c => `<button class="${c === sel ? 'on' : ''}" data-canalsel="${esc(c)}">${esc(c)}</button>`).join('')}</div>` : ''}
+  ${mine.length ? `<div class="card"><div class="row between"><h3>${esc(sel)}</h3><span class="small muted">Último registro: ${esc(last.fecha)}</span></div>
+    <h2 style="margin-top:10px">Nivel 1 · Apoyo de fans</h2>${meter('Suscriptores', last.subs, 500)}${meter('Videos subidos (90 días)', last.subidas, 3)}${meter('Horas válidas (12 meses)', last.horas, 3000, ' h')}<div class="small muted" style="text-align:center">— o —</div>${meter('Vistas de Shorts (90 días)', last.shorts, 3000000)}
+    <h2>Nivel 2 · Anuncios (canal nuevo, desde feb 2027)</h2>${meter('Suscriptores', last.subs, 1000)}${meter('Horas válidas (12 meses)', last.horas, 8000, ' h')}<div class="small muted" style="text-align:center">— o —</div>${meter('Vistas de Shorts (90 días)', last.shorts, 20000000)}
+    <div class="small muted" style="margin-top:8px">Las horas vistas en el feed de Shorts no cuentan para las horas. Fuente: Ayuda y Blog de YouTube (ver Nivel 0 de la ruta del canal).</div></div>`
+    : `<div class="empty">Todavía no tienes registros.<br>Cuando crees tu canal (Ruta del canal, Nivel 1), toca <b>+</b> y anota tus números.</div>`}
+  ${mine.length ? `<h2>Historial</h2><div class="card">${mine.map(s => `<div class="lrow" data-editcanal="${s.id}"><div class="grow"><b>${esc(s.data.fecha)}</b><div class="small muted">${num(s.data.subs)} subs · ${num(s.data.horas)} h · ${num(s.data.shorts)} vistas Shorts</div></div><span class="muted">✎</span></div>`).join('')}</div>` : ''}
+  <button class="fab" data-addcanal>+</button>`;
+}
+const canalFields = [{ k: 'canal', l: 'Nombre del canal', def: 'Mi canal' }, { k: 'fecha', l: 'Fecha', type: 'date', def: today(), half: 1 }, { k: 'subs', l: 'Suscriptores', type: 'number', half: 1 }, { k: 'horas', l: 'Horas válidas (12 meses)', type: 'number', half: 1 }, { k: 'shorts', l: 'Vistas de Shorts (90 días)', type: 'number', half: 1 }, { k: 'subidas', l: 'Videos subidos (90 días)', type: 'number', half: 1 }, { k: 'ingresos', l: 'Ingresos estimados del mes (si ya monetizas)', type: 'number', half: 1 }];
+
+// ---------- Ideas ----------
+const ESTADOS = ['Idea', 'Guion', 'Producción', 'Edición', 'Programado', 'Publicado'];
+const FORMATOS = ['Canción', 'Cuento', 'Compilación', 'Short', 'Libro / guía', 'Mini curso', 'Plantilla', 'Post de caso (empresas)', 'Otro'];
+function vIdeas() {
+  const all = DB.all('idea'); const f = S.idf;
+  const list = all.filter(i => f === 'Todas' || i.data.estado === f).sort((a, b) => (a.data.fecha || '9').localeCompare(b.data.fecha || '9'));
+  return `<h1>💡 Ideas y producción</h1><p class="sub">Tu banco de ideas: videos, libros, cursos o posts. Avanza cada idea por etapas hasta publicarla.</p>
+  <div class="chips">${['Todas', ...ESTADOS].map(e => `<button class="${e === f ? 'on' : ''}" data-idf="${e}">${e} ${e === 'Todas' ? all.length : all.filter(i => i.data.estado === e).length}</button>`).join('')}</div>
+  ${list.length ? list.map(i => { const d = i.data; const k = ESTADOS.indexOf(d.estado); return `<div class="card"><div class="row between"><span class="pill acc">${esc(d.estado)}</span><span class="small muted">${esc(d.formato)}${d.fecha ? ' · 📅 ' + esc(d.fecha) : ''}</span></div>
+  <h3 style="margin-top:8px">${esc(d.titulo)}</h3>${d.ensena ? `<div class="small muted">Enseña: ${esc(d.ensena)}</div>` : ''}${d.notas ? `<div class="small" style="margin-top:4px;white-space:pre-wrap">${esc(d.notas)}</div>` : ''}
+  <div class="btns">${k < ESTADOS.length - 1 ? `<button class="btn sm" data-avanza="${i.id}">→ ${ESTADOS[k + 1]}</button>` : ''}<button class="btn sec sm" data-ideaprompt="${i.id}">Copiar prompt</button><button class="btn ghost sm" data-editidea="${i.id}">Editar</button></div></div>`; }).join('') : `<div class="empty">No hay ideas aquí. Toca <b>+</b> para agregar una.</div>`}
+  <button class="fab" data-addidea>+</button>`;
+}
+const ideaFields = () => [{ k: 'titulo', l: 'Título o tema', ph: 'Ej. La canción de lavarse las manos' }, { k: 'formato', l: 'Formato', type: 'select', opts: FORMATOS, half: 1 }, { k: 'estado', l: 'Etapa', type: 'select', opts: ESTADOS, half: 1 }, { k: 'ensena', l: '¿Qué enseña o qué resuelve?', ph: 'Ej. lavarse las manos antes de comer' }, { k: 'fecha', l: 'Fecha de publicación', type: 'date', half: 1 }, { k: 'link', l: 'Link (cuando esté publicado)', half: 1 }, { k: 'notas', l: 'Notas / guion', type: 'textarea' }];
+function ideaPrompt(d) {
+  const pj = DB.all('personaje')[0]?.data;
+  const per = pj ? `${pj.nombre}: ${pj.desc || ''}` : '[NOMBRE Y DESCRIPCIÓN DEL PERSONAJE]';
+  const map = { 'Canción': 'Canción infantil', 'Short': 'Canción infantil', 'Cuento': 'Cuento con moraleja', 'Compilación': 'Plan de un mes', 'Libro / guía': 'Índice de libro', 'Mini curso': 'Guion de mini curso', 'Plantilla': 'Índice de libro', 'Post de caso (empresas)': 'Propuesta comercial' };
+  const p = PROMPTS.find(x => x.t === map[d.formato]) || PROMPTS[0];
+  return p.p.replace('[TEMA, ej. lavarse los dientes]', d.titulo).replace('[TEMA]', d.titulo).replace('[NOMBRE Y DESCRIPCIÓN DEL PERSONAJE]', per).replace('[ENSEÑANZA]', d.ensena || '[ENSEÑANZA]').replace('[VALOR, ej. pedir perdón]', d.ensena || '[VALOR]');
+}
+
+// ---------- Radar ----------
+function vRadar() {
+  const v = DB.all('viral').map(i => ({ ...i, mult: (Number(i.data.vistas) || 0) / Math.max(1, Number(i.data.subs) || 1) })).sort((a, b) => b.mult - a.mult);
+  const qs = ['canciones infantiles', 'canción para niños rutina', 'cuentos infantiles con valores', 'canción de los números para niños', 'app para taller de calzado', 'curso de IA para maestros'];
+  return `<h1>🔥 Radar viral</h1><p class="sub">Anota videos que veas con muchas vistas. La app calcula el <b>multiplicador</b> (vistas ÷ suscriptores del canal). Más de 3× = 🔥 el tema pegó.</p>
+  <div class="card"><h3>Buscar ideas rápido</h3><div class="btns">${qs.map(q => `<a class="btn sec sm" style="text-decoration:none" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(q)}&sp=CAMSAhAB">${esc(q)}</a>`).join('')}
+  <a class="btn sm" style="text-decoration:none" target="_blank" rel="noopener" href="https://trends.google.com/trends/explore?geo=MX&gprop=youtube&q=canciones%20infantiles">📈 Google Trends (YouTube MX)</a></div><div class="small muted" style="margin-top:8px">Los botones abren YouTube ordenado por vistas.</div></div>
+  ${v.length ? v.map(i => { const d = i.data, m = i.mult; return `<div class="card"><div class="row between"><span class="pill ${m >= 3 ? 'bad' : m >= 1 ? 'warn' : ''}">${m >= 3 ? '🔥 ' : ''}${m.toFixed(1)}×</span><span class="small muted">${esc(d.canal || '')}</span></div><h3 style="margin-top:8px">${esc(d.titulo)}</h3><div class="small muted">${num(d.vistas)} vistas · canal con ${num(d.subs)} subs${d.fecha ? ' · ' + esc(d.fecha) : ''}</div>${d.porque ? `<div class="small" style="margin-top:4px">¿Por qué pegó? ${esc(d.porque)}</div>` : ''}
+  <div class="btns">${d.link ? `<a class="btn sec sm" style="text-decoration:none" href="${esc(d.link)}" target="_blank" rel="noopener">Abrir</a>` : ''}<button class="btn sm" data-viral2idea="${i.id}">Hacer mi versión</button><button class="btn ghost sm" data-editviral="${i.id}">Editar</button></div></div>`; }).join('') : `<div class="empty">Aún no anotas videos. Toca <b>+</b>.</div>`}
+  <button class="fab" data-addviral>+</button>`;
+}
+const viralFields = [{ k: 'titulo', l: 'Título del video' }, { k: 'link', l: 'Link' }, { k: 'canal', l: 'Canal', half: 1 }, { k: 'fecha', l: 'Publicado', type: 'date', half: 1 }, { k: 'vistas', l: 'Vistas del video', type: 'number', half: 1 }, { k: 'subs', l: 'Suscriptores del canal', type: 'number', half: 1 }, { k: 'porque', l: '¿Por qué crees que pegó?', type: 'textarea' }];
+
+// ---------- Kit ----------
+function vKit() {
+  const tabs = [['prompts', '✨ Prompts'], ['personajes', '🧸 Personajes'], ['herr', '🛠️ Herramientas']];
+  let body = '';
+  if (S.kit === 'prompts') {
+    const cats = [['todos', 'Todos'], ['yt', 'Canal'], ['emp', 'Empresas'], ['dig', 'Digitales']];
+    const ps = PROMPTS.map((p, i) => ({ ...p, i })).filter(p => S.kitCat === 'todos' || p.cat === S.kitCat);
+    body = `<p class="sub">Toca "Copiar", pégalo en Claude y cambia lo que está entre [corchetes].</p><div class="chips">${cats.map(c => `<button class="${S.kitCat === c[0] ? 'on' : ''}" data-kitcat="${c[0]}">${c[1]}</button>`).join('')}</div>
+    ${ps.map(p => `<div class="card"><div class="row between"><div><h3>${esc(p.t)}</h3><div class="small muted">${esc(p.d)}</div></div><button class="btn sm" data-copyprompt="${p.i}">Copiar</button></div><details><summary class="small muted" style="margin-top:6px;cursor:pointer">Ver prompt</summary><pre class="prompt">${esc(p.p)}</pre></details></div>`).join('')}`;
+  } else if (S.kit === 'personajes') {
+    const pj = DB.all('personaje');
+    body = `<p class="sub">La "biblia" de tus personajes. La descripción visual se copia igualita en cada imagen para que no cambien.</p>
+    ${pj.length ? pj.map(p => { const d = p.data; return `<div class="card"><div class="row"><div class="ico">${esc(d.emoji || '🧸')}</div><div class="grow"><h3>${esc(d.nombre)}</h3><div class="small muted">${esc(d.que || '')}</div></div></div>${d.perso ? `<div class="small" style="margin-top:8px"><b>Personalidad:</b> ${esc(d.perso)}</div>` : ''}${d.frase ? `<div class="small"><b>Frase:</b> "${esc(d.frase)}"</div>` : ''}${d.desc ? `<pre class="prompt">${esc(d.desc)}</pre>` : ''}
+    <div class="btns"><button class="btn sm" data-copydesc="${p.id}">Copiar descripción</button><button class="btn ghost sm" data-editpj="${p.id}">Editar</button></div></div>`; }).join('') : `<div class="empty">Crea tu primer personaje con <b>+</b> (Ruta del canal, Nivel 2).</div>`}
+    <button class="fab" data-addpj>+</button>`;
+  } else {
+    body = `<p class="sub">Las herramientas que salen en tus reels y en las rutas. Los costos los definimos en la siguiente etapa.</p>${HERRAMIENTAS.map(h => `<div class="card"><div class="row between"><h3>${esc(h.t)}</h3>${h.u ? `<a class="btn sec sm" style="text-decoration:none" href="${h.u}" target="_blank" rel="noopener">Abrir</a>` : ''}</div><div class="small muted">${esc(h.p)}</div></div>`).join('')}`;
+  }
+  return `<h1>🧰 Kit</h1><div class="chips">${tabs.map(t => `<button class="${S.kit === t[0] ? 'on' : ''}" data-kit="${t[0]}">${t[1]}</button>`).join('')}</div>${body}`;
+}
+const pjFields = [{ k: 'nombre', l: 'Nombre', half: 1 }, { k: 'emoji', l: 'Emoji', ph: '🤖', half: 1 }, { k: 'que', l: '¿Qué es?', ph: 'Robot chiquito que ama aprender' }, { k: 'perso', l: 'Personalidad' }, { k: 'frase', l: 'Frase que repite' }, { k: 'desc', l: 'Descripción visual fija (mejor en inglés, para las IAs de imagen)', type: 'textarea', ph: 'a small friendly round robot with big blue eyes, orange body...' }, { k: 'familia', l: 'Familia / amigos', type: 'textarea' }];
+
+// ================== VISTAS: DINERO ==================
+const FUENTES = ['Apps', 'Servicios empresas', 'Productos digitales', 'YouTube', 'Profe', 'Otro'];
+const CATG = ['Herramientas IA', 'Publicidad', 'Hosting / dominios', 'Equipo', 'Comisiones', 'Otro'];
+const COLF = { 'Apps': 'var(--green)', 'Servicios empresas': 'var(--amber)', 'Productos digitales': 'var(--pink)', 'YouTube': 'var(--red)', 'Profe': 'var(--blue)', 'Otro': 'var(--tx3)' };
+const movs = () => DB.all('mov').map(m => ({ ...m.data, id: m.id }));
+const ingresos = (filter = () => true) => movs().filter(m => m.tipo === 'Ingreso' && m.estado !== 'Pendiente' && filter(m));
+const gastos = (filter = () => true) => movs().filter(m => m.tipo === 'Gasto' && m.estado !== 'Pendiente' && filter(m));
+const sum = a => a.reduce((s, m) => s + (Number(m.monto) || 0), 0);
+function lastMonths(n) { const out = []; const d = new Date(); d.setDate(1); for (let i = n - 1; i >= 0; i--) { const x = new Date(d.getFullYear(), d.getMonth() - i, 1); out.push(x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0')); } return out; }
+
+function vResumen() {
+  const mes = ym(today()), anio = today().slice(0, 4);
+  const inM = sum(ingresos(m => ym(m.fecha) === mes)), gaM = sum(gastos(m => ym(m.fecha) === mes));
+  const inY = sum(ingresos(m => (m.fecha || '').startsWith(anio)));
+  const pend = pendientesCobro(); const pendT = sum(pend);
+  const meta = Number(DB.conf('metaMensual', 0)) || 0;
+  const ms = lastMonths(6);
+  const serieI = ms.map(k => sum(ingresos(m => ym(m.fecha) === k))), serieG = ms.map(k => sum(gastos(m => ym(m.fecha) === k)));
+  const mx = Math.max(1, ...serieI, ...serieG);
+  const W = 320, H = 150, bw = 18;
+  const chart = `<svg class="chart" viewBox="0 0 ${W} ${H + 20}" width="100%">${ms.map((k, i) => { const x = 14 + i * (W - 20) / 6; const hi = serieI[i] / mx * H, hg = serieG[i] / mx * H; return `<rect x="${x}" y="${H - hi}" width="${bw}" height="${hi}" rx="3" fill="var(--green)"><title>${mesLabel(k)} ingresos ${money(serieI[i])}</title></rect><rect x="${x + bw + 3}" y="${H - hg}" width="${bw}" height="${hg}" rx="3" fill="var(--red)" opacity=".75"><title>gastos ${money(serieG[i])}</title></rect><text x="${x + bw}" y="${H + 14}" text-anchor="middle">${mesLabel(k)}</text>`; }).join('')}<line x1="0" x2="${W}" y1="${H}" y2="${H}" stroke="var(--line)"/></svg>`;
+  const porF = FUENTES.map(f => [f, sum(ingresos(m => m.fuente === f && (m.fecha || '').startsWith(anio)))]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]);
+  const mxF = Math.max(1, ...porF.map(x => x[1]));
+  return `<h1>📊 Mi dinero</h1><p class="sub">Todo lo que entra y sale: apps, empresas, productos, YouTube y tu sueldo de profe.</p>
+  <div class="kpis"><div class="kpi"><div class="l">Ingresos de ${mesLabel(mes)}</div><div class="v pos">${money(inM)}</div></div><div class="kpi"><div class="l">Gastos de ${mesLabel(mes)}</div><div class="v neg">${money(gaM)}</div></div><div class="kpi"><div class="l">Te queda este mes</div><div class="v">${money(inM - gaM)}</div></div><div class="kpi" data-go="cobrar" style="cursor:pointer"><div class="l">Por cobrar 🔔</div><div class="v" style="color:var(--gold)">${money(pendT)}</div></div></div>
+  <div class="card"><div class="row between"><h3>🎯 Meta del mes</h3><button class="btn ghost sm" data-setmeta>${meta ? 'Cambiar' : 'Poner meta'}</button></div>${meta ? `<div class="row" style="margin-top:8px"><div class="bar grow"><i style="width:${Math.min(100, inM / meta * 100)}%"></i></div><b class="small">${Math.round(inM / meta * 100)}%</b></div><div class="small muted">${money(inM)} de ${money(meta)}</div>` : '<div class="small muted">Ponte una meta de ingresos mensual.</div>'}</div>
+  <div class="card"><h3>Últimos 6 meses</h3><div class="small muted"><span style="color:var(--green)">■</span> ingresos <span style="color:var(--red)">■</span> gastos</div>${chart}</div>
+  <div class="card"><h3>¿De dónde viene tu dinero? (${anio})</h3>${porF.length ? porF.map(([f, v]) => `<div class="hb"><span class="n">${f}</span><span class="t"><i style="width:${v / mxF * 100}%;background:${COLF[f]}"></i></span><span class="m">${money(v)}</span></div>`).join('') + `<div class="small muted" style="margin-top:6px">Total del año: <b>${money(inY)}</b></div>` : '<div class="small muted">Registra tu primer ingreso para ver la gráfica.</div>'}</div>
+  <div class="btns"><button class="btn" data-addmov="Ingreso">+ Ingreso</button><button class="btn sec" data-addmov="Gasto">+ Gasto</button><button class="btn sec" data-addprofe>+ Pago de profe</button></div>`;
+}
+
+function movFields(tipo) {
+  return [{ k: 'tipo', l: 'Tipo', type: 'select', opts: ['Ingreso', 'Gasto'], def: tipo, half: 1 }, { k: 'fecha', l: 'Fecha', type: 'date', def: today(), half: 1 },
+  tipo === 'Gasto' ? { k: 'fuente', l: 'Categoría del gasto', type: 'select', opts: CATG } : { k: 'fuente', l: '¿De dónde viene?', type: 'select', opts: FUENTES },
+  { k: 'concepto', l: 'Concepto', ph: tipo === 'Gasto' ? 'Ej. Plan mensual de herramienta' : 'Ej. Mensualidad diciembre' }, { k: 'monto', l: 'Monto (MXN)', type: 'number', half: 1 },
+  { k: 'estado', l: 'Estado', type: 'select', opts: tipo === 'Gasto' ? ['Pagado', 'Pendiente'] : ['Cobrado', 'Pendiente'], half: 1 }, { k: 'ref', l: 'App, producto o cliente (opcional)' }, { k: 'nota', l: 'Nota', type: 'textarea' }];
+}
+function addMov(tipo, pre = {}, editId) {
+  const base = editId ? DB.get(editId).data : { tipo, ...pre };
+  const t = base.tipo || tipo;
+  form(editId ? 'Editar movimiento' : (t === 'Gasto' ? 'Nuevo gasto' : 'Nuevo ingreso'), movFields(t), base, async o => {
+    if (!o.monto) { toast('Pon el monto'); return false; }
+    if (editId) await DB.upd(editId, o); else await DB.add('mov', o); toast('Guardado ✔');
+  }, editId ? `<button class="btn red" type="button" id="delx">Borrar</button>` : '');
+  if (editId) $('#delx').onclick = () => { done(); setTimeout(() => confirmBox('Se borra este movimiento.', () => DB.del(editId)), 50); };
+  // al cambiar tipo, rehacer el formulario
+  const sel = modalEl.querySelector('select[name=tipo]'); sel.onchange = () => { const v = sel.value; done(); setTimeout(() => addMov(v, pre, editId), 60); };
+}
+function vMovs() {
+  const f = S.movf; const ms = movs().filter(m => f === 'Todos' || m.tipo === f || m.fuente === f).sort((a, b) => (b.fecha || '').localeCompare(a.fecha || ''));
+  const grupos = {}; ms.forEach(m => (grupos[ym(m.fecha)] = grupos[ym(m.fecha)] || []).push(m));
+  return `<h1>🧾 Movimientos</h1><p class="sub">Cada peso que entra o sale. Toca uno para editarlo.</p>
+  <div class="chips">${['Todos', 'Ingreso', 'Gasto', ...FUENTES].map(x => `<button class="${x === f ? 'on' : ''}" data-movf="${x}">${x}</button>`).join('')}</div>
+  ${ms.length ? Object.keys(grupos).map(k => `<h2>${mesLabel(k)} <span class="small muted">· entra ${money(sum(grupos[k].filter(m => m.tipo === 'Ingreso' && m.estado !== 'Pendiente')))} · sale ${money(sum(grupos[k].filter(m => m.tipo === 'Gasto' && m.estado !== 'Pendiente')))}</span></h2><div class="card">${grupos[k].map(m => `<div class="lrow" data-editmov="${m.id}"><div class="grow"><b>${esc(m.concepto || m.fuente)}</b><div class="small muted">${esc(m.fecha)} · ${esc(m.fuente)}${m.ref ? ' · ' + esc(m.ref) : ''}${m.estado === 'Pendiente' ? ' · <span style="color:var(--gold)">pendiente</span>' : ''}</div></div><b class="${m.tipo === 'Ingreso' ? 'pos' : 'neg'}">${m.tipo === 'Ingreso' ? '+' : '−'}${money(m.monto)}</b></div>`).join('')}</div>`).join('') : `<div class="empty">Sin movimientos todavía. Toca <b>+</b>.</div>`}
+  <button class="fab" data-addmov="Ingreso">+</button>`;
+}
+
+// ---------- Negocios ----------
+const ETAPAS = ['Contactar', 'Reunión', 'Propuesta', 'Negociando', 'Ganado', 'Perdido'];
+function cobradoApp(nombre, concepto) { return sum(ingresos(m => m.ref === nombre && (!concepto || (m.concepto || '').toLowerCase().includes(concepto)))); }
+function vNegocios() {
+  const tabs = [['apps', '📱 Apps'], ['pros', '🤝 Prospectos'], ['prod', '📦 Productos']];
+  let body = '';
+  if (S.neg === 'apps') {
+    const apps = DB.all('app');
+    const order = ['Cliente', 'Familia', 'Producto propio', 'Personal'];
+    body = `<div class="box tip">💡 <b>Sugerido</b> = mi propuesta de precio de mercado para empezar. <b>Acordado</b> = lo que tú cerraste con el cliente; solo ese cuenta para "Cobrar". Referencia: en México, diseñar una página web cuesta en promedio unos $7,000–$15,000 MXN (Cronoshare). Una app hace más, pero vas empezando y tienes que armar portafolio.</div>
+    ${order.map(t => { const g = apps.filter(a => a.data.tipo === t); if (!g.length) return ''; return `<h2>${t === 'Cliente' ? 'Clientes' : t === 'Familia' ? 'Familia' : t === 'Producto propio' ? 'Productos propios (se venden a muchos)' : 'Personales'}</h2>` + g.map(a => { const d = a.data; const cob = cobradoApp(d.nombre); return `<div class="card"><div class="row between"><h3>${esc(d.nombre)}</h3><span class="pill ${d.estado === 'En uso' || d.estado === 'Entregada' ? 'ok' : d.estado === 'Idea' ? '' : 'warn'}">${esc(d.estado)}</span></div><div class="small muted">${esc(d.cliente || '')} · ${esc(d.modelo || '')}</div>
+      ${d.tipo !== 'Personal' ? `<div class="f2 small" style="margin-top:8px"><div>Sugerido: <b>${d.sugInst ? money(d.sugInst) : '—'}</b>${d.sugMens ? ` + <b>${money(d.sugMens)}</b>/mes` : ''}</div><div>Acordado: <b>${d.acInst !== '' && d.acInst != null ? money(d.acInst) : '—'}</b>${d.acMens ? ` + <b>${money(d.acMens)}</b>/mes` : ''}${d.dia ? ` (día ${esc(d.dia)})` : ''}</div></div><div class="small" style="margin-top:4px">Cobrado en total: <b class="pos">${money(cob)}</b></div>` : ''}
+      ${d.nota ? `<div class="small muted" style="margin-top:4px">${esc(d.nota)}</div>` : ''}
+      <div class="btns">${d.tipo !== 'Personal' ? `<button class="btn sm" data-cobrarapp="${a.id}">Registrar cobro</button>` : ''}<button class="btn ghost sm" data-editapp="${a.id}">Editar</button></div></div>`; }).join(''); }).join('')}
+    <button class="fab" data-addapp>+</button>`;
+  } else if (S.neg === 'pros') {
+    const ps = DB.all('prospecto'); const f = S.pf;
+    const list = ps.filter(p => f === 'Todos' || (f === 'Activos' ? !['Ganado', 'Perdido'].includes(p.data.etapa) : p.data.etapa === f)).sort((a, b) => (a.data.prox || '9').localeCompare(b.data.prox || '9'));
+    const pipe = sum(ps.filter(p => !['Ganado', 'Perdido'].includes(p.data.etapa)).map(p => ({ monto: p.data.monto })));
+    body = `<p class="sub">Empresas a las que les estás vendiendo. Lo más importante: la <b>próxima acción</b> y su fecha. En juego ahora: <b>${money(pipe)}</b>.</p>
+    <div class="chips">${['Activos', 'Todos', ...ETAPAS].map(e => `<button class="${e === f ? 'on' : ''}" data-pf="${e}">${e}</button>`).join('')}</div>
+    ${list.length ? list.map(p => { const d = p.data; const late = d.prox && d.prox < today() && !['Ganado', 'Perdido'].includes(d.etapa); return `<div class="card"><div class="row between"><span class="pill ${d.etapa === 'Ganado' ? 'ok' : d.etapa === 'Perdido' ? 'bad' : 'acc'}">${esc(d.etapa)}</span><b>${d.monto ? money(d.monto) : ''}</b></div><h3 style="margin-top:8px">${esc(d.empresa)}</h3><div class="small muted">${esc(d.giro || '')}${d.contacto ? ' · ' + esc(d.contacto) : ''}</div>${d.necesidad ? `<div class="small" style="margin-top:4px">${esc(d.necesidad)}</div>` : ''}
+    ${d.accion ? `<div class="small" style="margin-top:6px;color:${late ? 'var(--red)' : 'var(--gold)'}">▶ ${esc(d.accion)}${d.prox ? ' · ' + esc(d.prox) : ''}${late ? ' (atrasado)' : ''}</div>` : ''}
+    <div class="btns">${d.tel ? `<a class="btn sec sm" style="text-decoration:none" href="https://wa.me/${esc(String(d.tel).replace(/\D/g, '').replace(/^(\d{10})$/, '52$1'))}" target="_blank" rel="noopener">WhatsApp</a>` : ''}${d.etapa === 'Ganado' ? `<button class="btn sm" data-pro2app="${p.id}">Pasar a Apps</button>` : ''}<button class="btn ghost sm" data-editpro="${p.id}">Editar</button></div></div>`; }).join('') : `<div class="empty">Sin prospectos aquí. Toca <b>+</b> (Ruta Empresas, Nivel 2).</div>`}
+    <button class="fab" data-addpro>+</button>`;
+  } else {
+    const pr = DB.all('producto');
+    body = `<p class="sub">Tus productos de $99 (libros, cursos, plantillas). Registra cada venta y lo que gastas en anuncios para ver tu ganancia real.</p>
+    ${pr.length ? pr.map(p => { const d = p.data; const vs = ingresos(m => m.fuente === 'Productos digitales' && m.ref === d.nombre); const ads = sum(gastos(m => m.ref === d.nombre)); const ing = sum(vs); const com = vs.length * (Number(d.comision) || 0); return `<div class="card"><div class="row between"><h3>${esc(d.nombre)}</h3><b>${money(d.precio)}</b></div><div class="small muted">${esc(d.tipo || '')}${d.link ? ` · <a href="${esc(d.link)}" target="_blank" rel="noopener">página</a>` : ''}</div>
+    <div class="kpis" style="margin:10px 0 0"><div class="kpi"><div class="l">Ventas</div><div class="v">${vs.length}</div></div><div class="kpi"><div class="l">Ganancia real</div><div class="v ${ing - ads - com >= 0 ? 'pos' : 'neg'}">${money(ing - ads - com)}</div></div></div>
+    <div class="small muted" style="margin-top:6px">Ingresos ${money(ing)} − anuncios ${money(ads)} − comisiones ${money(com)}${vs.length ? ` · costo de anuncio por venta: <b>${money(ads / vs.length)}</b>` : ''}</div>
+    <div class="btns"><button class="btn sm" data-venta="${p.id}">+ Venta</button><button class="btn sec sm" data-ads="${p.id}">+ Gasto en anuncios</button><button class="btn ghost sm" data-editprod="${p.id}">Editar</button></div></div>`; }).join('') : `<div class="empty">Aún no tienes productos. Toca <b>+</b> (Ruta Productos digitales).</div>`}
+    <button class="fab" data-addprod>+</button>`;
+  }
+  return `<h1>🏭 Negocios</h1><div class="chips">${tabs.map(t => `<button class="${S.neg === t[0] ? 'on' : ''}" data-neg="${t[0]}">${t[1]}</button>`).join('')}</div>${body}`;
+}
+const appFields = [{ k: 'nombre', l: 'Nombre de la app' }, { k: 'cliente', l: 'Cliente / para quién' }, { k: 'tipo', l: 'Tipo', type: 'select', opts: ['Cliente', 'Familia', 'Producto propio', 'Personal'], half: 1 }, { k: 'estado', l: 'Estado', type: 'select', opts: ['Idea', 'En desarrollo', 'Entregada', 'En uso', 'Pausada'], half: 1 }, { k: 'modelo', l: 'Modelo de cobro', type: 'select', opts: ['Instalación + mensualidad', 'Suscripción por usuario', 'Suscripción por escuela', 'Pago por evento', 'Pago único', 'Anuncios / compras en el juego', 'Personal (no se cobra)'] }, { k: 'sugInst', l: 'Sugerido: instalación', type: 'number', half: 1 }, { k: 'sugMens', l: 'Sugerido: mensual', type: 'number', half: 1 }, { k: 'acInst', l: 'Acordado: instalación', type: 'number', half: 1 }, { k: 'acMens', l: 'Acordado: mensual', type: 'number', half: 1 }, { k: 'dia', l: 'Día de cobro (1–31)', type: 'number', half: 1 }, { k: 'usuarios', l: 'Usuarios que pagan (si es suscripción)', type: 'number', half: 1 }, { k: 'nota', l: 'Nota', type: 'textarea' }];
+const proFields = [{ k: 'empresa', l: 'Empresa' }, { k: 'giro', l: 'Giro', ph: 'Taller de calzado', half: 1 }, { k: 'contacto', l: 'Contacto', half: 1 }, { k: 'tel', l: 'Teléfono / WhatsApp', type: 'tel', half: 1 }, { k: 'monto', l: 'Monto estimado', type: 'number', half: 1 }, { k: 'etapa', l: 'Etapa', type: 'select', opts: ETAPAS }, { k: 'necesidad', l: '¿Qué necesitan?', type: 'textarea' }, { k: 'accion', l: 'Próxima acción', ph: 'Mandar propuesta' }, { k: 'prox', l: 'Fecha de la próxima acción', type: 'date' }];
+const prodFields = [{ k: 'nombre', l: 'Nombre del producto' }, { k: 'tipo', l: 'Tipo', type: 'select', opts: ['Libro / guía PDF', 'Mini curso en video', 'Plantilla', 'Paquete de prompts', 'Imprimibles', 'Otro'] }, { k: 'precio', l: 'Precio (MXN)', type: 'number', def: 99, half: 1 }, { k: 'comision', l: 'Comisión por venta (aprox.)', type: 'number', def: 0, half: 1 }, { k: 'link', l: 'Link de la página o del pago' }, { k: 'nota', l: 'Nota', type: 'textarea' }];
+
+// ---------- Cobrar ----------
+function pendientesCobro() {
+  const mes = ym(today()), d = new Date().getDate();
+  const out = [];
+  DB.all('app').forEach(a => {
+    const x = a.data; if (!['En uso', 'Entregada'].includes(x.estado)) return;
+    const mens = Number(x.acMens) * (x.modelo && x.modelo.startsWith('Suscripción') ? Math.max(1, Number(x.usuarios) || 1) : 1);
+    if (mens > 0) {
+      const pagado = ingresos(m => m.ref === x.nombre && ym(m.fecha) === mes && /mensual|suscrip/i.test(m.concepto || ''));
+      if (!pagado.length) out.push({ k: 'mens', app: a, monto: mens, dia: Number(x.dia) || 1, late: d > (Number(x.dia) || 1), concepto: `Mensualidad ${mesLabel(mes)}` });
+    }
+    const inst = Number(x.acInst) || 0;
+    if (inst > 0) { const pag = cobradoApp(x.nombre, 'instal') + cobradoApp(x.nombre, 'anticipo'); if (pag < inst) out.push({ k: 'inst', app: a, monto: inst - pag, concepto: 'Instalación (saldo)' }); }
+  });
+  movs().filter(m => m.tipo === 'Ingreso' && m.estado === 'Pendiente').forEach(m => out.push({ k: 'mov', mov: m, monto: Number(m.monto) || 0, concepto: m.concepto }));
+  return out;
+}
+function vCobrar() {
+  const p = pendientesCobro();
+  return `<h1>🔔 Por cobrar</h1><p class="sub">Mensualidades de este mes, saldos de instalación e ingresos marcados como pendientes. Solo cuenta lo que pusiste como <b>acordado</b> en Negocios → Apps.</p>
+  ${p.length ? `<div class="card">${p.map((x, i) => `<div class="lrow"><div class="grow"><b>${esc(x.app ? x.app.data.nombre : (x.mov.ref || x.mov.fuente))}</b><div class="small muted">${esc(x.concepto)}${x.dia ? ` · día ${x.dia}` : ''}${x.late ? ' · <span style="color:var(--red)">ya pasó el día</span>' : ''}</div></div><div style="text-align:right"><b>${money(x.monto)}</b><br><button class="btn sm" style="margin-top:4px" data-pagado="${i}">Ya me pagó</button></div></div>`).join('')}</div><div class="small muted">Total: <b>${money(sum(p))}</b></div>`
+    : `<div class="empty">🎉 No tienes nada pendiente.<br>Si no ves tus apps aquí, ponles <b>precio acordado</b>, <b>día de cobro</b> y estado "En uso" en Negocios → Apps.</div>`}`;
+}
+
+// ---------- Metas ----------
+function vMetas() {
+  const ms = DB.all('meta');
+  const meta = Number(DB.conf('metaMensual', 0)) || 0;
+  return `<h1>🎯 Metas</h1><p class="sub">Tu meta mensual de ingresos y las metas grandes para las que estás juntando.</p>
+  <div class="card"><div class="row between"><div><h3>Meta de ingresos al mes</h3><div class="big">${meta ? money(meta) : '—'}</div></div><button class="btn sm" data-setmeta>Cambiar</button></div></div>
+  ${ms.length ? ms.map(m => { const d = m.data; const p = Math.min(100, Math.round((Number(d.actual) || 0) / Math.max(1, Number(d.objetivo) || 1) * 100)); return `<div class="card"><div class="row between"><h3>${esc(d.titulo)}</h3><span class="small muted">${d.fecha ? '📅 ' + esc(d.fecha) : ''}</span></div><div class="row" style="margin-top:8px"><div class="bar grow"><i style="width:${p}%"></i></div><b class="small">${p}%</b></div><div class="small muted">${money(d.actual)} de ${money(d.objetivo)}</div><div class="btns"><button class="btn sm" data-abonar="${m.id}">+ Abonar</button><button class="btn ghost sm" data-editmeta="${m.id}">Editar</button></div></div>`; }).join('') : `<div class="empty">Agrega una meta con <b>+</b> (ej. "Computadora nueva para editar", "Fondo de emergencia").</div>`}
+  <button class="fab" data-addmeta>+</button>`;
+}
+const metaFields = [{ k: 'titulo', l: 'Meta' }, { k: 'objetivo', l: 'Cuánto necesitas', type: 'number', half: 1 }, { k: 'actual', l: 'Cuánto llevas', type: 'number', def: 0, half: 1 }, { k: 'fecha', l: 'Para cuándo', type: 'date' }];
+
+// ================== MENÚ, AYUDA, IDEAS PARA LA APP ==================
+const AYUDA = {
+  rutas: 'Aquí están tus 3 rutas para aprender a ganar dinero. Entra a una ruta, luego a un nivel y luego a una lección. Cada lección tiene: explicación, botón para ver videos en YouTube, pasos para palomear y de dónde sale la información. Cuando palomeas todos los pasos, la lección queda completada.',
+  canal: 'Cada domingo abre YouTube Studio, copia tus suscriptores, horas de reproducción, vistas de Shorts y videos subidos, y toca + para guardarlos. Las barras te dicen cuánto te falta para monetizar.',
+  ideas: 'Tu banco de ideas. Cada idea pasa por etapas: Idea → Guion → Producción → Edición → Programado → Publicado. "Copiar prompt" te arma el texto para pegar en Claude con tu idea y tu personaje.',
+  radar: 'Cuando veas un video con muchas vistas, anótalo con sus vistas y los suscriptores de su canal. Si el multiplicador es 3× o más, el tema pegó: toca "Hacer mi versión" para mandarlo a Ideas.',
+  kit: 'Prompts listos para copiar a Claude, la biblia de tus personajes y las herramientas que vas a usar.',
+  resumen: 'El resumen de tu dinero del mes: lo que entra, lo que sale, lo que te deben y tu meta. Usa los botones de abajo para registrar rápido.',
+  movs: 'Todos tus ingresos y gastos. Toca uno para editarlo o borrarlo. Si algo todavía no te lo pagan, márcalo como "Pendiente" y aparece en Cobrar.',
+  negocios: 'Apps: tus apps con precio sugerido y acordado. Prospectos: empresas a las que les estás vendiendo. Productos: tus productos digitales y sus ventas.',
+  cobrar: 'La app revisa qué mensualidades de este mes no has registrado y qué saldos de instalación faltan. Cuando te paguen, toca "Ya me pagó" y se registra solo.',
+  metas: 'Pon tu meta mensual de ingresos (aparece en el Resumen) y metas de ahorro con su avance.'
+};
+function showHelp() {
+  openModal(`<h2>❓ ¿Cómo uso esta pantalla?</h2><p>${esc(AYUDA[S.view] || '')}</p><div class="box tip">Botón <b>+</b> (abajo a la derecha) = agregar. Menú <b>☰</b> = Ideas para la app, respaldos y cerrar sesión.</div><button class="btn full" id="ok">Entendido</button>`, m => m.querySelector('#ok').onclick = done);
+}
+function showMenu() {
+  openModal(`<h2>☰ Menú</h2><div class="menu">
+  <button class="mi" id="m-ideas">📝 Ideas para la app <span class="muted small">(errores, cambios, ideas)</span></button>
+  <button class="mi" id="m-exp">⬇️ Descargar respaldo de mis datos</button>
+  <button class="mi" id="m-imp">⬆️ Restaurar un respaldo</button>
+  ${DB.mode === 'cloud' && DB.localRead().length ? '<button class="mi" id="m-mig">☁️ Pasar mis datos del modo prueba a la nube</button>' : ''}
+  ${DB.mode === 'cloud' ? '<button class="mi" id="m-out">🚪 Cerrar sesión</button>' : ''}
+  </div><p class="small muted" style="margin-top:12px">Palanca v${VERSION} · ${DB.mode === 'cloud' ? 'Datos en la nube (privados, solo tu correo)' : 'Modo prueba: datos guardados solo en este dispositivo'}</p>`, m => {
+    m.querySelector('#m-ideas').onclick = () => { done(); setTimeout(showIdeasApp, 60); };
+    m.querySelector('#m-exp').onclick = exportar;
+    m.querySelector('#m-imp').onclick = importar;
+    m.querySelector('#m-mig') && (m.querySelector('#m-mig').onclick = migrar);
+    m.querySelector('#m-out') && (m.querySelector('#m-out').onclick = async () => { await DB.sb.auth.signOut(); location.reload(); });
+  });
+}
+function showIdeasApp() {
+  const ns = DB.all('nota').sort((a, b) => b.created_at.localeCompare(a.created_at));
+  const txt = () => 'Ideas para Palanca:\n' + DB.all('nota').map(n => `- [${n.data.tipo}] ${n.data.texto} (${n.data.fecha})`).join('\n');
+  openModal(`<h2>📝 Ideas para la app</h2><p class="small muted">Anota errores, cambios o ideas, y luego cópialos o mándamelos.</p>
+  <form id="fn"><div class="f2"><label class="f">Tipo<select name="tipo"><option>Idea</option><option>Cambio</option><option>Error</option></select></label><label class="f">Pantalla<input name="pant" value="${esc(S.view)}"></label></div><label class="f">¿Qué viste o qué quieres?<textarea name="texto"></textarea></label><button class="btn full">Agregar</button></form>
+  <div style="margin-top:12px">${ns.map(n => `<div class="lrow"><div class="grow"><span class="pill">${esc(n.data.tipo)}</span> <span class="small muted">${esc(n.data.fecha)} · ${esc(n.data.pant || '')}</span><div>${esc(n.data.texto)}</div></div><button class="btn ghost sm" data-delnota="${n.id}">✕</button></div>`).join('') || '<div class="small muted">Aún no hay notas.</div>'}</div>
+  <div class="btns"><button class="btn sec sm" id="cp">Copiar todo</button><a class="btn sec sm" style="text-decoration:none" id="wa" target="_blank" rel="noopener">WhatsApp</a><a class="btn sec sm" style="text-decoration:none" id="ml">Correo</a></div>`, m => {
+    m.querySelector('#wa').href = 'https://wa.me/?text=' + encodeURIComponent(txt());
+    m.querySelector('#ml').href = 'mailto:?subject=' + encodeURIComponent('Ideas para Palanca') + '&body=' + encodeURIComponent(txt());
+    m.querySelector('#cp').onclick = () => copy(txt());
+    m.querySelector('#fn').onsubmit = async e => { e.preventDefault(); const f = new FormData(e.target); if (!f.get('texto').trim()) return; await DB.add('nota', { tipo: f.get('tipo'), pant: f.get('pant'), texto: f.get('texto').trim(), fecha: today() }); done(); setTimeout(showIdeasApp, 60); };
+    m.querySelectorAll('[data-delnota]').forEach(b => b.onclick = async () => { await DB.del(b.dataset.delnota); done(); setTimeout(showIdeasApp, 60); });
+  });
+}
+function exportar() {
+  const blob = new Blob([JSON.stringify({ app: 'palanca', v: VERSION, fecha: new Date().toISOString(), items: DB.items }, null, 1)], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `palanca-respaldo-${today()}.json`; a.click(); toast('Respaldo descargado');
+}
+function importar() {
+  const i = document.createElement('input'); i.type = 'file'; i.accept = '.json,application/json';
+  i.onchange = async () => { try { const j = JSON.parse(await i.files[0].text()); const ids = new Set(DB.items.map(x => x.id)); let n = 0; for (const it of j.items || []) { if (ids.has(it.id)) continue; await DB.add(it.tipo, it.data); n++; } toast(`Restaurados ${n} registros`); done(); render(); } catch (e) { toast('Ese archivo no es un respaldo válido'); } };
+  i.click();
+}
+async function migrar() {
+  const loc = DB.localRead(); const hasApps = DB.all('app').length > 0; let n = 0;
+  for (const it of loc) { if (it.tipo === 'config' && it.data.k === 'seeded') continue; if (hasApps && it.tipo === 'app' && it.data._seed) continue; await DB.add(it.tipo, it.data); n++; }
+  try { localStorage.removeItem(LS_KEY); } catch (e) { } toast(`Pasé ${n} registros a la nube ☁️`); done(); render();
+}
+
+// ================== RENDER ==================
+function render() {
+  document.body.dataset.sec = S.sec;
+  document.querySelectorAll('.secsw button').forEach(b => b.classList.toggle('on', b.dataset.s === S.sec));
+  if (!NAVS[S.sec].some(n => n[0] === S.view)) S.view = NAVS[S.sec][0][0];
+  $('nav.bottom').innerHTML = NAVS[S.sec].map(n => `<button class="${n[0] === S.view ? 'on' : ''}" data-nav="${n[0]}"><span>${n[1]}</span>${n[2]}</button>`).join('');
+  const V = { rutas: vRutas, canal: vCanal, ideas: vIdeas, radar: vRadar, kit: vKit, resumen: vResumen, movs: vMovs, negocios: vNegocios, cobrar: vCobrar, metas: vMetas };
+  $('main').innerHTML = V[S.view]();
+}
+
+// Un solo manejador de clics para todo
+document.addEventListener('click', async e => {
+  const t = e.target.closest('[data-nav],[data-s],[data-ruta],[data-nivel],[data-lec],[data-paso],[data-done],[data-undone],[data-up],[data-nextnivel],[data-go],[data-canalsel],[data-addcanal],[data-editcanal],[data-idf],[data-addidea],[data-editidea],[data-avanza],[data-ideaprompt],[data-addviral],[data-editviral],[data-viral2idea],[data-kit],[data-kitcat],[data-copyprompt],[data-addpj],[data-editpj],[data-copydesc],[data-addmov],[data-editmov],[data-movf],[data-addprofe],[data-setmeta],[data-neg],[data-addapp],[data-editapp],[data-cobrarapp],[data-pf],[data-addpro],[data-editpro],[data-pro2app],[data-addprod],[data-editprod],[data-venta],[data-ads],[data-pagado],[data-addmeta],[data-editmeta],[data-abonar]');
+  if (!t) return;
+  const D = t.dataset;
+  if (D.nav) return go(S.sec, D.nav);
+  if (D.s) return go(D.s, NAVS[D.s][0][0]);
+  if (D.go) return go(S.sec, D.go);
+  if (D.up !== undefined) return upLevel();
+  if (D.ruta) return deeper(() => S.ruta = D.ruta);
+  if (D.nivel !== undefined) return deeper(() => S.nivel = +D.nivel);
+  if (D.lec) { if (D.swap !== undefined) { S.lec = D.lec; render(); return scrollTo(0, 0); } return deeper(() => S.lec = D.lec); }
+  if (D.nextnivel !== undefined) { S.nivel++; S.lec = null; render(); return scrollTo(0, 0); }
+  if (D.paso !== undefined) { const r = curRuta(); const l = r.niveles[S.nivel].lecciones.find(x => x.id === S.lec); return togglePaso(l, +D.paso); }
+  if (D.done !== undefined || D.undone !== undefined) { const l = curRuta().niveles[S.nivel].lecciones.find(x => x.id === S.lec); return setDone(l, D.done !== undefined); }
+  // canal
+  if (D.canalsel) { S.canalSel = D.canalsel; return render(); }
+  if (D.addcanal !== undefined) return form('Registro del canal', canalFields, { canal: S.canalSel || DB.all('canal')[0]?.data.canal || 'Mi canal' }, o => DB.add('canal', o));
+  if (D.editcanal) { const id = D.editcanal; form('Editar registro', canalFields, DB.get(id).data, o => DB.upd(id, o), '<button class="btn red" type="button" id="delx">Borrar</button>'); $('#delx').onclick = () => { done(); setTimeout(() => confirmBox('Se borra este registro.', () => DB.del(id)), 50); }; return; }
+  // ideas
+  if (D.idf) { S.idf = D.idf; return render(); }
+  if (D.addidea !== undefined) return form('Nueva idea', ideaFields(), { estado: 'Idea', formato: 'Canción' }, o => { if (!o.titulo) { toast('Ponle título'); return false; } return DB.add('idea', o); });
+  if (D.editidea) { const id = D.editidea; form('Editar idea', ideaFields(), DB.get(id).data, o => DB.upd(id, o), '<button class="btn red" type="button" id="delx">Borrar</button>'); $('#delx').onclick = () => { done(); setTimeout(() => confirmBox('Se borra esta idea.', () => DB.del(id)), 50); }; return; }
+  if (D.avanza) { const it = DB.get(D.avanza); const k = ESTADOS.indexOf(it.data.estado); await DB.upd(it.id, { ...it.data, estado: ESTADOS[Math.min(k + 1, ESTADOS.length - 1)] }); toast('→ ' + ESTADOS[k + 1]); return render(); }
+  if (D.ideaprompt) return copy(ideaPrompt(DB.get(D.ideaprompt).data), 'Prompt copiado. Pégalo en Claude ✔');
+  // radar
+  if (D.addviral !== undefined) return form('Anotar video viral', viralFields, { fecha: '' }, o => { if (!o.titulo) { toast('Ponle título'); return false; } return DB.add('viral', o); });
+  if (D.editviral) { const id = D.editviral; form('Editar', viralFields, DB.get(id).data, o => DB.upd(id, o), '<button class="btn red" type="button" id="delx">Borrar</button>'); $('#delx').onclick = () => { done(); setTimeout(() => confirmBox('Se borra este video del radar.', () => DB.del(id)), 50); }; return; }
+  if (D.viral2idea) { const v = DB.get(D.viral2idea).data; await DB.add('idea', { titulo: 'Mi versión: ' + v.titulo, formato: 'Canción', estado: 'Idea', notas: `Inspirado en: ${v.link || v.titulo}\n¿Por qué pegó? ${v.porque || ''}` }); toast('Mandado a Ideas 💡'); return; }
+  // kit
+  if (D.kit) { S.kit = D.kit; saveNav(); return render(); }
+  if (D.kitcat) { S.kitCat = D.kitcat; return render(); }
+  if (D.copyprompt !== undefined) return copy(PROMPTS[+D.copyprompt].p, 'Prompt copiado. Pégalo en Claude ✔');
+  if (D.addpj !== undefined) return form('Nuevo personaje', pjFields, {}, o => { if (!o.nombre) { toast('Ponle nombre'); return false; } return DB.add('personaje', o); });
+  if (D.editpj) { const id = D.editpj; form('Editar personaje', pjFields, DB.get(id).data, o => DB.upd(id, o), '<button class="btn red" type="button" id="delx">Borrar</button>'); $('#delx').onclick = () => { done(); setTimeout(() => confirmBox('Se borra este personaje.', () => DB.del(id)), 50); }; return; }
+  if (D.copydesc) return copy(DB.get(D.copydesc).data.desc || '', 'Descripción copiada ✔');
+  // dinero
+  if (D.addmov) return addMov(D.addmov);
+  if (D.editmov) return addMov(null, {}, D.editmov);
+  if (D.movf) { S.movf = D.movf; return render(); }
+  if (D.addprofe !== undefined) return addMov('Ingreso', { fuente: 'Profe', concepto: 'Quincena', estado: 'Cobrado' });
+  if (D.setmeta !== undefined) return form('Meta mensual de ingresos', [{ k: 'v', l: 'Monto (MXN)', type: 'number' }], { v: DB.conf('metaMensual', '') }, o => DB.setConf('metaMensual', o.v));
+  if (D.neg) { S.neg = D.neg; saveNav(); return render(); }
+  if (D.addapp !== undefined) return form('Nueva app', appFields, { tipo: 'Cliente', estado: 'En desarrollo', modelo: 'Instalación + mensualidad' }, o => { if (!o.nombre) { toast('Ponle nombre'); return false; } return DB.add('app', o); });
+  if (D.editapp) { const id = D.editapp; form('Editar app', appFields, DB.get(id).data, o => DB.upd(id, o), '<button class="btn red" type="button" id="delx">Borrar</button>'); $('#delx').onclick = () => { done(); setTimeout(() => confirmBox('Se borra esta app (sus cobros quedan en Movimientos).', () => DB.del(id)), 50); }; return; }
+  if (D.cobrarapp) { const a = DB.get(D.cobrarapp).data; const f = a.tipo === 'Producto propio' ? 'Apps' : 'Apps'; return addMov('Ingreso', { fuente: f, ref: a.nombre, concepto: a.acMens ? `Mensualidad ${mesLabel(ym(today()))}` : 'Instalación', monto: a.acMens || a.acInst || '', estado: 'Cobrado' }); }
+  if (D.pf) { S.pf = D.pf; return render(); }
+  if (D.addpro !== undefined) return form('Nuevo prospecto', proFields, { etapa: 'Contactar' }, o => { if (!o.empresa) { toast('Pon la empresa'); return false; } return DB.add('prospecto', o); });
+  if (D.editpro) { const id = D.editpro; form('Editar prospecto', proFields, DB.get(id).data, o => DB.upd(id, o), '<button class="btn red" type="button" id="delx">Borrar</button>'); $('#delx').onclick = () => { done(); setTimeout(() => confirmBox('Se borra este prospecto.', () => DB.del(id)), 50); }; return; }
+  if (D.pro2app) { const p = DB.get(D.pro2app).data; await DB.add('app', { nombre: p.necesidad ? `${p.empresa}` : p.empresa, cliente: p.empresa + (p.contacto ? ' (' + p.contacto + ')' : ''), tipo: 'Cliente', estado: 'En desarrollo', modelo: 'Instalación + mensualidad', sugInst: p.monto || '', sugMens: '', acInst: p.monto || '', acMens: '', dia: '', nota: p.necesidad || '' }); S.neg = 'apps'; toast('Agregado a Apps ✔'); return render(); }
+  if (D.addprod !== undefined) return form('Nuevo producto digital', prodFields, { precio: 99 }, o => { if (!o.nombre) { toast('Ponle nombre'); return false; } return DB.add('producto', o); });
+  if (D.editprod) { const id = D.editprod; form('Editar producto', prodFields, DB.get(id).data, o => DB.upd(id, o), '<button class="btn red" type="button" id="delx">Borrar</button>'); $('#delx').onclick = () => { done(); setTimeout(() => confirmBox('Se borra este producto (sus ventas quedan en Movimientos).', () => DB.del(id)), 50); }; return; }
+  if (D.venta) { const p = DB.get(D.venta).data; return form('Registrar venta: ' + p.nombre, [{ k: 'n', l: '¿Cuántas ventas?', type: 'number', def: 1, half: 1 }, { k: 'fecha', l: 'Fecha', type: 'date', def: today(), half: 1 }], {}, async o => { const n = Math.max(1, Number(o.n) || 1); for (let i = 0; i < n; i++) await DB.add('mov', { tipo: 'Ingreso', fuente: 'Productos digitales', ref: p.nombre, concepto: 'Venta ' + p.nombre, monto: Number(p.precio) || 0, fecha: o.fecha, estado: 'Cobrado' }); toast(`${n} venta(s) registrada(s) ✔`); }); }
+  if (D.ads) { const p = DB.get(D.ads).data; return addMov('Gasto', { fuente: 'Publicidad', ref: p.nombre, concepto: 'Anuncios ' + p.nombre, estado: 'Pagado' }); }
+  if (D.pagado !== undefined) {
+    const x = pendientesCobro()[+D.pagado]; if (!x) return;
+    if (x.k === 'mov') { const it = DB.get(x.mov.id); await DB.upd(it.id, { ...it.data, estado: 'Cobrado' }); }
+    else await DB.add('mov', { tipo: 'Ingreso', fuente: 'Apps', ref: x.app.data.nombre, concepto: x.k === 'mens' ? x.concepto : 'Instalación', monto: x.monto, fecha: today(), estado: 'Cobrado' });
+    toast('¡Cobrado! 💰'); return render();
+  }
+  if (D.addmeta !== undefined) return form('Nueva meta', metaFields, {}, o => { if (!o.titulo) { toast('Ponle nombre'); return false; } return DB.add('meta', o); });
+  if (D.editmeta) { const id = D.editmeta; form('Editar meta', metaFields, DB.get(id).data, o => DB.upd(id, o), '<button class="btn red" type="button" id="delx">Borrar</button>'); $('#delx').onclick = () => { done(); setTimeout(() => confirmBox('Se borra esta meta.', () => DB.del(id)), 50); }; return; }
+  if (D.abonar) { const it = DB.get(D.abonar); return form('Abonar a: ' + it.data.titulo, [{ k: 'm', l: 'Monto', type: 'number' }], {}, o => DB.upd(it.id, { ...it.data, actual: (Number(it.data.actual) || 0) + (Number(o.m) || 0) })); }
+});
+
+// ================== LOGIN Y ARRANQUE ==================
+function showLogin(msg) {
+  $('#app').classList.add('hidden');
+  const L = $('#login'); L.classList.remove('hidden');
+  L.innerHTML = `<div class="login"><div style="text-align:center;margin-bottom:16px">${LOGO}<h1 style="margin-top:6px">Palanca</h1><p class="sub">Aprende, crea y cobra. Solo para Nacho.</p></div>
+  <div class="card"><form id="lf"><label class="f">Correo<input name="email" type="email" value="${EMAIL}" autocomplete="username"></label><label class="f">Contraseña<input name="pass" type="password" autocomplete="current-password"></label>
+  ${msg ? `<div class="box ojo">${esc(msg)}</div>` : ''}<button class="btn full">Entrar</button></form>
+  <button class="btn ghost full" style="margin-top:8px" id="olv">Olvidé mi contraseña</button></div></div>`;
+  $('#lf').onsubmit = async e => {
+    e.preventDefault(); const f = new FormData(e.target);
+    const { data, error } = await DB.sb.auth.signInWithPassword({ email: f.get('email'), password: f.get('pass') });
+    if (error) return showLogin('No se pudo entrar: revisa correo y contraseña.');
+    DB.user = data.user; start();
+  };
+  $('#olv').onclick = async () => { const { error } = await DB.sb.auth.resetPasswordForEmail(EMAIL, { redirectTo: location.href.split('#')[0] }); toast(error ? 'No se pudo enviar' : 'Te mandé un correo para cambiarla'); };
+}
+async function start() {
+  $('#login').classList.add('hidden'); $('#app').classList.remove('hidden');
+  if (DB.mode === 'local') $('#banner').classList.remove('hidden');
+  await DB.load(); await seedIfNeeded(); render();
+}
+const LOGO = `<svg viewBox="0 0 64 64" width="56" height="56"><rect width="64" height="64" rx="16" fill="#151b24"/><path d="M14 42 L50 24" stroke="#f5b942" stroke-width="5" stroke-linecap="round"/><path d="M32 33 L24 50 H40 Z" fill="#8b7cf6"/><circle cx="48" cy="16" r="7" fill="#34d399"/><text x="48" y="19.5" font-size="9" font-weight="900" text-anchor="middle" fill="#06281c">$</text></svg>`;
+(async function boot() {
+  document.querySelector('.logo').insertAdjacentHTML('afterbegin', LOGO.replace('width="56" height="56"', ''));
+  $('#help').onclick = showHelp; $('#menu').onclick = showMenu;
+  await DB.init();
+  if (DB.mode === 'cloud') {
+    DB.sb.auth.onAuthStateChange((ev, session) => { if (ev === 'PASSWORD_RECOVERY') { const p = prompt('Escribe tu nueva contraseña'); if (p) DB.sb.auth.updateUser({ password: p }).then(() => toast('Contraseña cambiada ✔')); } });
+    if (!DB.user) return showLogin();
+  }
+  start();
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => { });
+})();
+</script>
+</body>
+</html>
