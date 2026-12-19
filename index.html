@@ -871,6 +871,157 @@ HERRAMIENTAS.push(
   { t: 'Meta Business Suite', u: 'https://business.facebook.com', p: 'Tu página de Facebook, Instagram y anuncios.' }
 );
 
+// ============ RUTA: INVERSIONES Y BOLSA (GBM, Actinver, Bitso, CETES) ============
+// Educación financiera, NO asesoría: la app nunca dice qué comprar ni opera por nadie.
+F.cetesSub = ['Rankia: tasas de la subasta de Cetes del 10 dic 2026', 'https://www.rankia.mx/noticias/cetes/7585921-aguinaldo-2026-si-metes-10-000-cetes-28-dias-ganas-48-ano-cerca-696'];
+F.cetesNmas = ['N+: cómo rinden los Cetes y recorte de Banxico (nov 2026)', 'https://www.nmas.com.mx/economia/finanzas-personales/como-invertir-mi-aguinaldo-cetes-cuanto-dinero-juntaras-para-navidad-2026/'];
+F.cetesGob = ['Gobierno de México: Aprende a invertir en Cetesdirecto (PDF)', 'https://www.gob.mx/cms/uploads/attachment/file/755268/Aprende_a_Invertir_cetesdirecto.pdf'];
+F.cetesExp = ['Expansión: Cetesdirecto cumple 16 años (nov 2026)', 'https://expansion.mx/finanzas-personales/2026/11/26/cetesdirecto-cumple-16-anos-con-3-millones-clientes'];
+F.bonos = ['J2T: bonos gubernamentales en México', 'https://j2t.com/es/solutions/blogview/bonos-gubernamentales-mexico/'];
+F.gbmApp = ['App Store: GBM+ (Smart Cash, Trading, Trading Global)', 'https://apps.apple.com/sv/app/gbm/id421575835'];
+F.gbmWeb = ['GBM: niveles de servicio (Plus, Personal, Premium)', 'https://gbm.com/?pass=1'];
+F.gbmCom = ['Global66: brokers para invertir desde México 2026 (comisiones GBM+)', 'https://www.global66.com/blog/?p=23745'];
+F.actRank = ['Rankia: Actinver Trade (antes Bursanet)', 'https://www.rankia.mx/blog/como-comenzar-invertir-bolsa/4622737-como-abrir-cuenta-bursanet'];
+F.actFin = ['Finantres: Actinver opiniones y comisiones', 'https://finantres.mx/actinver-opiniones'];
+F.actVs = ['Rankia: Actinver Trade vs GBM 2026', 'https://www.rankia.mx/blog/como-comenzar-invertir-bolsa/6351485-comparativa-bursanet-vs-gbm'];
+F.actGuia = ['Actinver: Guía de servicios de inversión (comisiones oficiales)', 'https://www.actinver.com/documents/d/actinver/guia-de-servicios-de-inversion'];
+F.bitsoReg = ['Finantres: ¿Está regulado Bitso?', 'https://finantres.mx/bitso-esta-regulado/'];
+F.bitsoCom = ['Guía de Trader: exchanges cripto en México 2026 (comisiones Bitso)', 'https://www.guiadetrader.com/blog/mejores-exchanges-crypto-mexico-2026'];
+F.bitsoRank = ['Rankia: análisis de Bitso', 'https://www.rankia.mx/blog/criptomonedas/6674567-analisis-bitso-todo-que-necesitas-saber-esta-plataforma-mexico'];
+F.criptoLey = ['Mercado Pago: regulación cripto en México 2026', 'https://www.mercadopago.com.mx/blog/regulacion-criptomonedas-mexico'];
+F.isr129 = ['Ley del ISR, artículo 129 (10% acciones en bolsa)', 'https://mexico.justia.com/federales/leyes/ley-del-impuesto-sobre-la-renta/titulo-iv/capitulo-iv/seccion-ii/'];
+F.gbmImp = ['GBM Academy: inversiones e impuestos en México', 'https://gbm.com/media/the-academy/inversiones-e-impuestos-en-mexico/'];
+F.isrDecl = ['IDC Online: cómo pagar impuestos de una inversión en acciones', 'https://idconline.mx/fiscal-contable/2025/03/03/como-pagar-impuestos-de-una-inversion-en-acciones'];
+F.criptoImp = ['Rankia: fiscalidad de las criptomonedas en México', 'https://www.rankia.mx/blog/criptomonedas/6853176-fiscalidad-criptomonedas-mexico-impuestos-obligaciones-sanciones'];
+F.condusef = ['CONDUSEF: educación financiera y alertas de fraude', 'https://www.condusef.gob.mx/'];
+F.edu = ['Conceptos generales de educación financiera', ''];
+
+const AVISO_INV = '<div class="box ojo" style="margin-top:0">⚠️ Esto es <b>educación financiera</b>, no asesoría. No soy asesor financiero autorizado. Ni esta app ni Claude te dicen qué comprar: te dan información para que tú decidas. Las comisiones y tasas cambian; revísalas siempre en la app de cada plataforma antes de operar.</div>';
+
+const NIVELES_INV = [
+{ n: 0, t: 'Antes de invertir', d: 'Lo básico, tu colchón y cómo no caer en fraudes.', ico: '🧭', lecciones: [
+  { id: 'i0l1', t: '¿Qué es invertir? (para dummies)', min: 8, vid: 'qué es invertir explicado fácil interés compuesto',
+    txt: AVISO_INV + `<p>Invertir es <b>poner tu dinero a trabajar</b> para que crezca más que la inflación, que es lo que suben los precios cada año.</p>
+<ul><li><b>Rendimiento:</b> lo que ganas.</li><li><b>Riesgo:</b> la posibilidad de perder o de que el valor suba y baje. <b>A más rendimiento posible, más riesgo.</b></li><li><b>Plazo:</b> cuánto tiempo puedes dejar el dinero sin tocarlo.</li><li><b>Interés compuesto:</b> ganas sobre lo que ya ganaste. Con años de por medio, es lo que hace crecer el dinero de verdad.</li><li><b>Diversificar:</b> no poner todo en una sola cosa.</li></ul>
+<p>Del más seguro al más riesgoso: <b>CETES</b> → <b>fondos y ETFs</b> → <b>acciones individuales</b> → <b>trading de corto plazo</b> → <b>cripto</b>.</p>`,
+    pasos: ['Entendí rendimiento, riesgo y plazo', 'Entendí por qué conviene diversificar', 'Ubiqué cada tipo de inversión de menos a más riesgoso'], fuentes: [F.edu] },
+  { id: 'i0l2', t: 'Primero lo primero: tu colchón', min: 6, vid: 'fondo de emergencia antes de invertir',
+    txt: `<ol><li><b>Fondo de emergencia:</b> de 3 a 6 meses de gastos en algo seguro y disponible (por ejemplo CETES a 28 días o BONDDIA).</li><li><b>Deudas caras primero:</b> si una tarjeta te cobra intereses altos, pagarla "rinde" más que casi cualquier inversión.</li><li><b>Solo invierte en bolsa o cripto dinero que no vayas a necesitar</b> en los próximos años.</li><li><b>Nunca inviertas con dinero prestado.</b></li></ol>`,
+    pasos: ['Calculé cuánto gastamos al mes', 'Definí la meta del fondo de emergencia', 'Revisé si tenemos deudas con intereses altos'], fuentes: [F.edu] },
+  { id: 'i0l3', t: 'Tu perfil de inversionista', min: 5, vid: 'perfil de inversionista conservador moderado agresivo',
+    txt: `<ul><li><b>Conservador:</b> no soporta ver números rojos. Casi todo en CETES y deuda.</li><li><b>Moderado:</b> acepta subidas y bajadas por ganar más a varios años. Una mezcla de CETES y ETFs.</li><li><b>Agresivo:</b> acepta perder bastante en el corto plazo buscando más rendimiento. Más acciones, algo de cripto.</li></ul><p>Cada plataforma te hace un cuestionario de perfil al abrir la cuenta. Contéstalo con honestidad.</p>`,
+    pasos: ['Definí mi perfil', 'Escribí para qué invierto (meta) y a cuántos años'], fuentes: [F.edu] },
+  { id: 'i0l4', t: 'Cómo no caer en fraudes', min: 6, vid: 'fraudes de inversión cómo identificarlos México CONDUSEF',
+    txt: `<p><b>Señales de fraude:</b></p><ul><li>Te <b>garantizan</b> rendimientos altos ("gana 10% al mes seguro").</li><li>Te presionan: "solo hoy", "quedan pocos lugares".</li><li>"Gurús" en redes que piden que les mandes dinero o que les des tu contraseña.</li><li>Plataformas que no aparecen como autorizadas en México.</li><li>Te pagan por traer a más gente.</li></ul>
+<p><b>Regla de oro:</b> usa solo plataformas autorizadas (GBM, Actinver y Bitso están reguladas en México) y <b>nunca compartas tus contraseñas ni códigos</b>.</p>`,
+    pasos: ['Me sé las 5 señales de fraude', 'Activé la verificación en 2 pasos en mis apps de inversión'], fuentes: [F.condusef, F.bitsoReg] }
+]},
+{ n: 1, t: 'Ahorro seguro: CETES', d: 'Deuda del gobierno, desde $100 y con bajo riesgo.', ico: '🏦', lecciones: [
+  { id: 'i1l1', t: '¿Qué son los CETES?', min: 7, vid: 'qué son los CETES cómo funcionan',
+    txt: `<p>Los CETES son <b>préstamos que le haces al gobierno</b>, y te los paga con intereses. Son de lo más seguro que hay en México.</p>
+<ul><li><b>Plazos:</b> 28, 91, 182, 364 y 728 días.</li><li><b>La tasa sale cada semana</b> en la subasta del Banco de México. En la subasta del 10 dic 2026 quedaron en <b>6.20% a 28 días</b>, 6.45% a 91, 6.67% a 182 y <b>6.88% a 364 días</b>.</li><li><b>Cómo se calcula:</b> capital × tasa × días ÷ 360. Con 6.20%, cada $10,000 ganan unos $1.72 al día, antes de impuestos.</li><li>La tendencia de las tasas es a la baja: Banxico bajó su tasa a 6.25% en noviembre de 2026.</li></ul>`,
+    pasos: ['Entendí qué es un CETE', 'Calculé cuánto ganaría $10,000 a 28 días', 'Revisé la tasa de esta semana'], fuentes: [F.cetesSub, F.cetesNmas, F.bonos] },
+  { id: 'i1l2', t: 'Cetesdirecto paso a paso', min: 10, vid: 'cetesdirecto cómo abrir cuenta e invertir paso a paso',
+    txt: `<p>Cetesdirecto es la <b>plataforma del gobierno</b> para comprar CETES <b>sin intermediarios ni comisiones</b>, desde <b>$100</b>.</p>
+<ol><li>Entra a cetesdirecto.com o baja su app y abre tu cuenta (INE, CURP, RFC, CLABE de tu banco).</li><li>Deposita por SPEI desde tu banco.</li><li>Elige instrumento y plazo: <b>BONDDIA</b> (disponible diario), CETES de 1, 3 o 6 meses, etc.</li><li>Activa la <b>reinversión automática</b> si no vas a usar el dinero.</li></ol>`,
+    pasos: ['Abrí o revisé mi cuenta de Cetesdirecto', 'Hice mi primera compra (aunque sea de $100)', 'Activé la reinversión automática'], fuentes: [F.cetesExp, F.cetesGob] },
+  { id: 'i1l3', t: 'CETES dentro de GBM y Actinver', min: 5, vid: 'GBM smart cash cetes explicado',
+    txt: `<ul><li><b>GBM:</b> su opción <b>Smart Cash</b> invierte tu ahorro en CETES y bonos del gobierno, sin costos administrativos ni comisiones y con disponibilidad diaria.</li><li><b>Actinver Trade:</b> también ofrece CETES y reportos dentro de la misma cuenta.</li></ul><p>Ventaja: tienes tu ahorro seguro y tus acciones en la misma app. Desventaja: revisa si la tasa es igual que en Cetesdirecto.</p>`,
+    pasos: ['Revisé Smart Cash en GBM', 'Comparé la tasa con Cetesdirecto'], fuentes: [F.gbmApp, F.actRank] }
+]},
+{ n: 2, t: 'La bolsa: acciones, ETFs y FIBRAs', d: 'Qué compras cuando compras en la bolsa.', ico: '📈', lecciones: [
+  { id: 'i2l1', t: 'Acciones, BMV, BIVA y el SIC', min: 8, vid: 'qué es una acción y cómo funciona la bolsa mexicana de valores',
+    txt: `<ul><li><b>Acción:</b> un pedacito de una empresa. Si la empresa crece, tu acción suele valer más.</li><li><b>BMV y BIVA:</b> las dos bolsas de México, donde se compran y venden.</li><li><b>SIC (Sistema Internacional de Cotizaciones):</b> te deja comprar acciones de empresas extranjeras (Apple, Amazon…) desde México y en pesos.</li><li><b>Dividendo:</b> parte de las ganancias que algunas empresas reparten a sus accionistas.</li><li><b>Acciones fraccionadas:</b> comprar un pedazo de acción en vez de una entera. GBM las ofrece en el mercado de EE. UU. desde $20 pesos.</li></ul>`,
+    pasos: ['Entendí qué es una acción', 'Sé la diferencia entre BMV/BIVA y el SIC', 'Entendí qué es un dividendo'], fuentes: [F.gbmApp, F.edu] },
+  { id: 'i2l2', t: 'ETFs: una canasta en una sola compra', min: 7, vid: 'qué es un ETF explicado fácil México',
+    txt: `<p>Un <b>ETF</b> es un fondo que se compra como si fuera una acción, pero adentro trae <b>muchas empresas</b>. Por ejemplo, uno que copia un índice (como el S&P 500 o el IPC de México) te da un pedacito de las empresas de ese índice.</p><ul><li>✅ Diversificas con una sola compra.</li><li>✅ Suelen tener comisiones de administración bajas.</li><li>⚠️ También suben y bajan; solo que no dependen de una sola empresa.</li></ul><p>Para el largo plazo, muchos inversionistas usan ETFs de índices como base y las acciones individuales como complemento.</p>`,
+    pasos: ['Entendí qué es un ETF', 'Busqué en mi app 2 ETFs de índices y leí su descripción'], fuentes: [F.edu] },
+  { id: 'i2l3', t: 'FIBRAs y fondos de inversión', min: 6, vid: 'qué son las FIBRAS México explicado',
+    txt: `<ul><li><b>FIBRAs:</b> te hacen dueño de un pedacito de inmuebles (centros comerciales, naves industriales, oficinas) y suelen repartir rentas.</li><li><b>Fondos de inversión:</b> un administrador profesional decide qué comprar; tú compras partes del fondo. Hay de deuda (más seguros) y de renta variable (acciones).</li></ul>`,
+    pasos: ['Entendí qué es una FIBRA', 'Entendí la diferencia entre un fondo de deuda y uno de renta variable'], fuentes: [F.edu] },
+  { id: 'i2l4', t: 'Cómo leer la ficha de una acción', min: 8, vid: 'cómo analizar una acción para principiantes',
+    txt: `<ul><li><b>Precio y variación:</b> cuánto cuesta hoy y cuánto subió o bajó.</li><li><b>Volumen:</b> cuántas se compraron y vendieron. Mucho volumen = fácil de comprar y vender.</li><li><b>Capitalización:</b> cuánto vale toda la empresa.</li><li><b>P/U (precio/utilidad):</b> cuántos años de ganancias "pagas" al comprarla. Sirve para comparar empresas del mismo sector.</li><li><b>Máximo y mínimo de 52 semanas:</b> dónde ha estado en el último año.</li></ul>`,
+    pasos: ['Abrí la ficha de una empresa en mi app', 'Identifiqué las 5 cifras'], tip: 'En Kit → Prompts → Inversiones está "Explícame esta acción": le pegas la ficha a Claude y te la explica sin decirte si comprar.', fuentes: [F.edu] },
+  { id: 'i2l5', t: 'Tipos de órdenes', min: 6, vid: 'orden a mercado orden limitada stop loss explicado',
+    txt: `<ul><li><b>A mercado:</b> compras o vendes ya, al precio que haya.</li><li><b>Limitada:</b> pones el precio máximo de compra (o mínimo de venta). Solo se ejecuta si el precio llega ahí. <b>Es la más recomendable para empezar.</b></li><li><b>Stop loss:</b> vende automáticamente si el precio baja a cierto nivel, para limitar tu pérdida.</li><li><b>Take profit:</b> vende automáticamente si sube a tu objetivo.</li></ul>`,
+    pasos: ['Entendí la diferencia entre orden a mercado y limitada', 'Entendí para qué sirve un stop loss'], fuentes: [F.edu] }
+]},
+{ n: 3, t: 'Las plataformas: GBM, Actinver y Bitso', d: 'Para qué sirve cada una, cuánto cobran y cómo usarlas juntas.', ico: '📱', lecciones: [
+  { id: 'i3l1', t: 'GBM', min: 8, vid: 'GBM tutorial cómo comprar acciones paso a paso',
+    txt: `<ul><li>Casa de bolsa autorizada; se puede invertir <b>desde $100</b>.</li><li><b>Smart Cash</b> (CETES y bonos), <b>Trading</b> (acciones, ETFs y fondos de México y del SIC) y <b>Trading Global</b> (más de 4,000 instrumentos de EE. UU., con acciones fraccionadas desde $20).</li><li>Niveles: <b>Plus</b> sin monto mínimo, <b>Personal</b> desde $300,000 y <b>Premium</b> desde $2 millones.</li><li><b>Comisiones:</b> varían por producto. Una comparativa de 2026 reporta entre 0.10 y 0.15 USD por operación en acciones y ETFs de EE. UU. <b>Revisa siempre la tabla actual dentro de la app.</b></li></ul>`,
+    pasos: ['Revisé mi nivel en GBM', 'Encontré la tabla de comisiones en la app', 'Hice una orden limitada de práctica (monto pequeño)'], fuentes: [F.gbmApp, F.gbmWeb, F.gbmCom] },
+  { id: 'i3l2', t: 'Actinver Trade (antes Bursanet)', min: 8, vid: 'Actinver Trade tutorial',
+    txt: `<ul><li>Era <b>Bursanet</b> y desde agosto de 2025 se llama <b>Actinver Trade</b>. Es casa de bolsa regulada por la CNBV.</li><li>Ofrece acciones, ETFs, fondos, FIBRAs y CETES.</li><li><b>Comisiones publicadas:</b> en acciones van de 0.25% (operaciones de hasta $1 millón) a 0.10% (más de $10 millones), más IVA. Según su página no cobra apertura, anualidad, saldo mínimo ni custodia.</li><li>Una ventaja que mencionan las comparativas: facilita el formato fiscal <b>W-8BEN</b> sin costo para acciones de EE. UU.</li></ul>`,
+    ojo: 'Actinver también tiene servicios asesorados (banca patrimonial) con cuotas y comisiones mínimas distintas. Revisa en qué tipo de cuenta estás.',
+    pasos: ['Confirmé que la cuenta es Actinver Trade (no asesorada)', 'Revisé la Guía de servicios de inversión', 'Revisé si firmé el W-8BEN'], fuentes: [F.actRank, F.actFin, F.actVs, F.actGuia] },
+  { id: 'i3l3', t: 'Bitso (cripto)', min: 10, vid: 'Bitso tutorial cómo comprar bitcoin México',
+    txt: `<ul><li>La plataforma cripto más grande de México. Su parte regulada opera a través de <b>Nvio Pagos México</b>, una institución de fondos de pago autorizada.</li><li>Las criptomonedas <b>no son moneda de curso legal</b> en México, aunque comprarlas y venderlas no está prohibido.</li><li><b>Depósitos y retiros por SPEI sin costo</b> en pesos.</li><li><b>Comisiones:</b> en la compra simple de la app van de 0.65% a 1.1%. En <b>Bitso Alpha</b> (interfaz pro) son más bajas: 0.1% como maker y 0.65% como taker.</li><li>La regulación da claridad para mover pesos, pero <b>no elimina la volatilidad</b>: el precio puede caer mucho en días.</li></ul>`,
+    ojo: 'Activa la verificación en 2 pasos, nunca compartas códigos y desconfía de cualquiera que te pida mandar cripto "para duplicarla".',
+    pasos: ['Activé la verificación en 2 pasos en Bitso', 'Entendí la diferencia entre la compra simple y Bitso Alpha', 'Definí el porcentaje máximo de mi dinero que pondría en cripto'], fuentes: [F.bitsoReg, F.bitsoCom, F.bitsoRank, F.criptoLey] },
+  { id: 'i3l4', t: 'Cómo usar las tres juntas', min: 6, vid: 'cómo armar un portafolio de inversión para principiantes',
+    txt: `<p>Un ejemplo de <b>orden</b> (no de qué comprar):</p><ol><li><b>Colchón:</b> CETES (Cetesdirecto o Smart Cash).</li><li><b>Largo plazo:</b> ETFs y acciones en GBM o Actinver.</li><li><b>Parte pequeña y de riesgo:</b> cripto en Bitso, solo con dinero que aceptarías perder.</li><li><b>Trading de corto plazo:</b> solo después de practicar (Nivel 4) y con un monto fijo y chico.</li></ol><p>Anota <b>todo</b> en el Diario de operaciones (lo tendrá la app de Yolanda) para saber cuánto ganan o pierden de verdad.</p>`,
+    pasos: ['Definí qué parte va a cada plataforma', 'Lo platiqué con Yolanda'], fuentes: [F.edu] }
+]},
+{ n: 4, t: 'Trading de corto plazo (con cuidado)', d: 'Lo más riesgoso: reglas, análisis básico y psicología.', ico: '⚡', lecciones: [
+  { id: 'i4l1', t: 'Trading vs invertir', min: 8, vid: 'trading vs invertir diferencias riesgos principiantes',
+    txt: `<ul><li><b>Invertir:</b> compras algo bueno y lo dejas años.</li><li><b>Trading:</b> compras y vendes en días u horas buscando ganar con los movimientos del precio.</li></ul><p><b>Mi opinión honesta:</b> el trading de corto plazo es donde más gente pierde dinero, porque compite contra profesionales, paga más comisiones y se deja llevar por la emoción. Si lo quieren hacer, que sea con reglas:</p><ol><li><b>Monto fijo para trading</b> (ej. máximo 5–10% de lo invertido).</li><li><b>Riesgo máximo por operación</b> (ej. 1–2% de ese monto) con stop loss siempre.</li><li><b>Nunca</b> dinero prestado ni "recuperar" pérdidas con operaciones más grandes.</li><li>Todo al <b>diario de operaciones</b>.</li></ol>`,
+    pasos: ['Definimos el monto máximo para trading', 'Definimos el riesgo máximo por operación', 'Escribimos las reglas y las pegamos en un lugar visible'], fuentes: [F.edu] },
+  { id: 'i4l2', t: 'Análisis técnico básico', min: 12, vid: 'análisis técnico para principiantes velas japonesas soportes resistencias',
+    txt: `<ul><li><b>Velas japonesas:</b> cada vela muestra apertura, cierre, máximo y mínimo de un periodo.</li><li><b>Tendencia:</b> máximos y mínimos cada vez más altos (alcista) o más bajos (bajista).</li><li><b>Soporte y resistencia:</b> precios donde suele "rebotar" o "atorarse".</li><li><b>Promedios móviles:</b> suavizan el precio para ver la dirección.</li><li><b>Volumen:</b> confirma si un movimiento tiene fuerza.</li></ul><p>El análisis técnico <b>no predice el futuro</b>: ayuda a poner reglas de entrada y salida.</p>`,
+    pasos: ['Entendí cómo se lee una vela', 'Marqué un soporte y una resistencia en una gráfica', 'Entendí qué es un promedio móvil'], fuentes: [F.edu] },
+  { id: 'i4l3', t: 'La cabeza: FOMO, revancha y sobreoperar', min: 6, vid: 'psicología del trading errores emocionales',
+    txt: `<ul><li><b>FOMO</b> (miedo a quedarse fuera): comprar porque "todos están ganando".</li><li><b>Revancha:</b> después de perder, hacer una operación más grande para recuperar.</li><li><b>Sobreoperar:</b> muchas operaciones = muchas comisiones.</li><li><b>Mover el stop loss</b> para "aguantar" una pérdida.</li></ul><p><b>Regla práctica:</b> si pierdes 2 operaciones seguidas, se acabó el día.</p>`,
+    pasos: ['Me sé los 4 errores emocionales', 'Acordamos la regla de "2 pérdidas y se acabó el día"'], fuentes: [F.edu] },
+  { id: 'i4l4', t: '30 días de práctica en papel', min: 10, vid: 'paper trading práctica sin dinero real',
+    txt: `<p>Antes de arriesgar dinero real: durante <b>30 días</b> anoten en el diario las operaciones que <i>harían</i> (entrada, stop loss, objetivo y por qué), <b>sin comprar de verdad</b>. Al final revisen:</p><ul><li>¿Cuántas habrían ganado y cuántas perdido?</li><li>¿Respetaron sus reglas?</li><li>Si el resultado en papel es negativo, <b>no pasen a dinero real</b>.</li></ul>`,
+    pasos: ['Empecé los 30 días de práctica', 'Llevo al menos 10 operaciones anotadas', 'Revisé los resultados al día 30'], fuentes: [F.edu] }
+]},
+{ n: 5, t: 'Impuestos y control', d: 'Qué declarar al SAT y cómo llevar tus números.', ico: '🧾', lecciones: [
+  { id: 'i5l1', t: 'Impuestos de acciones y ETFs', min: 8, vid: 'impuestos por vender acciones México declaración anual',
+    txt: `<ul><li><b>Ganancia por vender acciones</b> de la BMV o del SIC: se paga <b>10% de ISR</b> sobre la ganancia del año (artículo 129 de la Ley del ISR).</li><li><b>Dividendos:</b> se retiene <b>10% adicional</b> antes de que te los entreguen.</li><li>La casa de bolsa calcula tu resultado del año (ganancias menos pérdidas, con costo promedio, inflación y comisiones) y te da una <b>constancia</b>.</li><li>Se declara en la <b>declaración anual</b>; la fecha límite cada año es el <b>30 de abril</b>. Aunque hayas ganado poquito, hay que declararlo.</li></ul>`,
+    ojo: 'No es asesoría fiscal. Con inversiones de verdad, apóyense en un contador.',
+    pasos: ['Entendí el 10% sobre ganancias', 'Sé dónde descargar la constancia fiscal de cada plataforma', 'Anoté el 30 de abril en el calendario'], fuentes: [F.isr129, F.gbmImp, F.isrDecl] },
+  { id: 'i5l2', t: 'Impuestos de CETES y cripto', min: 6, vid: 'impuestos criptomonedas México SAT',
+    txt: `<ul><li><b>CETES y bonos:</b> la institución retiene ISR automáticamente y tú lo acreditas en tu declaración anual.</li><li><b>Cripto:</b> el SAT trata la ganancia por vender como <b>enajenación de bienes</b>. Una guía de 2026 menciona una exención para personas físicas de hasta unos $128,383 al año (3 UMAs); confírmalo con tu contador, porque depende de tu caso.</li></ul>`,
+    pasos: ['Entendí la retención automática de CETES', 'Guardé el historial de operaciones de Bitso'], fuentes: [F.gbmImp, F.criptoImp] },
+  { id: 'i5l3', t: 'Tu diario de operaciones', min: 5, vid: 'diario de trading cómo llevarlo',
+    txt: `<p>Por cada compra o venta, anota: fecha, plataforma, qué compraste, cantidad, precio, comisión, <b>por qué</b> lo hiciste y, al vender, cuánto ganaste o perdiste.</p><p>La <b>app de Yolanda</b> va a traer este diario, una lista de vigilancia con alertas y un resumen semanal automático. Mientras, registra las ganancias realizadas en <b>Mi dinero → Movimientos</b> con la fuente <b>Inversiones</b>.</p>`,
+    pasos: ['Registré mi primera operación (aunque sea de práctica)'], fuentes: [F.edu] }
+]},
+{ n: 6, t: 'Claude como asistente de inversiones', d: 'Usar IA para entender, no para adivinar.', ico: '🤖', lecciones: [
+  { id: 'i6l1', t: 'Lo que Claude sí y no puede hacer', min: 6, vid: 'cómo usar inteligencia artificial para aprender a invertir',
+    txt: `<ul><li>✅ <b>Explicar</b> conceptos, reportes trimestrales y noticias de una empresa.</li><li>✅ <b>Resumir</b> lo que pasó en la semana con las acciones de tu lista (buscando noticias en internet).</li><li>✅ <b>Revisar tu operación contra tus propias reglas</b> antes de hacerla: ¿tiene stop loss?, ¿respeta tu riesgo máximo?</li><li>✅ <b>Detectar señales de fraude</b> en una "oportunidad" que te mandaron.</li><li>❌ <b>No predice</b> precios ni te dice qué comprar o vender.</li><li>❌ <b>No opera</b> por ti ni debe tener tus contraseñas.</li></ul>`,
+    pasos: ['Probé el prompt "Explícame esta acción"', 'Probé el prompt "¿Es fraude?"', 'Probé el prompt "Revisa mi operación contra mis reglas"'], tip: 'Los prompts están en Kit → Prompts → Inversiones.', fuentes: [F.edu] }
+]}
+];
+
+RUTAS.push({ id: 'inv', t: 'Inversiones y bolsa', d: 'CETES, acciones, ETFs, GBM, Actinver, Bitso, trading con reglas e impuestos. Para ti y Yolanda.', ico: '💹', niveles: NIVELES_INV, orden: 4 });
+
+PROMPTS.push(
+  { cat: 'inv', t: 'Explícame esta acción', d: 'Pega la ficha o el nombre de la empresa', p: `Actúa como profesor de finanzas para principiantes en México. NO me digas si comprar o vender.
+Explícame en lenguaje sencillo la empresa [NOMBRE O CLAVE DE PIZARRA]:
+1) ¿A qué se dedica y cómo gana dinero?
+2) Busca y resume sus noticias más importantes del último mes, con fuentes.
+3) Explica estas cifras de su ficha: precio, variación, volumen, capitalización, P/U, máximo y mínimo de 52 semanas. [PEGA AQUÍ LA FICHA]
+4) ¿Qué riesgos principales tiene este tipo de empresa?
+Termina recordándome que esto no es recomendación de inversión.` },
+  { cat: 'inv', t: 'Resumen semanal de mi lista', d: 'Noticias de las acciones y criptos que sigues', p: `Busca en internet las noticias de esta semana sobre: [LISTA DE ACCIONES, ETFs O CRIPTOS].
+Para cada una dame: qué pasó (2 líneas), cómo se movió el precio en la semana y qué eventos vienen (reportes, dividendos, juntas).
+Cita la fuente de cada dato. No me digas qué comprar ni vender.` },
+  { cat: 'inv', t: 'Revisa mi operación contra mis reglas', d: 'Antes de comprar o vender', p: `Estas son mis reglas de inversión: [PEGA TUS REGLAS: monto máximo para trading, riesgo máximo por operación, stop loss obligatorio, etc.]
+Esta es la operación que pienso hacer: [QUÉ, CUÁNTO, PRECIO DE ENTRADA, STOP LOSS, OBJETIVO, POR QUÉ].
+Revisa SOLO si respeta mis reglas, calcula cuánto perdería si se activa el stop loss y cuánto pagaría de comisión aproximada. No me digas si es buena idea comprar.` },
+  { cat: 'inv', t: '¿Es fraude?', d: 'Pega la "oportunidad" que te mandaron', p: `Me ofrecieron esta inversión: [PEGA EL MENSAJE, LINK O DESCRIPCIÓN].
+Revísala contra las señales típicas de fraude (rendimientos garantizados, presión, pedir contraseñas, pagar por traer gente, empresa no autorizada en México).
+Dime qué señales encuentras y qué debería verificar con la CNBV o la CONDUSEF antes de hacer cualquier cosa.` },
+  { cat: 'inv', t: 'Calcula mis CETES', d: 'Cuánto ganas según monto y plazo', p: `Calcula cuánto ganaría invirtiendo $[MONTO] en CETES a [28/91/182/364] días con una tasa anual de [TASA]%.
+Usa la fórmula de interés simple base 360 (capital × tasa × días ÷ 360). Dame la ganancia bruta, un estimado después de la retención de ISR y cuánto sería si reinvierto 12 meses seguidos.
+Aclara qué supuestos usaste.` },
+  { cat: 'inv', t: 'Explícame este reporte', d: 'Reporte trimestral de una empresa', p: `Te pego el reporte trimestral (o su resumen) de [EMPRESA]: [PEGA AQUÍ].
+Explícamelo para principiante: ¿vendió más o menos que el año pasado? ¿Ganó o perdió? ¿Tiene mucha deuda? ¿Qué dijo la empresa sobre el futuro?
+No me digas si comprar o vender.` }
+);
+
 // ============ RUTA: CLAUDE CODE DE NOVATO A LEYENDA (curso integrado, reiniciado al lunes 21 dic 2026) ============
 const CC_START = '2026-12-21';
 const CC_D = 'https://code.claude.com/docs/en/';
@@ -959,7 +1110,7 @@ const NIVELES_CC = [
 RUTAS.unshift({ id: 'cc', t: 'Claude Code: de novato a leyenda', d: 'Curso intensivo de 28 días con Remate como práctica. Del lunes 21 de diciembre al 17 de enero.', ico: '🤖', niveles: NIVELES_CC, orden: 0, inicio: CC_START, dias: CC_DAYS.length });
 
 // ================== PALANCA v1.0 ==================
-const VERSION = '1.3';
+const VERSION = '1.4';
 const CFG = window.PALANCA_CONFIG || { url: '', key: '' };
 const EMAIL = 'osirv92@gmail.com';
 const LS_KEY = 'palanca_items_v1';
@@ -1140,7 +1291,7 @@ function vRutas() {
   const rs = [...RUTAS].sort((a, b) => a.orden - b.orden);
   const total = rs.flatMap(allLessons);
   return `<h1>Tus rutas para ganar dinero</h1><p class="sub">Cada ruta tiene niveles y lecciones con pasos para palomear. Avance total: <b>${pct(total)}%</b></p>
-  <div class="box tip">💡 <b>Mi recomendación:</b> 🤖 <b>Claude Code</b> es tu herramienta para todo lo demás: síguelo día por día desde el lunes 21. En paralelo, para ganar dinero: 1) Servicios para empresas (lo más rápido), 2) Productos digitales, 3) Canal infantil (lo más lento, pero crece con el tiempo).</div>
+  <div class="box tip">💡 <b>Mi recomendación:</b> 🤖 <b>Claude Code</b> es tu herramienta para todo lo demás: síguelo día por día desde el lunes 21. En paralelo, para ganar dinero: 1) Servicios para empresas (lo más rápido), 2) Productos digitales, 3) Canal infantil (lo más lento, pero crece con el tiempo). Y 💹 <b>Inversiones</b> para hacer crecer lo que ganes.</div>
   ${rs.map(r => { const ls = allLessons(r); const p = pct(ls); return `<div class="card click" data-ruta="${r.id}"><div class="row"><div class="ico">${r.ico}</div><div class="grow"><h3>${esc(r.t)}</h3><div class="small muted">${esc(r.d)}</div>${r.inicio ? `<div class="small" style="color:var(--gold);margin-top:4px">📅 ${esc(ccHoyTxt())}</div>` : ''}</div></div>
   <div class="row" style="margin-top:10px"><div class="bar grow"><i style="width:${p}%"></i></div><span class="small"><b>${p}%</b> · ${ls.filter(lecDone).length}/${ls.length}</span></div></div>`; }).join('')}`;
 }
@@ -1258,7 +1409,7 @@ function vKit() {
   const tabs = [['prompts', '✨ Prompts'], ['cc', '⌨️ Claude Code'], ['personajes', '🧸 Personajes'], ['herr', '🛠️ Herramientas']];
   let body = '';
   if (S.kit === 'prompts') {
-    const cats = [['todos', 'Todos'], ['yt', 'Canal'], ['emp', 'Empresas'], ['dig', 'Digitales']];
+    const cats = [['todos', 'Todos'], ['inv', 'Inversiones'], ['emp', 'Empresas'], ['dig', 'Digitales'], ['yt', 'Canal']];
     const ps = PROMPTS.map((p, i) => ({ ...p, i })).filter(p => S.kitCat === 'todos' || p.cat === S.kitCat);
     body = `<p class="sub">Toca "Copiar", pégalo en Claude y cambia lo que está entre [corchetes].</p><div class="chips">${cats.map(c => `<button class="${S.kitCat === c[0] ? 'on' : ''}" data-kitcat="${c[0]}">${c[1]}</button>`).join('')}</div>
     ${ps.map(p => `<div class="card"><div class="row between"><div><h3>${esc(p.t)}</h3><div class="small muted">${esc(p.d)}</div></div><button class="btn sm" data-copyprompt="${p.i}">Copiar</button></div><details><summary class="small muted" style="margin-top:6px;cursor:pointer">Ver prompt</summary><pre class="prompt">${esc(p.p)}</pre></details></div>`).join('')}`;
@@ -1281,9 +1432,9 @@ function vKit() {
 const pjFields = [{ k: 'nombre', l: 'Nombre', half: 1 }, { k: 'emoji', l: 'Emoji', ph: '🤖', half: 1 }, { k: 'que', l: '¿Qué es?', ph: 'Robot chiquito que ama aprender' }, { k: 'perso', l: 'Personalidad' }, { k: 'frase', l: 'Frase que repite' }, { k: 'desc', l: 'Descripción visual fija (mejor en inglés, para las IAs de imagen)', type: 'textarea', ph: 'a small friendly round robot with big blue eyes, orange body...' }, { k: 'familia', l: 'Familia / amigos', type: 'textarea' }];
 
 // ================== VISTAS: DINERO ==================
-const FUENTES = ['Apps', 'Servicios empresas', 'Productos digitales', 'YouTube', 'Profe', 'Otro'];
-const CATG = ['Herramientas IA', 'Publicidad', 'Hosting / dominios', 'Equipo', 'Comisiones', 'Otro'];
-const COLF = { 'Apps': 'var(--green)', 'Servicios empresas': 'var(--amber)', 'Productos digitales': 'var(--pink)', 'YouTube': 'var(--red)', 'Profe': 'var(--blue)', 'Otro': 'var(--tx3)' };
+const FUENTES = ['Apps', 'Servicios empresas', 'Productos digitales', 'YouTube', 'Profe', 'Inversiones', 'Otro'];
+const CATG = ['Herramientas IA', 'Publicidad', 'Hosting / dominios', 'Equipo', 'Comisiones', 'Pérdida en inversiones', 'Otro'];
+const COLF = { 'Apps': 'var(--green)', 'Servicios empresas': 'var(--amber)', 'Productos digitales': 'var(--pink)', 'YouTube': 'var(--red)', 'Profe': 'var(--blue)', 'Inversiones': 'var(--teal)', 'Otro': 'var(--tx3)' };
 const movs = () => DB.all('mov').map(m => ({ ...m.data, id: m.id }));
 const ingresos = (filter = () => true) => movs().filter(m => m.tipo === 'Ingreso' && m.estado !== 'Pendiente' && filter(m));
 const gastos = (filter = () => true) => movs().filter(m => m.tipo === 'Gasto' && m.estado !== 'Pendiente' && filter(m));
@@ -1414,7 +1565,7 @@ const metaFields = [{ k: 'titulo', l: 'Meta' }, { k: 'objetivo', l: 'Cuánto nec
 
 // ================== MENÚ, AYUDA, IDEAS PARA LA APP ==================
 const AYUDA = {
-  rutas: 'Aquí están tus 4 rutas (Claude Code, Empresas, Productos digitales y Canal infantil) para aprender a ganar dinero. Entra a una ruta, luego a un nivel y luego a una lección. Cada lección tiene: explicación, botón para ver videos en YouTube, pasos para palomear y de dónde sale la información. Cuando palomeas todos los pasos, la lección queda completada.',
+  rutas: 'Aquí están tus 5 rutas (Claude Code, Empresas, Productos digitales, Canal infantil e Inversiones) para aprender a ganar dinero. Entra a una ruta, luego a un nivel y luego a una lección. Cada lección tiene: explicación, botón para ver videos en YouTube, pasos para palomear y de dónde sale la información. Cuando palomeas todos los pasos, la lección queda completada.',
   canal: 'Cada domingo abre YouTube Studio, copia tus suscriptores, horas de reproducción, vistas de Shorts y videos subidos, y toca + para guardarlos. Las barras te dicen cuánto te falta para monetizar.',
   ideas: 'Tu banco de ideas. Cada idea pasa por etapas: Idea → Guion → Producción → Edición → Programado → Publicado. "Copiar prompt" te arma el texto para pegar en Claude con tu idea y tu personaje.',
   radar: 'Cuando veas un video con muchas vistas, anótalo con sus vistas y los suscriptores de su canal. Si el multiplicador es 3× o más, el tema pegó: toca "Hacer mi versión" para mandarlo a Ideas.',
